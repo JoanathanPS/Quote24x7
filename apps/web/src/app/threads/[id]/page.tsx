@@ -237,6 +237,7 @@ export default function ThreadDetailPage() {
                 id={`tab-${t.id}`}
                 aria-selected={tab === t.id}
                 aria-controls={`panel-${t.id}`}
+                tabIndex={tab === t.id ? 0 : -1}
                 onClick={() => setTab(t.id)}
                 className={cn(
                   "min-h-11 rounded-md px-4 text-[15px] transition-colors",
@@ -248,7 +249,7 @@ export default function ThreadDetailPage() {
             ))}
           </div>
 
-          <div role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`} className="rounded-xl border border-border bg-surface p-5">
+          <div role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`} tabIndex={0} className="rounded-xl border border-border bg-surface p-5">
             {tab === "needs" && (
               <div className="space-y-5">
                 <ul className="grid grid-cols-2 gap-3">

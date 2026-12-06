@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Caveat, Courier_Prime, Fraunces, Source_Sans_3 } from "next/font/google";
+import { Courier_Prime, Fraunces, Source_Sans_3 } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 
 import { Shell } from "@/components/layout/shell";
@@ -7,11 +7,10 @@ import { Providers } from "./providers";
 import "./globals.css";
 
 // Printed-invoice type: Source Sans for reading, Fraunces for headings and totals,
-// Courier Prime for reference numbers like a receipt, Caveat for the signed wordmark.
+// Courier Prime for reference numbers like a receipt.
 const sans = Source_Sans_3({ subsets: ["latin"], variable: "--font-sans-body", display: "swap" });
 const serif = Fraunces({ subsets: ["latin"], variable: "--font-serif", display: "swap", axes: ["opsz"] });
 const typewriter = Courier_Prime({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-typewriter", display: "swap" });
-const script = Caveat({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-script-face", display: "swap" });
 
 export const metadata: Metadata = {
   title: {
@@ -39,7 +38,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${sans.variable} ${serif.variable} ${typewriter.variable} ${script.variable} font-sans antialiased`}
+        className={`${sans.variable} ${serif.variable} ${typewriter.variable} font-sans antialiased`}
       >
         <Providers>
           <Shell>{children}</Shell>

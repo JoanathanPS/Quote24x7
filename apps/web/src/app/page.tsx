@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { rovingKeyDown } from "@/lib/roving";
 import { ArrowClockwise, MagnifyingGlass } from "@phosphor-icons/react";
 
 import { useThreads } from "@/hooks/use-api";
@@ -67,15 +66,14 @@ export default function InboxPage() {
       </header>
 
       <div className="flex shrink-0 flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
-        <div role="tablist" onKeyDown={(e) => rovingKeyDown(e, "tab")} aria-label="Filter threads" className="-mx-1 flex gap-1 overflow-x-auto px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div role="group" aria-label="Filter threads" className="-mx-1 flex gap-1 overflow-x-auto px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {INBOX_FILTERS.map((f) => {
             const active = filter === f.value;
             return (
               <button
                 key={f.value}
-                role="tab"
                 type="button"
-                aria-selected={active}
+                aria-pressed={active}
                 onClick={() => setFilter(f.value)}
                 className={cn(
                   "flex min-h-11 items-center gap-2 rounded-md px-3 text-[15px] whitespace-nowrap transition-colors",

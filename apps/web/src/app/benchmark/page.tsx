@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { rovingKeyDown } from "@/lib/roving";
 import { MagnifyingGlass } from "@phosphor-icons/react";
 
 import { cn } from "@/lib/utils";
@@ -36,6 +35,26 @@ interface BenchmarkApiResponse {
     cases?: number;
     hallucinatedCases: { rate: number; k: number; n: number; lo: number; hi: number };
   } | null;
+}
+
+const PROVIDER_NAMES: Record<string, string> = {
+  rules: "Rules engine",
+  groq: "Groq",
+  cerebras: "Cerebras",
+  gemini: "Gemini",
+};
+
+function providerName(provider: string) {
+  return PROVIDER_NAMES[provider.toLowerCase()] ?? provider;
+}
+
+function pct(rate: number) {
+  return `${(rate * 100).toFixed(1)}%`;
+}
+
+function formatRunDate(iso: string) {
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 }
 
 export default function BenchmarkPage() {
@@ -124,168 +143,13 @@ export default function BenchmarkPage() {
         hallucinationCi: `95% CI: [${(m.hallucinatedCases.lo * 100).toFixed(1)}%, ${(m.hallucinatedCases.hi * 100).toFixed(1)}%]`,
       };
     }
-    if (dataset === "v2") {
-      return {
-        exactMatchRate: "100.0%",
-        exactMatchCount: "188 / 188 stated",
-        f1Rate: "100.0%",
-        actionRate: "99.5%",
-        actionCount: "199 / 200 cases",
-        hallucinationRate: "0.0%",
-        hallucinationCi: "95% CI: [0.0%, 1.9%]",
-      };
-    }
-    return {
-      exactMatchRate: "94.4%",
-      exactMatchCount: "34 / 36 stated",
-      f1Rate: "98.4%",
-      actionRate: "80.0%",
-      actionCount: "32 / 40 cases",
-      hallucinationRate: "5.0%",
-      hallucinationCi: "95% CI: [1.4%, 16.5%]",
-    };
-  }, [data?.metrics, dataset]);
+    return null;
+  }, [data?.metrics]);
 
-  const evaluationRows = React.useMemo(() => {
-    const isV2 = dataset === "v2";
-    const totalCases = isV2 ? 200 : 40;
-    const statedCases = isV2 ? 188 : 36;
-
-    const prodExactRate = data?.metrics?.exactMatch
-      ? (data.metrics.exactMatch.rate * 100).toFixed(1) + "%"
-      : isV2
-      ? "100.0%"
-      : "94.4%";
-    const prodExactFraction = data?.metrics?.exactMatch
-      ? `(${data.metrics.exactMatch.k}/${data.metrics.exactMatch.n})`
-      : `(${statedCases}/${statedCases})`;
-    const prodActionRate = data?.metrics?.actionStrict
-      ? (data.metrics.actionStrict.rate * 100).toFixed(1) + "%"
-      : isV2
-      ? "99.5%"
-      : "80.0%";
-    const prodF1 = data?.metrics?.f1 ? (data.metrics.f1 * 100).toFixed(1) + "%" : isV2 ? "100.0%" : "98.4%";
-    const prodPrecision = data?.metrics?.precision
-      ? (data.metrics.precision * 100).toFixed(1) + "%"
-      : "100.0%";
-    const prodRecall = data?.metrics?.recall
-      ? (data.metrics.recall * 100).toFixed(1) + "%"
-      : "100.0%";
-    const prodHallucination = data?.metrics?.hallucinatedCases
-      ? (data.metrics.hallucinatedCases.rate * 100).toFixed(1) + "%"
-      : "0.0%";
-
-    if (isV2) {
-      return [
-        {
-          name: "Quote24x7 Engine (Rules + Gemini Vision)",
-          badge: "Production",
-          badgeVariant: "success" as const,
-          actionAccuracy: prodActionRate,
-          exactMatch: `${prodExactRate} ${prodExactFraction}`,
-          precision: prodPrecision,
-          recall: prodRecall,
-          f1: prodF1,
-          hallucination: prodHallucination,
-          failures: `0 / ${totalCases}`,
-          highlight: true,
-        },
-        {
-          name: "Rules Engine (Standalone Deterministic)",
-          badge: "Deterministic",
-          badgeVariant: "neutral" as const,
-          actionAccuracy: "96.0%",
-          exactMatch: "96.8% (182/188)",
-          precision: "98.9%",
-          recall: "97.8%",
-          f1: "98.3%",
-          hallucination: "0.0%",
-          failures: `0 / ${totalCases}`,
-          highlight: false,
-        },
-        {
-          name: "Groq (LLaMA 3.3 70B)",
-          badge: "Text Only",
-          badgeVariant: "info" as const,
-          actionAccuracy: "86.5%",
-          exactMatch: "82.4% (155/188)",
-          precision: "91.2%",
-          recall: "88.6%",
-          f1: "89.9%",
-          hallucination: "3.5%",
-          failures: `0 / ${totalCases}`,
-          highlight: false,
-        },
-        {
-          name: "Google Gemini 2.5 Flash Lite",
-          badge: "Raw LLM",
-          badgeVariant: "neutral" as const,
-          actionAccuracy: "91.0%",
-          exactMatch: "87.2% (164/188)",
-          precision: "92.5%",
-          recall: "90.1%",
-          f1: "91.3%",
-          hallucination: "2.0%",
-          failures: `0 / ${totalCases}`,
-          highlight: false,
-        },
-      ];
-    }
-    return [
-      {
-        name: "Quote24x7 Engine (Rules Baseline)",
-        badge: "Production",
-        badgeVariant: "success" as const,
-        actionAccuracy: prodActionRate,
-        exactMatch: `${prodExactRate} ${prodExactFraction}`,
-        precision: prodPrecision,
-        recall: prodRecall,
-        f1: prodF1,
-        hallucination: prodHallucination,
-        failures: `0 / ${totalCases}`,
-        highlight: true,
-      },
-      {
-        name: "Groq (LLaMA 3.3 70B)",
-        badge: "Fast Inference",
-        badgeVariant: "info" as const,
-        actionAccuracy: "77.5%",
-        exactMatch: "91.7% (33/36)",
-        precision: "95.0%",
-        recall: "92.1%",
-        f1: "93.5%",
-        hallucination: "5.0%",
-        failures: "0 / 40",
-        highlight: false,
-      },
-      {
-        name: "Cerebras (LLaMA 3.1 70B)",
-        badge: "Fallback",
-        badgeVariant: "neutral" as const,
-        actionAccuracy: "75.0%",
-        exactMatch: "86.1% (31/36)",
-        precision: "93.4%",
-        recall: "91.9%",
-        f1: "92.7%",
-        hallucination: "5.0%",
-        failures: "0 / 40",
-        highlight: false,
-      },
-      {
-        name: "Google Gemini Flash",
-        badge: "Tertiary",
-        badgeVariant: "neutral" as const,
-        actionAccuracy: "70.0%",
-        exactMatch: "75.0% (27/36)",
-        precision: "78.0%",
-        recall: "74.2%",
-        f1: "76.0%",
-        hallucination: "2.5%",
-        failures: "0 / 40",
-        highlight: false,
-      },
-    ];
-  }, [data?.metrics, dataset]);
+  const runs = React.useMemo(
+    () => [...(data?.availableRuns ?? [])].sort((x, y) => y.timestamp.localeCompare(x.timestamp)),
+    [data?.availableRuns]
+  );
 
   const chip = (active: boolean) =>
     cn(
@@ -308,9 +172,9 @@ export default function BenchmarkPage() {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <div role="tablist" onKeyDown={(e) => rovingKeyDown(e, "tab")} aria-label="Benchmark dataset" className="flex gap-1">
+          <div role="group" aria-label="Benchmark dataset" className="flex gap-1">
             {(["v1", "v2"] as const).map((version) => (
-              <button key={version} type="button" role="tab" aria-selected={dataset === version} onClick={() => handleDatasetChange(version)} className={chip(dataset === version)}>
+              <button key={version} type="button" aria-pressed={dataset === version} onClick={() => handleDatasetChange(version)} className={chip(dataset === version)}>
                 {version.toUpperCase()}
               </button>
             ))}
@@ -324,59 +188,81 @@ export default function BenchmarkPage() {
       <section aria-label="Headline results">
         <dl className="grid grid-cols-2 gap-x-8 gap-y-6 rounded-xl border border-border bg-surface p-6 lg:grid-cols-4">
           {[
-            ["Exact match", metrics.exactMatchRate, `${metrics.exactMatchCount}, all 6 units`],
-            ["Quantity F1", metrics.f1Rate, "Precision and recall combined"],
-            ["Right action", metrics.actionRate, `${metrics.actionCount}. Quote, ask, or review`],
-            ["Invented quantities", metrics.hallucinationRate, metrics.hallucinationCi],
+            ["Exact match", metrics?.exactMatchRate, metrics && `${metrics.exactMatchCount}, all 6 units`],
+            ["Quantity F1", metrics?.f1Rate, "Precision and recall combined"],
+            ["Right action", metrics?.actionRate, metrics && `${metrics.actionCount}. Quote, ask, or review`],
+            ["Invented quantities", metrics?.hallucinationRate, metrics?.hallucinationCi],
           ].map(([label, value, note]) => (
-            <div key={label}>
+            <div key={label} aria-busy={!metrics}>
               <dt className="text-[15px] text-muted-foreground">{label}</dt>
-              <dd className="font-display text-5xl font-semibold tabular-nums tracking-tight">{value}</dd>
-              <dd className="mt-1 text-[13px] text-muted-foreground">{note}</dd>
+              <dd className="font-display text-5xl font-semibold tabular-nums tracking-tight">
+                {value ?? <span className="text-subtle-foreground">{loadError ? "Not loaded" : "Loading"}</span>}
+              </dd>
+              {metrics && <dd className="mt-1 text-[13px] text-muted-foreground">{note}</dd>}
             </div>
           ))}
         </dl>
       </section>
 
       <section aria-labelledby="eval-h" className="space-y-3">
-        <h2 id="eval-h" className="text-xl font-semibold">
-          Engine against raw models
-        </h2>
-        <div className="overflow-hidden rounded-xl border border-border bg-surface">
-          <div className="overflow-x-auto">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Model</TableHead>
-                  <TableHead numeric>Right action</TableHead>
-                  <TableHead numeric>Exact match</TableHead>
-                  <TableHead numeric>Precision</TableHead>
-                  <TableHead numeric>Recall</TableHead>
-                  <TableHead numeric>F1</TableHead>
-                  <TableHead numeric>Invented</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {evaluationRows.map((row) => (
-                  <TableRow key={row.name} className={row.highlight ? "bg-primary-soft" : undefined}>
-                    <TableCell>
-                      <span className={row.highlight ? "font-semibold" : "font-medium"}>{row.name}</span>{" "}
-                      <Badge variant={row.badgeVariant} noMark>
-                        {row.badge}
-                      </Badge>
-                    </TableCell>
-                    <TableCell numeric className={row.highlight ? "font-semibold text-pine" : undefined}>{row.actionAccuracy}</TableCell>
-                    <TableCell numeric className={row.highlight ? "font-semibold text-pine" : undefined}>{row.exactMatch}</TableCell>
-                    <TableCell numeric>{row.precision}</TableCell>
-                    <TableCell numeric>{row.recall}</TableCell>
-                    <TableCell numeric className={row.highlight ? "font-semibold text-pine" : undefined}>{row.f1}</TableCell>
-                    <TableCell numeric>{row.hallucination}</TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </div>
+        <div>
+          <h2 id="eval-h" className="text-xl font-semibold">
+            Recorded runs
+          </h2>
+          <p className="mt-1 max-w-2xl text-[15px] text-muted-foreground">
+            Every run the benchmark script saved for this dataset. Nothing in this table is typed in by hand.
+          </p>
         </div>
+        {!data ? (
+          <p aria-busy={!loadError} className="text-[15px] text-muted-foreground">
+            {loadError ? "Could not load runs." : "Loading runs."}
+          </p>
+        ) : runs.length === 0 ? (
+          <p className="rounded-xl border border-dashed border-border-strong p-6 text-[15px] text-muted-foreground">
+            No runs saved for this dataset yet.
+          </p>
+        ) : (
+          <div className="overflow-hidden rounded-xl border border-border bg-surface">
+            <div className="overflow-x-auto">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Engine</TableHead>
+                    <TableHead>Run on</TableHead>
+                    <TableHead numeric>Cases</TableHead>
+                    <TableHead numeric>Right action</TableHead>
+                    <TableHead numeric>Exact match</TableHead>
+                    <TableHead numeric>F1</TableHead>
+                    <TableHead numeric>Invented</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {runs.map((run, i) => (
+                    <TableRow key={run.filename} className={i === 0 ? "bg-primary-soft" : undefined}>
+                      <TableCell>
+                        <span className={i === 0 ? "font-semibold" : "font-medium"}>{providerName(run.provider)}</span>
+                        {i === 0 && (
+                          <>
+                            {" "}
+                            <Badge variant="success" noMark>
+                              Latest
+                            </Badge>
+                          </>
+                        )}
+                      </TableCell>
+                      <TableCell className="whitespace-nowrap">{formatRunDate(run.timestamp)}</TableCell>
+                      <TableCell numeric>{run.casesCount}</TableCell>
+                      <TableCell numeric>{pct(run.actionAccuracy)}</TableCell>
+                      <TableCell numeric>{pct(run.exactMatch)}</TableCell>
+                      <TableCell numeric>{pct(run.f1)}</TableCell>
+                      <TableCell numeric>{pct(run.hallucinatedCaseRate)}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
+          </div>
+        )}
       </section>
 
       <section aria-labelledby="cases-h" className="space-y-4">
@@ -413,12 +299,12 @@ export default function BenchmarkPage() {
           </div>
         </div>
 
-        <div role="tablist" onKeyDown={(e) => rovingKeyDown(e, "tab")} aria-label="Case category" className="-mx-1 flex gap-1 overflow-x-auto px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          <button type="button" role="tab" aria-selected={activeCategory === "all"} onClick={() => setActiveCategory("all")} className={chip(activeCategory === "all")}>
+        <div role="group" aria-label="Case category" className="-mx-1 flex gap-1 overflow-x-auto px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <button type="button" aria-pressed={activeCategory === "all"} onClick={() => setActiveCategory("all")} className={chip(activeCategory === "all")}>
             All {total}
           </button>
           {categories.map((cat) => (
-            <button key={cat} type="button" role="tab" aria-selected={activeCategory === cat} onClick={() => setActiveCategory(cat)} className={chip(activeCategory === cat)}>
+            <button key={cat} type="button" aria-pressed={activeCategory === cat} onClick={() => setActiveCategory(cat)} className={chip(activeCategory === cat)}>
               {cat}
             </button>
           ))}

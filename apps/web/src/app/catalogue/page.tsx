@@ -119,7 +119,10 @@ export default function CataloguePage() {
               key={id}
               role="tab"
               type="button"
+              id={`tab-${id}`}
               aria-selected={tab === id}
+              aria-controls={`panel-${id}`}
+              tabIndex={tab === id ? 0 : -1}
               onClick={() => setTab(id)}
               className={cn(
                 "min-h-11 rounded-md px-4 text-[15px] transition-colors",
@@ -138,7 +141,7 @@ export default function CataloguePage() {
       </div>
 
       {tab === "plans" && (
-        <div role="tabpanel" className="space-y-4">
+        <div role="tabpanel" id="panel-plans" aria-labelledby="tab-plans" tabIndex={0} className="space-y-4">
           {plans.length === 0 && (
             <p className="rounded-xl border border-dashed border-border-strong p-6 text-[15px] text-muted-foreground">No plans match that search.</p>
           )}
@@ -193,7 +196,7 @@ export default function CataloguePage() {
       )}
 
       {tab === "addons" && (
-        <div role="tabpanel" className="overflow-hidden rounded-xl border border-border bg-surface">
+        <div role="tabpanel" id="panel-addons" aria-labelledby="tab-addons" tabIndex={0} className="overflow-hidden rounded-xl border border-border bg-surface">
           <div className="overflow-x-auto">
             <Table>
               <TableHeader>

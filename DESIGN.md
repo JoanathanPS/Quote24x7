@@ -36,7 +36,7 @@ Status colours (`--success`, `--warning`, `--danger`, `--info`) each ship a soft
 | Body, UI | Source Sans 3 | `font-sans` |
 | Headings, totals | Fraunces (optical size axis) | `font-display` |
 | Reference numbers, IDs | Courier Prime | `font-mono` |
-| Wordmark only | Caveat | `components/ui/logo.tsx` |
+| Wordmark | Fraunces | `components/ui/logo.tsx` |
 
 - Minimum size is 13px. Body text is 15px.
 - Totals use `tabular-nums`.

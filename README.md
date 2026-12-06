@@ -46,7 +46,7 @@ All prices are integer paise sourced directly from Site24x7 India pricing and Zo
 ### Design
 
 - **Palette:** Pine and Lime. Paper `#F1F4EF`, ink `#10231D`, pine `#0E4B3C`, lime `#B8E62E` (fill only).
-- **Type:** Fraunces for headings and totals, Source Sans 3 for body, Courier Prime for reference numbers, Caveat for the wordmark.
+- **Type:** Fraunces for headings and totals, Source Sans 3 for body, Courier Prime for reference numbers.
 - **One signature moment:** Trace. Everything else stays plain.
 - **Accessibility:** WCAG 2.1 AA contrast in both themes, 44px targets, keyboard support for tabs and the option picker, reduced motion respected.
 
