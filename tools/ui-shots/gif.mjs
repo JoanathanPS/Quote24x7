@@ -1,0 +1,22 @@
+const { chromium } = await import("playwright").catch(() => import("playwright-core"));
+import sharp from "sharp";
+const W=1100,H=620;
+const b = await chromium.launch({ executablePath: process.env.CHROME || undefined, headless: true });
+const ctx = await b.newContext({ viewport: { width: W, height: H }, reducedMotion: "no-preference" });
+await ctx.addInitScript(() => localStorage.setItem("theme", "light"));
+const p = await ctx.newPage();
+await p.goto((process.env.BASE || "http://localhost:3100") + "/quotes/qt_1792566215239", { waitUntil: "load" });
+await p.waitForSelector("text=How this price was built", { timeout: 30000 });
+await p.evaluate(() => document.getElementById("trace-h").scrollIntoView({ block: "start" }));
+await p.reload({ waitUntil: "load" });
+await p.waitForSelector("#trace-h");
+await p.evaluate(() => window.scrollTo(0, document.getElementById("trace-h").getBoundingClientRect().top + scrollY - 40));
+const frames=[];
+for (let i=0;i<16;i++){ frames.push(await p.screenshot({ type:"png" })); await p.waitForTimeout(140); }
+await b.close();
+const raws=[];
+for (const f of frames) raws.push(await sharp(f).resize(W/2|0, Math.round(H*(W/2|0)/W)).ensureAlpha().raw().toBuffer());
+const w=W/2|0, h=Math.round(H*w/W);
+const stacked=Buffer.concat(raws);
+await sharp(stacked,{raw:{width:w,height:h*frames.length,channels:4}}).gif({ delay: frames.map((_, i) => (i===frames.length-1?1800:140)), loop:0 }).toFile(process.argv[2]);
+console.log("gif ok", w, h);

@@ -27,6 +27,10 @@ All prices are integer paise sourced directly from Site24x7 India pricing and Zo
 
 ## Screens
 
+| Inbox | Thread |
+|---|---|
+| ![Inbox, light](docs/screenshots/inbox-desktop-light.png) | ![Thread, dark](docs/screenshots/thread-desktop-dark.png) |
+
 | Quote with Trace | Proof |
 |---|---|
 | ![Quote with Trace, light](docs/screenshots/quote-desktop-light.png) | ![Proof, dark](docs/screenshots/proof-desktop-dark.png) |
