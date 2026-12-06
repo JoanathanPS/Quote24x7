@@ -15,3 +15,6 @@ Every decision the owner makes goes here, newest last.
 
 ## Decisions
 - 2026-12-06: Audit written to `docs/REVIVAL_PLAN.md`.
+- 2026-12-06: Interview. Audience: recruiters first, operators second. Core claim: never invents a price. Prominent: inbox and threads, quote and PDF, catalogue, benchmark. PRODUCT.md rewritten.
+- 2026-12-06: Owner rejected the Drawing Sheet and the other 2 metaphors as "kinda dumb". New brief: neat, clean dashboard, use antislop, colours can be real inventive (logo blue no longer binding). UI only, no backend changes. Goal: pretty resume showcase.
+- Local preview file `docs/previews/drawing-sheet.html` is a rejected concept, delete before final.
