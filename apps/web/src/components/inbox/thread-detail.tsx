@@ -49,9 +49,14 @@ export function ThreadDetail({ thread }: { thread: EmailThread }) {
             <p className="mt-1 text-[15px] text-muted-foreground">
               {thread.senderName || "Unknown sender"}
               {thread.organisation ? `, ${thread.organisation}` : ""} ·{" "}
-              <a href={`mailto:${thread.senderEmail}`} className="underline underline-offset-2 hover:text-foreground">
-                {thread.senderEmail}
-              </a>{" "}
+              {thread.senderEmail.includes("•") ? (
+                // Masked for public visitors; a mailto link would point nowhere.
+                <span>{thread.senderEmail}</span>
+              ) : (
+                <a href={`mailto:${thread.senderEmail}`} className="underline underline-offset-2 hover:text-foreground">
+                  {thread.senderEmail}
+                </a>
+              )}{" "}
               · {formatDateTime(thread.lastMessageAt || thread.updatedAt)}
             </p>
           </div>
