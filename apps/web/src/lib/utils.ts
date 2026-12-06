@@ -8,10 +8,10 @@ export function cn(...inputs: ClassValue[]): string {
 
 /** Formats an ISO datetime string for display safely without throwing on invalid values. */
 export function formatDateTime(iso: string | null | undefined): string {
-  if (!iso) return "—";
+  if (!iso) return "n/a";
   try {
     const d = new Date(iso);
-    if (isNaN(d.getTime())) return "—";
+    if (isNaN(d.getTime())) return "n/a";
     return new Intl.DateTimeFormat("en-IN", {
       day: "numeric",
       month: "short",
@@ -21,16 +21,16 @@ export function formatDateTime(iso: string | null | undefined): string {
       hour12: true,
     }).format(d);
   } catch {
-    return "—";
+    return "n/a";
   }
 }
 
 /** Formats an ISO datetime as a relative time string, e.g. "2h ago". */
 export function formatRelativeTime(iso: string | null | undefined): string {
-  if (!iso) return "—";
+  if (!iso) return "n/a";
   try {
     const then = new Date(iso).getTime();
-    if (isNaN(then)) return "—";
+    if (isNaN(then)) return "n/a";
     const now = Date.now();
     const diffMs = now - then;
     if (diffMs < 0) return "just now";
@@ -49,7 +49,7 @@ export function formatRelativeTime(iso: string | null | undefined): string {
 
     return formatDateTime(iso);
   } catch {
-    return "—";
+    return "n/a";
   }
 }
 

@@ -2,10 +2,12 @@
 
 import React from "react";
 import { usePathname } from "next/navigation";
-import { Sidebar } from "@/components/layout/sidebar";
-import { TopBar } from "@/components/layout/top-bar";
 
 import { cn } from "@/lib/utils";
+import { Sidebar } from "@/components/layout/sidebar";
+import { TopBar } from "@/components/layout/top-bar";
+import { MobileTabBar } from "@/components/layout/mobile-tab-bar";
+import { ToolsTabs } from "@/components/layout/tools-tabs";
 
 export function Shell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -14,26 +16,26 @@ export function Shell({ children }: { children: React.ReactNode }) {
 
   if (isPublicProposal) {
     return (
-      <main className="min-h-screen bg-background text-foreground antialiased">
-        {children}
-      </main>
+      <main className="min-h-screen bg-background text-foreground antialiased">{children}</main>
     );
   }
 
   return (
-    <div className="flex h-screen overflow-hidden print:h-auto print:overflow-visible print:block">
+    <div className="flex h-dvh overflow-hidden print:block print:h-auto print:overflow-visible">
       <Sidebar />
-      <div className="flex flex-1 flex-col overflow-hidden print:h-auto print:overflow-visible print:block">
+      <div className="flex min-w-0 flex-1 flex-col overflow-hidden print:block print:h-auto print:overflow-visible">
         <TopBar />
         <main
           className={cn(
-            "flex-1 bg-background p-4 md:p-6 print:p-0 print:m-0 print:bg-white print:overflow-visible print:block",
-            isInboxPage ? "overflow-hidden flex flex-col" : "overflow-y-auto"
+            "flex-1 bg-background p-4 pb-20 md:p-8 md:pb-8 print:bg-white print:p-0 print:m-0 print:block print:overflow-visible",
+            isInboxPage ? "flex flex-col overflow-hidden" : "overflow-y-auto"
           )}
         >
+          {!isInboxPage && <ToolsTabs />}
           {children}
         </main>
       </div>
+      <MobileTabBar />
     </div>
   );
 }
