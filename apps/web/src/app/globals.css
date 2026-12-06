@@ -165,11 +165,11 @@
   --color-neutral-soft: var(--neutral-soft);
   --color-neutral-soft-foreground: var(--neutral-soft-foreground);
 
-  /* Hanken Grotesk for UI, Bricolage Grotesque for headings and totals,
-     Red Hat Mono for identifiers only. */
-  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: var(--font-bricolage), var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-redhat-mono), ui-monospace, "SF Mono", "Cascadia Mono", monospace;
+  /* Source Sans 3 for UI, Fraunces for headings and totals, Courier Prime for
+     reference numbers, Caveat for the signed wordmark only. */
+  --font-sans: var(--font-sans-body), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-serif), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-typewriter), "Courier New", ui-monospace, monospace;
 
   --radius-sm: 4px;
   --radius-md: 6px;
