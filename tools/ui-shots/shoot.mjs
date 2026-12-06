@@ -5,7 +5,7 @@ fs.mkdirSync(OUT, { recursive: true });
 const routes = {
   inbox: "/", quotes: "/quotes", quote: "/quotes/qt_1796542438450", thread: "/threads/th_1796542438413",
   catalogue: "/catalogue", proof: "/benchmark", deliveries: "/deliveries", health: "/health",
-  knowledge: "/knowledge", settings: "/settings", proposal: "/proposals/qt_1792566215239",
+  knowledge: "/knowledge", settings: "/settings", proposal: "/proposals/qt_1796542438450",
 };
 const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined, headless: true });
 const report = [];

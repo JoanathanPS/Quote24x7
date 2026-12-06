@@ -8,7 +8,7 @@ import { ArrowLeft, WarningCircle } from "@phosphor-icons/react";
 
 import { useQuote, useThread, useThreadRequirements } from "@/hooks/use-api";
 import { formatMoney } from "@/server/pricing/money";
-import { formatDateTime, formatShortRef, cn, plainText } from "@/lib/utils";
+import { formatDateTime, formatShortRef, cn, plainText, headlineOption } from "@/lib/utils";
 import type { OptionType, PricingStatus, QuoteOption, QuoteStatus } from "@/types/domain";
 
 import { Badge } from "@/components/ui/badge";
@@ -101,8 +101,7 @@ export default function QuoteDetailPage() {
     if (!quote?.options?.length) return null;
     return (
       quote.options.find((o) => o.id === selectedId) ??
-      quote.options.find((o) => o.optionType === "best_value") ??
-      quote.options[0] ??
+      headlineOption(quote) ??
       null
     );
   }, [quote, selectedId]);
@@ -175,7 +174,7 @@ export default function QuoteDetailPage() {
             </Link>
           </Button>
           <Button asChild variant="outline">
-            <a href={`/api/v1/quotes/${quote.id}/pdf`} download={`Quote24x7-${ref}.pdf`}>
+            <a href={`/api/v1/quotes/${quote.id}/pdf${active ? `?option=${active.optionType}` : ""}`} download={`Quote24x7-${ref}.pdf`}>
               PDF
             </a>
           </Button>

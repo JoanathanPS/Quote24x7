@@ -2,6 +2,8 @@ import { type NextRequest, NextResponse } from "next/server";
 import { store } from "@/server/store/session-store";
 import { renderQuotePdf } from "@/server/documents/pdf-renderer";
 import type { OptionType } from "@/types/domain";
+import { isAdminRequest } from "@/server/auth/admin";
+import { maskEmailsInText } from "@/server/privacy/mask-emails";
 
 export const dynamic = "force-dynamic";
 
@@ -20,13 +22,20 @@ export async function GET(
   }
 
   const { searchParams } = new URL(request.url);
-  const option = (searchParams.get("option") as OptionType) || "best_value";
+  // Default to the option the customer was sent (the engine lists it first).
+  const recommended = quote.options.find((o) => o.id === quote.recommendedOptionId) ?? quote.options[0];
+  const option = (searchParams.get("option") as OptionType) || recommended?.optionType || "best_value";
   const isInline =
     searchParams.get("view") === "true" ||
     searchParams.get("inline") === "true" ||
     searchParams.get("download") === "false";
 
-  const thread = quote.threadId ? store.getThread(quote.threadId) : undefined;
+  const storedThread = quote.threadId ? store.getThread(quote.threadId) : undefined;
+  // Public visitors get the customer's address masked, as in the JSON API.
+  const thread =
+    storedThread && !isAdminRequest(request)
+      ? { ...storedThread, senderEmail: maskEmailsInText(storedThread.senderEmail).replace(/•/g, "*") }
+      : storedThread;
 
   try {
     const pdfBuffer = await renderQuotePdf({

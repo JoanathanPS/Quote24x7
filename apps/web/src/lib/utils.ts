@@ -77,3 +77,12 @@ export function formatShortRef(quoteId?: string | null): string {
 export function plainText(text: string): string {
   return text.replace(/\s*—\s*/g, ": ");
 }
+
+/**
+ * The option the customer was sent as the headline price. The engine lists the
+ * recommended option first (the lowest valid total), and the email leads with it,
+ * so screens open on the same option the customer saw.
+ */
+export function headlineOption<T extends { id: string }>(quote: { options: T[]; recommendedOptionId?: string }): T | undefined {
+  return quote.options.find((o) => o.id === quote.recommendedOptionId) ?? quote.options[0];
+}

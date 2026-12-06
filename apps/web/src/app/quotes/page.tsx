@@ -6,7 +6,7 @@ import { MagnifyingGlass, Receipt } from "@phosphor-icons/react";
 
 import { useQuotes } from "@/hooks/use-api";
 import { formatMoney } from "@/server/pricing/money";
-import { formatDateTime, formatShortRef } from "@/lib/utils";
+import { formatDateTime, formatShortRef, headlineOption } from "@/lib/utils";
 import type { QuoteStatus } from "@/types/domain";
 
 import { Badge } from "@/components/ui/badge";
@@ -121,7 +121,7 @@ export default function QuotesPage() {
           <ul className="divide-y divide-border">
             {visible.map((quote) => {
               const status = getStatus(quote.status);
-              const best = quote.options.find((o) => o.optionType === "best_value") ?? quote.options[0];
+              const best = headlineOption(quote);
               const ref = quote.shortRef || formatShortRef(quote.id);
               return (
                 <li key={quote.id} className="flex flex-col gap-4 px-5 py-5 md:flex-row md:items-center md:justify-between">

@@ -23,7 +23,7 @@ import {
 
 import { useQuote, useThread } from "@/hooks/use-api";
 import { formatMoney } from "@/server/pricing/money";
-import { formatDateTime, formatShortRef, cn, plainText } from "@/lib/utils";
+import { formatDateTime, formatShortRef, cn, plainText, headlineOption } from "@/lib/utils";
 import type { OptionType, QuoteOption } from "@/types/domain";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -66,17 +66,15 @@ export default function QuoteDocumentPage() {
   const { data: thread, isLoading: isThreadLoading } = useThread(quote?.threadId ?? "");
 
   // Active option selection for proposal display and print
-  const [selectedOptionType, setSelectedOptionType] = useState<OptionType>("best_value");
+  const [selectedOptionType, setSelectedOptionType] = useState<OptionType | null>(null);
 
   // Determine active option record
   const selectedOption: QuoteOption | undefined = useMemo(() => {
     if (!quote?.options || quote.options.length === 0) return undefined;
     return (
-      quote.options.find((opt) => opt.optionType === selectedOptionType) ??
-      quote.options.find((opt) => opt.optionType === "best_value") ??
-      quote.options[0]
+      quote.options.find((opt) => opt.optionType === selectedOptionType) ?? headlineOption(quote)
     );
-  }, [quote?.options, selectedOptionType]);
+  }, [quote, selectedOptionType]);
 
   const handlePrint = () => {
     if (typeof window !== "undefined") {

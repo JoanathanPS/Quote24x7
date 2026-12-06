@@ -17,7 +17,7 @@ import { useTheme } from "next-themes";
 
 import { useQuote, useThread } from "@/hooks/use-api";
 import { formatMoney } from "@/server/pricing/money";
-import { formatDateTime, formatShortRef, plainText } from "@/lib/utils";
+import { formatDateTime, formatShortRef, plainText, headlineOption } from "@/lib/utils";
 import type { QuoteOption } from "@/types/domain";
 
 import { Button } from "@/components/ui/button";
@@ -48,11 +48,8 @@ export default function CustomerProposalPage() {
   // Selected recommended option
   const activeOption: QuoteOption | undefined = React.useMemo(() => {
     if (!quote?.options || quote.options.length === 0) return undefined;
-    return (
-      quote.options.find((opt) => opt.optionType === "best_value") ??
-      quote.options[0]
-    );
-  }, [quote?.options]);
+    return headlineOption(quote);
+  }, [quote]);
 
   if (quoteLoading) {
     return (
