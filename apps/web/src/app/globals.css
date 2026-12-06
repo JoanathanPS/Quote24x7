@@ -171,7 +171,7 @@
   /* Source Sans 3 for UI, Fraunces for headings and totals, Courier Prime for
      reference numbers. */
   --font-sans: var(--font-sans-body), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: var(--font-serif), Georgia, "Times New Roman", serif;
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
   --font-mono: var(--font-typewriter), "Courier New", ui-monospace, monospace;
 
   --radius-sm: 4px;
@@ -232,7 +232,7 @@
   body {
     background-color: var(--background);
     color: var(--foreground);
-    font-family: var(--font-sans);
+    font-family: var(--font-sans-body), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
     font-size: 15px;
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
@@ -268,7 +268,7 @@
   h2,
   h3,
   h4 {
-    font-family: var(--font-display);
+    font-family: var(--font-fraunces), Georgia, "Times New Roman", serif;
     letter-spacing: -0.02em;
     text-wrap: balance;
   }
@@ -304,7 +304,7 @@
 
 @layer utilities {
   .font-display {
-    font-family: var(--font-display);
+    font-family: var(--font-fraunces), Georgia, "Times New Roman", serif;
   }
 }
 

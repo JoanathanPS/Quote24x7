@@ -9,7 +9,7 @@ import "./globals.css";
 // Printed-invoice type: Source Sans for reading, Fraunces for headings and totals,
 // Courier Prime for reference numbers like a receipt.
 const sans = Source_Sans_3({ subsets: ["latin"], variable: "--font-sans-body", display: "swap" });
-const serif = Fraunces({ subsets: ["latin"], variable: "--font-serif", display: "swap", axes: ["opsz"] });
+const serif = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", display: "swap", axes: ["opsz"] });
 const typewriter = Courier_Prime({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-typewriter", display: "swap" });
 
 export const metadata: Metadata = {
