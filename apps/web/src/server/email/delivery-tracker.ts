@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { threadUpdateForDelivery } from "./delivery-thread-status";
 import { store } from "@/server/store/session-store";
 import type { DeliveryStatus } from "@/types/domain";
 import {
@@ -109,17 +110,8 @@ export function handleDeliveryTrackingEvent(
 
   // If bounced or delivered, reflect in parent thread
   if (delivery.threadId) {
-    if (newStatus === "delivered") {
-      store.updateThread(delivery.threadId, {
-        status: "completed",
-        statusDetail: `Proposal verified delivered to ${delivery.recipient}`,
-      });
-    } else if (newStatus === "bounced" || newStatus === "failed") {
-      store.updateThread(delivery.threadId, {
-        status: "failed",
-        statusDetail: `Delivery failed: ${detail}`,
-      });
-    }
+    const update = threadUpdateForDelivery(newStatus, delivery, store.getThread(delivery.threadId)?.status, detail);
+    if (update) store.updateThread(delivery.threadId, update);
   }
 
   // Idempotent persistence of Resend's real RFC Message-ID (and any client-echoed
