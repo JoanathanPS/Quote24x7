@@ -97,7 +97,7 @@ export default function CustomerProposalPage() {
         <div className="mx-auto flex max-w-4xl items-center justify-between">
           <div className="flex items-center gap-3">
             <Quote24x7Logo size="md" />
-            <span className="text-xs text-muted-foreground border-l border-border pl-3 font-mono">
+            <span className="text-[13px] text-muted-foreground border-l border-border pl-3 font-mono">
               Proposal #{proposalRef}
             </span>
           </div>
@@ -116,7 +116,7 @@ export default function CustomerProposalPage() {
               variant="outline"
               size="sm"
               asChild
-              className="h-8 text-xs gap-1.5"
+              className="h-8 text-[13px] gap-1.5"
             >
               <Link href={`/quotes/${quote.id}/document`} target="_blank">
                 <Printer size={14} />
@@ -133,7 +133,7 @@ export default function CustomerProposalPage() {
         <div className="rounded-xl border border-border bg-surface p-6 sm:p-8 shadow-xs space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
             <div>
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-pine/30 bg-primary-soft px-3 py-1 text-xs font-semibold text-primary-soft-foreground mb-3">
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-pine/30 bg-primary-soft px-3 py-1 text-[13px] font-semibold text-primary-soft-foreground mb-3">
                 <Sparkle size={13} weight="bold" />
                 <span>Custom Monitoring Proposal</span>
               </div>
@@ -146,19 +146,19 @@ export default function CustomerProposalPage() {
             </div>
 
             <div className="text-left sm:text-right bg-muted/30 p-4 rounded-lg border border-border/60">
-              <span className="text-xs font-medium text-muted-foreground block">
+              <span className="text-[13px] font-medium text-muted-foreground block">
                 Total Subscription ({billingPeriodLabel})
               </span>
               <div className="text-2xl sm:text-3xl font-extrabold font-mono text-pine mt-0.5">
-                {currentOption ? formatMoney(currentOption.total, quote.currency) : "—"}
+                {currentOption ? formatMoney(currentOption.total, quote.currency) : "n/a"}
               </div>
-              <span className="text-[11px] text-muted-foreground block mt-0.5">
+              <span className="text-[13px] text-muted-foreground block mt-0.5">
                 Billed {billingPeriodLabel} in {quote.currency}
               </span>
             </div>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-border/60 text-xs">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-border/60 text-[13px]">
             <div>
               <span className="text-muted-foreground block">Proposal Date</span>
               <span className="font-semibold">{formatDateTime(quote.createdAt)}</span>
@@ -190,7 +190,7 @@ export default function CustomerProposalPage() {
               Based on your stated monitoring requirements, our AI configuration engine designed a custom setup centered on the{" "}
               <strong className="text-foreground">{currentOption.planName}</strong> architecture.
             </p>
-            <div className="p-3.5 rounded-lg bg-muted/40 border border-border/60 text-xs text-muted-foreground leading-relaxed">
+            <div className="p-3.5 rounded-lg bg-muted/40 border border-border/60 text-[13px] text-muted-foreground leading-relaxed">
               <span className="font-semibold text-foreground">Design Note: </span>
               {currentOption.rankReason}
             </div>
@@ -207,18 +207,18 @@ export default function CustomerProposalPage() {
               {currentOption.coverage.map((row) => (
                 <div
                   key={row.unit}
-                  className="rounded-lg border border-border/60 bg-muted/20 p-3.5 text-xs space-y-1"
+                  className="rounded-lg border border-border/60 bg-muted/20 p-3.5 text-[13px] space-y-1"
                 >
                   <span className="text-muted-foreground block font-medium">{row.label}</span>
                   <div className="flex items-baseline justify-between">
                     <span className="text-lg font-bold font-mono text-foreground">
                       {row.total.toLocaleString("en-IN")}
                     </span>
-                    <Badge variant="success" className="text-[10px] py-0 px-1.5">
+                    <Badge variant="success" className="text-[13px] py-0 px-1.5">
                       Fully Sized
                     </Badge>
                   </div>
-                  <span className="text-[10px] text-muted-foreground block">
+                  <span className="text-[13px] text-muted-foreground block">
                     {row.included > 0 ? `${row.included} included in base` : ""}
                     {row.included > 0 && row.viaAddOns > 0 ? " + " : ""}
                     {row.viaAddOns > 0 ? `${row.viaAddOns} via component packs` : ""}
@@ -236,13 +236,13 @@ export default function CustomerProposalPage() {
               <h2 className="text-base font-bold text-foreground">
                 Itemized Subscription Breakdown
               </h2>
-              <span className="text-xs text-muted-foreground font-mono">
+              <span className="text-[13px] text-muted-foreground font-mono">
                 All amounts in {quote.currency}
               </span>
             </div>
 
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
+              <table className="w-full text-left text-[13px]">
                 <thead>
                   <tr className="border-b border-border bg-muted/40 font-semibold text-muted-foreground">
                     <th className="py-2.5 px-3">Description</th>
@@ -258,7 +258,7 @@ export default function CustomerProposalPage() {
                       <td className="py-3 px-3 font-medium text-foreground">
                         {item.description}
                         {item.includedQuantity != null && item.includedQuantity > 0 && (
-                          <span className="text-[10px] text-muted-foreground block">
+                          <span className="text-[13px] text-muted-foreground block">
                             (Base allowance: {item.includedQuantity} {item.unit})
                           </span>
                         )}
@@ -280,10 +280,10 @@ export default function CustomerProposalPage() {
                 </tbody>
                 <tfoot>
                   <tr className="border-t-2 border-border font-bold">
-                    <td colSpan={3} className="py-3 px-3 text-xs text-muted-foreground">
+                    <td colSpan={3} className="py-3 px-3 text-[13px] text-muted-foreground">
                       Standard pricing. Taxes and levies calculated at checkout.
                     </td>
-                    <td className="py-3 px-3 text-right text-xs">Subtotal:</td>
+                    <td className="py-3 px-3 text-right text-[13px]">Subtotal:</td>
                     <td className="py-3 px-3 text-right font-mono text-sm">
                       {formatMoney(currentOption.subtotal, quote.currency)}
                     </td>
@@ -307,7 +307,7 @@ export default function CustomerProposalPage() {
             <h3 className="text-xl font-bold text-foreground">
               Ready to proceed with this configuration?
             </h3>
-            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+            <p className="text-[13px] sm:text-sm text-muted-foreground leading-relaxed">
               Confirm your subscription parameters to initiate order processing with our enterprise team, or reply directly if you need any adjustments.
             </p>
           </div>
@@ -337,7 +337,7 @@ export default function CustomerProposalPage() {
         </div>
 
         {/* Notice */}
-        <div className="p-4 rounded-lg border border-border bg-muted/20 text-xs text-muted-foreground text-center space-y-1">
+        <div className="p-4 rounded-lg border border-border bg-muted/20 text-[13px] text-muted-foreground text-center space-y-1">
           <p>
             This proposal is generated by Quote24x7 for sizing and budgeting records.
           </p>
@@ -354,12 +354,12 @@ export default function CustomerProposalPage() {
             <DialogTitle className="text-center text-lg">
               Order Activation &amp; Purchase Handoff
             </DialogTitle>
-            <DialogDescription className="text-center text-xs">
+            <DialogDescription className="text-center text-[13px]">
               Proposal Reference: <strong className="font-mono text-foreground">#{quote.shortRef || formatShortRef(quote.id)}</strong>
             </DialogDescription>
           </DialogHeader>
 
-          <div className="space-y-3 py-2 text-xs leading-relaxed text-muted-foreground">
+          <div className="space-y-3 py-2 text-[13px] leading-relaxed text-muted-foreground">
             <p>
               Your customized configuration has been prepared for activation. To finalize payment and deploy your monitors:
             </p>
@@ -371,7 +371,7 @@ export default function CustomerProposalPage() {
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Total ({billingPeriodLabel}):</span>
                 <span className="font-bold font-mono text-pine">
-                  {currentOption ? formatMoney(currentOption.total, quote.currency) : "—"}
+                  {currentOption ? formatMoney(currentOption.total, quote.currency) : "n/a"}
                 </span>
               </div>
               <div className="flex justify-between">

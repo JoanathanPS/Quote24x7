@@ -236,7 +236,7 @@ export default function QuoteDocumentPage() {
             <div>
               <div className="flex items-center gap-3">
                 <Quote24x7Logo size="lg" />
-                <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground print:text-neutral-600 border-l border-border pl-3">
+                <span className="text-xs font-semibold text-muted-foreground print:text-neutral-600 border-l border-border pl-3">
                   Commercial Proposal
                 </span>
               </div>
@@ -251,7 +251,7 @@ export default function QuoteDocumentPage() {
             {/* Quote Reference & Metadata */}
             <div className="flex flex-col items-start gap-1 sm:items-end">
               <div className="flex items-center gap-2">
-                <span className="font-mono text-xs font-bold uppercase text-muted-foreground print:text-neutral-700">
+                <span className="font-mono text-xs font-bold text-muted-foreground print:text-neutral-700">
                   Quote Ref:
                 </span>
                 <span className="font-mono text-sm font-bold text-foreground print:text-black">
@@ -264,7 +264,7 @@ export default function QuoteDocumentPage() {
               </div>
               <div className="mt-1">
                 <Badge variant="warning" className="text-[11px] font-medium print:border-neutral-400 print:text-neutral-800">
-                  Estimate — Non-binding
+                  Estimate, Non-binding
                 </Badge>
               </div>
             </div>
@@ -288,7 +288,7 @@ export default function QuoteDocumentPage() {
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
             {/* Prepared For (Customer) */}
             <div className="space-y-1.5">
-              <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground print:text-neutral-600">
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground print:text-neutral-600">
                 <User size={14} />
                 <span>Prepared For</span>
               </div>
@@ -307,7 +307,7 @@ export default function QuoteDocumentPage() {
 
             {/* Prepared By (System Provenance) */}
             <div className="space-y-1.5">
-              <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground print:text-neutral-600">
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground print:text-neutral-600">
                 <ShieldCheck size={14} />
                 <span>Prepared By</span>
               </div>
@@ -324,7 +324,7 @@ export default function QuoteDocumentPage() {
 
             {/* Commercial Terms */}
             <div className="space-y-1.5">
-              <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground print:text-neutral-600">
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground print:text-neutral-600">
                 <Sparkle size={14} />
                 <span>Commercial Terms</span>
               </div>
@@ -346,7 +346,7 @@ export default function QuoteDocumentPage() {
         ------------------------------------------------------------------- */}
         {currentOption && (
           <section aria-label="Executive Summary" className="border-b border-border py-6 print:border-neutral-300 print-avoid-break">
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground print:text-neutral-700">
+            <h2 className="text-sm font-semibold text-muted-foreground print:text-neutral-700">
               Executive Summary & Recommended Configuration
             </h2>
             <div className="mt-3 space-y-2 text-sm leading-relaxed text-foreground/90 print:text-neutral-900">
@@ -379,7 +379,7 @@ export default function QuoteDocumentPage() {
         {quote.options && quote.options.length > 0 && (
           <section aria-label="Options Comparison" className="border-b border-border py-6 print:border-neutral-300 print-avoid-break">
             <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
-              <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground print:text-neutral-700">
+              <h2 className="text-sm font-semibold text-muted-foreground print:text-neutral-700">
                 Comparison of Sizing Options
               </h2>
               <span className="text-xs text-subtle-foreground print:text-neutral-500">
@@ -466,13 +466,13 @@ export default function QuoteDocumentPage() {
           <section aria-label="Itemized Breakdown" className="border-b border-border py-6 print:border-neutral-300 print-avoid-break">
             <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
               <div>
-                <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground print:text-neutral-700">
+                <h2 className="text-sm font-semibold text-muted-foreground print:text-neutral-700">
                   Itemized Commercial Breakdown
                 </h2>
                 <p className="mt-0.5 text-xs text-muted-foreground print:text-neutral-600">
                   Selected Plan:{" "}
                   <strong className="text-foreground print:text-black">{currentOption.planName}</strong> (
-                  {formatOptionLabel(currentOption.optionType)}) — Billed {billingPeriodLabel}
+                  {formatOptionLabel(currentOption.optionType)}), Billed {billingPeriodLabel}
                 </p>
               </div>
               <span className="font-mono text-xs text-subtle-foreground print:text-neutral-500">
@@ -566,7 +566,7 @@ export default function QuoteDocumentPage() {
         {currentOption?.coverage && currentOption.coverage.length > 0 && (
           <section aria-label="Coverage Fulfillment" className="border-b border-border py-6 print:border-neutral-300 print-avoid-break">
             <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
-              <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground print:text-neutral-700">
+              <h2 className="text-sm font-semibold text-muted-foreground print:text-neutral-700">
                 Capacity & Workload Fulfillment
               </h2>
               <span className="text-xs text-subtle-foreground print:text-neutral-500">
@@ -601,7 +601,7 @@ export default function QuoteDocumentPage() {
                           {row.included.toLocaleString("en-IN")}
                         </td>
                         <td className="py-2.5 px-3 text-center tabular text-muted-foreground print:text-neutral-700">
-                          {row.viaAddOns > 0 ? `+${row.viaAddOns.toLocaleString("en-IN")}` : "—"}
+                          {row.viaAddOns > 0 ? `+${row.viaAddOns.toLocaleString("en-IN")}` : "n/a"}
                         </td>
                         <td className="py-2.5 px-3 text-center tabular font-bold text-foreground print:text-black">
                           {row.total.toLocaleString("en-IN")}
@@ -635,7 +635,7 @@ export default function QuoteDocumentPage() {
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
             {/* Sizing Assumptions */}
             <div>
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground print:text-neutral-700">
+              <h3 className="text-xs font-semibold text-muted-foreground print:text-neutral-700">
                 Sizing & Calculation Assumptions
               </h3>
               <ul className="mt-2.5 space-y-1.5 text-xs text-muted-foreground print:text-neutral-800">
@@ -667,7 +667,7 @@ export default function QuoteDocumentPage() {
 
             {/* Commercial Exclusions */}
             <div>
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground print:text-neutral-700">
+              <h3 className="text-xs font-semibold text-muted-foreground print:text-neutral-700">
                 Commercial Exclusions & Scope Limits
               </h3>
               <ul className="mt-2.5 space-y-1.5 text-xs text-muted-foreground print:text-neutral-800">
@@ -739,7 +739,7 @@ export default function QuoteDocumentPage() {
           {/* Formal Acceptance / Authorization Signature Block */}
           <div className="grid grid-cols-1 gap-6 pt-4 sm:grid-cols-2 print-avoid-break">
             <div className="rounded border border-dashed border-border p-4 print:border-neutral-300">
-              <div className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground print:text-neutral-600">
+              <div className="text-[10px] font-semibold text-muted-foreground print:text-neutral-600">
                 Prepared by System
               </div>
               <div className="mt-6 text-xs font-semibold text-foreground print:text-black">
@@ -754,7 +754,7 @@ export default function QuoteDocumentPage() {
             </div>
 
             <div className="rounded border border-dashed border-border p-4 print:border-neutral-300">
-              <div className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground print:text-neutral-600">
+              <div className="text-[10px] font-semibold text-muted-foreground print:text-neutral-600">
                 Customer Acceptance & Authorization
               </div>
               <div className="mt-8 border-b border-border print:border-neutral-400" />

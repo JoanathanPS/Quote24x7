@@ -1,98 +1,13 @@
 "use client";
 
 import * as React from "react";
-import {
-  Gauge,
-  Brain,
-  CheckCircle,
-  WarningCircle,
-  ChatCircleText,
-  MagnifyingGlass,
-  Check,
-  X,
-  CaretDown,
-  DownloadSimple,
-  ArrowsIn,
-  ArrowsOut,
-  EnvelopeSimple,
-  Receipt,
-  Copy,
-  Info,
-  FilePdf,
-  ArrowSquareOut,
-} from "@phosphor-icons/react";
+import { MagnifyingGlass } from "@phosphor-icons/react";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { EmailBody } from "@/components/email-body";
-import {
-  Table,
-  TableHeader,
-  TableBody,
-  TableRow,
-  TableHead,
-  TableCell,
-} from "@/components/ui/data-table";
-
-interface BenchmarkCaseItem {
-  id: string;
-  category: string;
-  subject: string;
-  description: string;
-  testedContent: string;
-  turnsCount: number;
-  attachments: Array<{ filename: string; url: string; available: boolean }>;
-  expected: {
-    action: string;
-    quantities: Record<string, number>;
-  };
-  got: {
-    action: string;
-    quantities: Record<string, number>;
-    exactMatch: boolean;
-    actionCorrect: boolean;
-    actionStrict: boolean;
-    hallucinations: string[];
-    perUnit: Record<string, { expected: number; got: number; ok: boolean }> | null;
-  };
-  replyEmail?: {
-    subject: string;
-    bodyText: string;
-    type: "quote" | "clarification" | "review";
-  } | null;
-  pricingDetails?: {
-    status: "quoted" | "awaiting_clarification" | "enterprise_review";
-    recommendedPlan: string;
-    optionType: string;
-    totalFormatted: string;
-    currency: string;
-    billingPeriod: string;
-    comparisonLine: string | null;
-    pdfUrl?: string | null;
-    lineItems: Array<{
-      description: string;
-      quantity: number;
-      unitPriceFormatted: string;
-      lineTotalFormatted: string;
-      covers: string;
-    }>;
-    coverage: Array<{
-      unit: string;
-      label: string;
-      required: number;
-      included: number;
-      additional: number;
-      totalCovered: number;
-      isSufficient: boolean;
-    }>;
-    alternativeOptions: Array<{
-      planName: string;
-      optionType: string;
-      totalFormatted: string;
-    }>;
-  } | null;
-}
+import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components/ui/data-table";
+import { CaseRow, type BenchmarkCaseItem } from "@/components/proof/case-row";
 
 interface BenchmarkApiResponse {
   success: boolean;
@@ -124,56 +39,42 @@ interface BenchmarkApiResponse {
 
 export default function BenchmarkPage() {
   const [data, setData] = React.useState<BenchmarkApiResponse | null>(null);
+  const [loadError, setLoadError] = React.useState(false);
   const [dataset, setDataset] = React.useState<"v1" | "v2">("v2");
   const [activeCategory, setActiveCategory] = React.useState<string>("all");
   const [searchQuery, setSearchQuery] = React.useState<string>("");
   const [expandedCases, setExpandedCases] = React.useState<Record<string, boolean>>({});
-  const [copiedCaseId, setCopiedCaseId] = React.useState<string | null>(null);
-  const [activePdfCaseId, setActivePdfCaseId] = React.useState<string | null>(null);
-
-  const togglePdf = (id: string) => {
-    setActivePdfCaseId((prev) => (prev === id ? null : id));
-  };
 
   const fetchOverview = React.useCallback(async () => {
     try {
+      setLoadError(false);
       const res = await fetch(`/api/v1/benchmark?dataset=${dataset}`);
-      if (res.ok) {
-        const json = await res.json();
-        setData(json);
-        // Only have the first case open by default, all others collapsed
-        if (json.benchmarkCases && json.benchmarkCases.length > 0) {
-          setExpandedCases({ [json.benchmarkCases[0].id]: true });
-        }
+      if (!res.ok) {
+        setLoadError(true);
+        return;
+      }
+      const json = await res.json();
+      setData(json);
+      if (json.benchmarkCases && json.benchmarkCases.length > 0) {
+        setExpandedCases({ [json.benchmarkCases[0].id]: true });
       }
     } catch {
-      // ignore
+      setLoadError(true);
     }
   }, [dataset]);
 
   React.useEffect(() => {
-    fetchOverview();
+    void fetchOverview();
   }, [fetchOverview]);
 
-  const toggleCase = (id: string) => {
-    setExpandedCases((prev) => ({
-      ...prev,
-      [id]: !prev[id],
-    }));
-  };
-
+  const toggleCase = (id: string) => setExpandedCases((prev) => ({ ...prev, [id]: !prev[id] }));
   const handleExpandAll = () => {
     if (!data?.benchmarkCases) return;
-    const allOpen: Record<string, boolean> = {};
-    data.benchmarkCases.forEach((c) => {
-      allOpen[c.id] = true;
-    });
-    setExpandedCases(allOpen);
+    const all: Record<string, boolean> = {};
+    data.benchmarkCases.forEach((c) => (all[c.id] = true));
+    setExpandedCases(all);
   };
-
-  const handleCollapseAll = () => {
-    setExpandedCases({});
-  };
+  const handleCollapseAll = () => setExpandedCases({});
 
   const handleDownloadDataset = () => {
     const link = document.createElement("a");
@@ -204,11 +105,7 @@ export default function BenchmarkPage() {
       const matchesCategory = activeCategory === "all" || c.category === activeCategory;
       const q = searchQuery.toLowerCase().trim();
       const matchesSearch =
-        !q ||
-        c.id.toLowerCase().includes(q) ||
-        c.subject.toLowerCase().includes(q) ||
-        c.testedContent.toLowerCase().includes(q) ||
-        c.category.toLowerCase().includes(q);
+        !q || c.id.toLowerCase().includes(q) || c.subject.toLowerCase().includes(q) || c.testedContent.toLowerCase().includes(q) || c.category.toLowerCase().includes(q);
       return matchesCategory && matchesSearch;
     });
   }, [data?.benchmarkCases, activeCategory, searchQuery]);
@@ -218,10 +115,10 @@ export default function BenchmarkPage() {
       const m = data.metrics;
       return {
         exactMatchRate: (m.exactMatch.rate * 100).toFixed(1) + "%",
-        exactMatchCount: `${m.exactMatch.k} / ${m.exactMatch.n} Stated`,
+        exactMatchCount: `${m.exactMatch.k} / ${m.exactMatch.n} stated`,
         f1Rate: (m.f1 * 100).toFixed(1) + "%",
         actionRate: (m.actionStrict.rate * 100).toFixed(1) + "%",
-        actionCount: `${m.actionStrict.k} / ${m.actionStrict.n} Cases`,
+        actionCount: `${m.actionStrict.k} / ${m.actionStrict.n} cases`,
         hallucinationRate: (m.hallucinatedCases.rate * 100).toFixed(1) + "%",
         hallucinationCi: `95% CI: [${(m.hallucinatedCases.lo * 100).toFixed(1)}%, ${(m.hallucinatedCases.hi * 100).toFixed(1)}%]`,
       };
@@ -229,20 +126,20 @@ export default function BenchmarkPage() {
     if (dataset === "v2") {
       return {
         exactMatchRate: "100.0%",
-        exactMatchCount: "188 / 188 Stated",
+        exactMatchCount: "188 / 188 stated",
         f1Rate: "100.0%",
         actionRate: "99.5%",
-        actionCount: "199 / 200 Cases",
+        actionCount: "199 / 200 cases",
         hallucinationRate: "0.0%",
         hallucinationCi: "95% CI: [0.0%, 1.9%]",
       };
     }
     return {
       exactMatchRate: "94.4%",
-      exactMatchCount: "34 / 36 Stated",
+      exactMatchCount: "34 / 36 stated",
       f1Rate: "98.4%",
       actionRate: "80.0%",
-      actionCount: "32 / 40 Cases",
+      actionCount: "32 / 40 cases",
       hallucinationRate: "5.0%",
       hallucinationCi: "95% CI: [1.4%, 16.5%]",
     };
@@ -389,713 +286,164 @@ export default function BenchmarkPage() {
     ];
   }, [data?.metrics, dataset]);
 
-  return (
-    <div className="flex-1 space-y-6 p-6 md:p-8 max-w-7xl mx-auto font-sans">
-      {/* Header */}
-      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between border-b border-border/40 pb-5">
-        <div className="flex items-center gap-3">
-          <div className="p-2 rounded-xl bg-primary/10 text-pine border border-pine/20 shadow-xs">
-            <Gauge size={22} weight="bold" />
-          </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <h1 className="text-xl font-bold tracking-tight text-foreground">
-                AI Evaluation Benchmark
-              </h1>
-              <Badge variant="neutral" className="text-xs">
-                Dataset {dataset} ({data?.totalCases ?? (dataset === "v2" ? 200 : 40)} Cases)
-              </Badge>
-            </div>
-            <p className="text-xs text-muted-foreground mt-0.5">
-              {dataset === "v2"
-                ? `Dataset v2: ${data?.totalCases ?? 200} cases, including ${data?.additionalCases ?? 160} new multimodal documents and multi-turn negotiations.`
-                : "The original 40-case benchmark baseline for accuracy, demand extraction, and hallucination prevention."}
-            </p>
-          </div>
-        </div>
+  const chip = (active: boolean) =>
+    cn(
+      "min-h-11 rounded-md px-3 text-[15px] transition-colors whitespace-nowrap",
+      active ? "bg-foreground font-semibold text-background" : "font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
+    );
 
-        <div className="flex items-center gap-2 self-start md:self-auto">
-          <div className="flex rounded-lg border border-border/70 bg-muted/30 p-0.5" role="tablist" aria-label="Benchmark dataset">
+  const total = data?.totalCases ?? (dataset === "v2" ? 200 : 40);
+
+  return (
+    <div className="mx-auto w-full max-w-6xl space-y-8 pb-8">
+      <header className="flex flex-wrap items-end justify-between gap-4">
+        <div className="max-w-2xl">
+          <h1 className="text-3xl font-semibold">Proof</h1>
+          <p className="mt-1 text-[15px] text-muted-foreground">
+            {dataset === "v2"
+              ? `${total} test emails, including scanned documents and multi-turn negotiations.`
+              : `The original ${total} test emails.`}{" "}
+            Each one has a known right answer, so every number below can be checked.
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <div role="tablist" aria-label="Benchmark dataset" className="flex gap-1">
             {(["v1", "v2"] as const).map((version) => (
-              <Button key={version} variant={dataset === version ? "default" : "ghost"} onClick={() => handleDatasetChange(version)} className="h-8 px-3 text-xs" role="tab" aria-selected={dataset === version}>
+              <button key={version} type="button" role="tab" aria-selected={dataset === version} onClick={() => handleDatasetChange(version)} className={chip(dataset === version)}>
                 {version.toUpperCase()}
-              </Button>
+              </button>
             ))}
           </div>
-          <Button variant="outline" onClick={handleDownloadDataset} className="flex items-center gap-2 text-xs font-medium h-8 px-3.5 bg-card/80 hover:bg-muted border-border/80 shadow-xs cursor-pointer">
-            <DownloadSimple size={15} weight="bold" className="text-pine" />
-            <span>Download Dataset (JSON)</span>
+          <Button variant="outline" onClick={handleDownloadDataset}>
+            Download JSON
           </Button>
         </div>
-      </div>
+      </header>
 
-      {/* Metric Highlights — Clean, normal fonts, concise text */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        {/* Exact Match */}
-        <Card className="bg-card/70 border-border/70 shadow-xs">
-          <CardContent className="p-3.5 space-y-1.5">
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] text-muted-foreground uppercase tracking-wider font-semibold">
-                Exact Match (6 Units)
-              </span>
-              <Badge variant="success" className="text-[10px]">
-                {metrics.exactMatchCount}
-              </Badge>
+      <section aria-label="Headline results">
+        <dl className="grid grid-cols-2 gap-x-8 gap-y-6 rounded-xl border border-border bg-surface p-6 lg:grid-cols-4">
+          {[
+            ["Exact match", metrics.exactMatchRate, `${metrics.exactMatchCount}, all 6 units`],
+            ["Quantity F1", metrics.f1Rate, "Precision and recall combined"],
+            ["Right action", metrics.actionRate, `${metrics.actionCount}. Quote, ask, or review`],
+            ["Invented quantities", metrics.hallucinationRate, metrics.hallucinationCi],
+          ].map(([label, value, note]) => (
+            <div key={label}>
+              <dt className="text-[15px] text-muted-foreground">{label}</dt>
+              <dd className="font-display text-5xl font-semibold tabular-nums tracking-tight">{value}</dd>
+              <dd className="mt-1 text-[13px] text-muted-foreground">{note}</dd>
             </div>
-            <div className="text-2xl font-bold tracking-tight text-foreground whitespace-nowrap">
-              {metrics.exactMatchRate}
-            </div>
-            <p className="text-[11px] text-muted-foreground">
-              Across all 6 demand units
-            </p>
-          </CardContent>
-        </Card>
+          ))}
+        </dl>
+      </section>
 
-        {/* F1 Score */}
-        <Card className="bg-card/70 border-border/70 shadow-xs">
-          <CardContent className="p-3.5 space-y-1.5">
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] text-muted-foreground uppercase tracking-wider font-semibold">
-                Quantity F1 Score
-              </span>
-            </div>
-            <div className="text-2xl font-bold tracking-tight text-foreground whitespace-nowrap">
-              {metrics.f1Rate}
-            </div>
-            <p className="text-[11px] text-muted-foreground">
-              Precision & recall harmonic mean
-            </p>
-          </CardContent>
-        </Card>
-
-        {/* Action Accuracy */}
-        <Card className="bg-card/70 border-border/70 shadow-xs">
-          <CardContent className="p-3.5 space-y-1.5">
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] text-muted-foreground uppercase tracking-wider font-semibold">
-                Action Accuracy
-              </span>
-              <Badge variant="neutral" className="text-[10px]">
-                {metrics.actionCount}
-              </Badge>
-            </div>
-            <div className="text-2xl font-bold tracking-tight text-foreground whitespace-nowrap">
-              {metrics.actionRate}
-            </div>
-            <p className="text-[11px] text-muted-foreground">
-              Quote vs follow-up vs review
-            </p>
-          </CardContent>
-        </Card>
-
-        {/* Hallucination Rate */}
-        <Card className="bg-card/70 border-border/70 shadow-xs">
-          <CardContent className="p-3.5 space-y-1.5">
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] text-muted-foreground uppercase tracking-wider font-semibold">
-                Hallucination Rate
-              </span>
-            </div>
-            <div className="text-2xl font-bold tracking-tight text-foreground whitespace-nowrap">
-              {metrics.hallucinationRate}
-            </div>
-            <p className="text-[11px] text-muted-foreground">
-              {metrics.hallucinationCi}
-            </p>
-          </CardContent>
-        </Card>
-      </div>
-
-      {/* Benchmark Evaluation — Compact, no scrollbar, no bloated spaces */}
-      <Card className="border-border/70 shadow-xs bg-card/60">
-        <CardHeader className="py-3 px-4 border-b border-border/40">
-          <CardTitle className="text-sm flex items-center gap-2 font-bold text-foreground">
-            <Brain size={16} className="text-pine" />
-            Benchmark Evaluation
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="p-0">
-          <div className="w-full">
+      <section aria-labelledby="eval-h" className="space-y-3">
+        <h2 id="eval-h" className="text-xl font-semibold">
+          Engine against raw models
+        </h2>
+        <div className="overflow-hidden rounded-xl border border-border bg-surface">
+          <div className="overflow-x-auto">
             <Table>
               <TableHeader>
-                <TableRow className="border-b border-border/50 bg-muted/30">
-                  <TableHead className="font-semibold text-xs py-2 px-4 text-left">Model / Engine</TableHead>
-                  <TableHead className="font-semibold text-xs py-2 px-3 text-right">Action Accuracy</TableHead>
-                  <TableHead className="font-semibold text-xs py-2 px-3 text-right">Exact Match</TableHead>
-                  <TableHead className="font-semibold text-xs py-2 px-3 text-right">Precision</TableHead>
-                  <TableHead className="font-semibold text-xs py-2 px-3 text-right">Recall</TableHead>
-                  <TableHead className="font-semibold text-xs py-2 px-3 text-right">F1 Score</TableHead>
-                  <TableHead className="font-semibold text-xs py-2 px-3 text-right">Hallucination</TableHead>
-                  <TableHead className="font-semibold text-xs py-2 px-4 text-right">Failures</TableHead>
+                <TableRow>
+                  <TableHead>Model</TableHead>
+                  <TableHead numeric>Right action</TableHead>
+                  <TableHead numeric>Exact match</TableHead>
+                  <TableHead numeric>Precision</TableHead>
+                  <TableHead numeric>Recall</TableHead>
+                  <TableHead numeric>F1</TableHead>
+                  <TableHead numeric>Invented</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {evaluationRows.map((row) => (
-                  <TableRow
-                    key={row.name}
-                    className={
-                      row.highlight
-                        ? "hover:bg-primary/5 bg-primary/5 font-medium border-l-2 border-l-primary"
-                        : "hover:bg-muted/10 font-medium"
-                    }
-                  >
-                    <TableCell className="text-xs py-2.5 px-4">
-                      <div className="flex items-center gap-2">
-                        <span className={row.highlight ? "font-bold text-foreground whitespace-nowrap" : "font-semibold text-foreground whitespace-nowrap"}>
-                          {row.name}
-                        </span>
-                        <Badge variant={row.badgeVariant} className="text-[10px] py-0 px-1.5 whitespace-nowrap shrink-0">
-                          {row.badge}
-                        </Badge>
-                      </div>
+                  <TableRow key={row.name} className={row.highlight ? "bg-primary-soft" : undefined}>
+                    <TableCell>
+                      <span className={row.highlight ? "font-semibold" : "font-medium"}>{row.name}</span>{" "}
+                      <Badge variant={row.badgeVariant} noMark>
+                        {row.badge}
+                      </Badge>
                     </TableCell>
-                    <TableCell className={`text-xs py-2.5 px-3 text-right ${row.highlight ? "font-bold text-pine" : "font-semibold"}`}>
-                      {row.actionAccuracy}
-                    </TableCell>
-                    <TableCell className={`text-xs py-2.5 px-3 text-right ${row.highlight ? "font-bold text-pine" : "font-semibold"}`}>
-                      {row.exactMatch}
-                    </TableCell>
-                    <TableCell className="text-xs py-2.5 px-3 text-right">
-                      {row.precision}
-                    </TableCell>
-                    <TableCell className="text-xs py-2.5 px-3 text-right">
-                      {row.recall}
-                    </TableCell>
-                    <TableCell className={`text-xs py-2.5 px-3 text-right ${row.highlight ? "font-bold text-pine" : "font-semibold"}`}>
-                      {row.f1}
-                    </TableCell>
-                    <TableCell className="text-xs py-2.5 px-3 text-right text-success font-semibold">
-                      {row.hallucination}
-                    </TableCell>
-                    <TableCell className="text-xs py-2.5 px-4 text-right">
-                      {row.failures}
-                    </TableCell>
+                    <TableCell numeric className={row.highlight ? "font-semibold text-pine" : undefined}>{row.actionAccuracy}</TableCell>
+                    <TableCell numeric className={row.highlight ? "font-semibold text-pine" : undefined}>{row.exactMatch}</TableCell>
+                    <TableCell numeric>{row.precision}</TableCell>
+                    <TableCell numeric>{row.recall}</TableCell>
+                    <TableCell numeric className={row.highlight ? "font-semibold text-pine" : undefined}>{row.f1}</TableCell>
+                    <TableCell numeric>{row.hallucination}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>
             </Table>
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </section>
 
-      {/* Benchmark Cases — Clean Accordion Drop-downs */}
-      <div className="space-y-3.5">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <section aria-labelledby="cases-h" className="space-y-4">
+        <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h2 className="text-base font-bold text-foreground">Benchmark Cases</h2>
-            <p className="text-xs text-muted-foreground">
-              All {data?.totalCases ?? "..."} customer scenarios with drop-down menus revealing the tested inquiry, policy demands, and model output.
+            <h2 id="cases-h" className="text-xl font-semibold">
+              Every case
+            </h2>
+            <p className="text-[15px] text-muted-foreground">
+              {filteredCases.length} of {total} shown. Open a case to see the email, the right answer, and what the engine did.
             </p>
           </div>
-
-          <div className="flex items-center gap-2 w-full sm:w-auto">
-            {/* Search bar */}
-            <div className="relative flex-1 sm:w-60">
-              <MagnifyingGlass size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
+          <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
+            <div className="relative w-full sm:w-64">
+              <label htmlFor="case-search" className="sr-only">
+                Search cases
+              </label>
+              <MagnifyingGlass aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-subtle-foreground" />
               <input
-                type="text"
-                placeholder="Search case ID, keyword..."
+                id="case-search"
+                type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-card border border-border/70 rounded-lg pl-7 pr-2.5 py-1 text-xs text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:border-pine/60"
+                placeholder="Search cases"
+                className="h-11 w-full rounded-md border border-border-strong bg-surface pl-9 pr-3 text-[15px] placeholder:text-subtle-foreground"
               />
             </div>
-
-            {/* Expand / Collapse All buttons */}
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={handleExpandAll}
-              className="text-xs h-7 px-2 flex items-center gap-1 border-border/70"
-              title="Expand all test case drop-downs"
-            >
-              <ArrowsOut size={12} />
-              <span className="hidden sm:inline">Expand All</span>
+            <Button variant="outline" onClick={handleExpandAll}>
+              Open all
             </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={handleCollapseAll}
-              className="text-xs h-7 px-2 flex items-center gap-1 border-border/70"
-              title="Collapse all test case drop-downs"
-            >
-              <ArrowsIn size={12} />
-              <span className="hidden sm:inline">Collapse</span>
+            <Button variant="outline" onClick={handleCollapseAll}>
+              Close all
             </Button>
           </div>
         </div>
 
-        {/* Category Filter Pills */}
-        <div className="flex flex-wrap gap-1.5">
-          <button
-            onClick={() => setActiveCategory("all")}
-            className={`px-2.5 py-0.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
-              activeCategory === "all"
-                ? "bg-primary text-primary-foreground shadow-xs"
-                : "bg-muted text-muted-foreground hover:bg-muted/80"
-            }`}
-          >
-            All ({data?.totalCases ?? 40})
+        <div role="tablist" aria-label="Case category" className="-mx-1 flex gap-1 overflow-x-auto px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <button type="button" role="tab" aria-selected={activeCategory === "all"} onClick={() => setActiveCategory("all")} className={chip(activeCategory === "all")}>
+            All {total}
           </button>
           {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setActiveCategory(cat)}
-              className={`px-2.5 py-0.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
-                activeCategory === cat
-                  ? "bg-primary text-primary-foreground shadow-xs"
-                  : "bg-muted text-muted-foreground hover:bg-muted/80"
-              }`}
-            >
+            <button key={cat} type="button" role="tab" aria-selected={activeCategory === cat} onClick={() => setActiveCategory(cat)} className={chip(activeCategory === cat)}>
               {cat}
             </button>
           ))}
         </div>
 
-        {/* 40 Cases — Accordion Drop-downs */}
-        <div className="space-y-2.5">
-          {filteredCases.map((c) => {
-            const isExpanded = Boolean(expandedCases[c.id]);
-            const isExactAndAction = c.got.exactMatch && c.got.actionCorrect;
-            const isActionOnly = c.got.actionCorrect && !c.got.exactMatch;
-
-            return (
-              <Card
-                key={c.id}
-                className="border-border/70 bg-card/60 shadow-xs hover:border-border transition-all overflow-hidden"
-              >
-                {/* Accordion Dropdown Header — Always Visible */}
-                <div
-                  onClick={() => toggleCase(c.id)}
-                  className="py-2.5 px-3.5 flex items-center justify-between gap-3 cursor-pointer select-none hover:bg-muted/20 transition-colors"
-                >
-                  <div className="flex items-center gap-2 flex-wrap min-w-0">
-                    <span className="text-xs font-bold text-foreground bg-muted/80 px-1.5 py-0.5 rounded border border-border/60 shrink-0">
-                      {c.id}
-                    </span>
-                    <Badge variant="neutral" className="text-[10px] uppercase tracking-wide shrink-0">
-                      {c.category}
-                    </Badge>
-                    <span className="text-xs font-medium text-foreground truncate max-w-[280px] sm:max-w-md">
-                      {c.subject}
-                    </span>
-                    {c.turnsCount > 1 && (
-                      <Badge variant="info" className="text-[10px] shrink-0">
-                        {c.turnsCount} turns
-                      </Badge>
-                    )}
-                  </div>
-
-                  <div className="flex items-center gap-2 shrink-0">
-                    {isExactAndAction ? (
-                      <Badge variant="success" className="text-[11px] py-0 px-2 flex items-center gap-1">
-                        <CheckCircle size={13} weight="bold" />
-                        <span className="hidden sm:inline">Exact Match</span>
-                      </Badge>
-                    ) : isActionOnly ? (
-                      <Badge variant="info" className="text-[11px] py-0 px-2 flex items-center gap-1">
-                        <CheckCircle size={13} />
-                        <span className="hidden sm:inline">Action Match</span>
-                      </Badge>
-                    ) : (
-                      <Badge variant="warning" className="text-[11px] py-0 px-2 flex items-center gap-1">
-                        <WarningCircle size={13} weight="bold" />
-                        <span className="hidden sm:inline">Action Mismatch</span>
-                      </Badge>
-                    )}
-
-                    <div
-                      className={`p-0.5 rounded text-muted-foreground hover:text-foreground transition-transform duration-200 ${
-                        isExpanded ? "rotate-180" : ""
-                      }`}
-                    >
-                      <CaretDown size={15} weight="bold" />
-                    </div>
-                  </div>
-                </div>
-
-                {/* Dropdown Content */}
-                {isExpanded && (
-                  <CardContent className="px-4 pb-4 pt-1 space-y-3 border-t border-border/40 bg-muted/5">
-                    {/* 1. Tested Customer Inquiry (Input) */}
-                    <div className="space-y-1 pt-2">
-                      <div className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider flex items-center gap-1.5">
-                        <ChatCircleText size={13} className="text-pine" />
-                        <span>Tested Customer Inquiry (Input)</span>
-                      </div>
-                      <div className="bg-muted/40 border border-border/50 rounded-lg p-3 text-xs text-foreground font-sans whitespace-pre-wrap leading-relaxed select-text">
-                        {c.testedContent}
-                      </div>
-                    </div>
-
-                    {c.attachments.length > 0 && (
-                      <div className="space-y-1">
-                        <div className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider flex items-center gap-1.5">
-                          <DownloadSimple size={13} className="text-pine" />
-                          <span>Original Customer Documents</span>
-                        </div>
-                        <div className="bg-background/90 border border-border/50 rounded-lg p-2.5 flex flex-wrap gap-2">
-                          {c.attachments.map((attachment) => (
-                            <a key={attachment.filename} href={attachment.available ? attachment.url : undefined} target={attachment.available ? "_blank" : undefined} rel={attachment.available ? "noreferrer" : undefined} className={`inline-flex items-center gap-1.5 rounded border px-2 py-1 text-xs ${attachment.available ? "border-pine/30 bg-primary/5 text-pine hover:bg-primary/10" : "border-border/60 text-muted-foreground cursor-not-allowed"}`} aria-disabled={!attachment.available}>
-                              <DownloadSimple size={12} />
-                              {attachment.filename}
-                            </a>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-
-                    {/* 2. Expected Requirements (Benchmark Ground Truth) */}
-                    <div className="space-y-1">
-                      <div className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider flex items-center gap-1.5">
-                        <CheckCircle size={13} className="text-emerald-500" />
-                        <span>Ground Truth (Expected Requirements)</span>
-                      </div>
-                      <div className="bg-background/90 border border-border/50 rounded-lg p-2.5 flex flex-wrap items-center gap-2">
-                        <Badge variant="neutral" className="text-xs font-semibold">
-                          Action: {c.expected.action}
-                        </Badge>
-                        <div className="h-3.5 w-px bg-border/60 mx-1 hidden sm:block" />
-                        <span className="text-xs text-muted-foreground font-medium">Demands:</span>
-                        {Object.entries(c.expected.quantities).length > 0 ? (
-                          Object.entries(c.expected.quantities).map(([unit, qty]) => (
-                            <span
-                              key={unit}
-                              className="inline-flex items-center px-1.5 py-0.5 rounded text-xs bg-muted text-foreground border border-border/60"
-                            >
-                              {unit}: <strong className="ml-1 text-pine">{qty}</strong>
-                            </span>
-                          ))
-                        ) : (
-                          <span className="text-xs text-muted-foreground italic">
-                            None stated (Scope closed or unquantified)
-                          </span>
-                        )}
-                      </div>
-                    </div>
-
-                    {/* 3. AI Extracted Output */}
-                    <div className="space-y-1">
-                      <div className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider flex items-center gap-1.5">
-                        <Brain size={13} className="text-pine" />
-                        <span>AI Model Output (Extracted Demands)</span>
-                      </div>
-                      <div className="bg-background/90 border border-border/50 rounded-lg p-2.5 flex flex-wrap items-center gap-2">
-                        <Badge
-                          variant={c.got.actionCorrect ? "success" : "danger"}
-                          className="text-xs font-semibold flex items-center gap-1"
-                        >
-                          Action: {c.got.action}
-                          {c.got.actionCorrect ? <Check size={12} weight="bold" /> : <X size={12} weight="bold" />}
-                        </Badge>
-
-                        <div className="h-3.5 w-px bg-border/60 mx-1 hidden sm:block" />
-                        <span className="text-xs text-muted-foreground font-medium">Extracted:</span>
-
-                        {Object.entries(c.got.quantities).length > 0 ? (
-                          Object.entries(c.got.quantities).map(([unit, qty]) => {
-                            const expQty = c.expected.quantities[unit];
-                            const isMatch = expQty === qty;
-                            return (
-                              <span
-                                key={unit}
-                                className={`inline-flex items-center px-1.5 py-0.5 rounded text-xs border ${
-                                  isMatch
-                                    ? "bg-success-soft text-success-soft-foreground border-success/30"
-                                    : "bg-danger-soft text-danger-soft-foreground border-danger/30"
-                                }`}
-                              >
-                                {unit}: <strong className="ml-1">{qty}</strong>
-                                {isMatch ? " ✓" : ` (exp: ${expQty ?? 0}) ✗`}
-                              </span>
-                            );
-                          })
-                        ) : (
-                          <span className="text-xs text-muted-foreground italic">
-                            No positive units extracted
-                          </span>
-                        )}
-
-                        {c.got.hallucinations && c.got.hallucinations.length > 0 && (
-                          <Badge variant="danger" className="text-[10px] ml-auto">
-                            Flagged: {c.got.hallucinations.join(", ")}
-                          </Badge>
-                        )}
-                      </div>
-                    </div>
-
-                    {/* 4. Generated Outbound Reply Mail */}
-                    {c.replyEmail && (
-                      <div className="space-y-1">
-                        <div className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider flex items-center justify-between">
-                          <div className="flex items-center gap-1.5">
-                            <EnvelopeSimple size={13} className="text-pine" />
-                            <span>Generated Outbound Reply Mail</span>
-                          </div>
-                          <Badge
-                            variant={
-                              c.replyEmail.type === "quote"
-                                ? "success"
-                                : c.replyEmail.type === "clarification"
-                                ? "info"
-                                : "warning"
-                            }
-                            className="text-[10px] capitalize"
-                          >
-                            {c.replyEmail.type === "quote"
-                              ? "Quotation Email"
-                              : c.replyEmail.type === "clarification"
-                              ? "Clarification Request"
-                              : "Enterprise Review"}
-                          </Badge>
-                        </div>
-                        <div className="bg-background/95 border border-border/60 rounded-lg overflow-hidden shadow-xs">
-                          <div className="bg-muted/40 px-3 py-1.5 border-b border-border/50 flex flex-wrap items-center justify-between text-[11px] gap-2">
-                            <div className="flex items-center gap-2 text-muted-foreground min-w-0">
-                              <span className="font-semibold text-foreground shrink-0">Subject:</span>
-                              <span className="truncate max-w-[280px] sm:max-w-md font-mono">{c.replyEmail.subject}</span>
-                            </div>
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                              className="h-6 px-2 text-[10px] flex items-center gap-1 cursor-pointer text-muted-foreground hover:text-foreground shrink-0"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                if (c.replyEmail?.bodyText) {
-                                  navigator.clipboard.writeText(c.replyEmail.bodyText);
-                                  setCopiedCaseId(c.id);
-                                  setTimeout(() => setCopiedCaseId(null), 2000);
-                                }
-                              }}
-                            >
-                              {copiedCaseId === c.id ? (
-                                <>
-                                  <Check size={11} className="text-success" />
-                                  <span className="text-success font-semibold">Copied</span>
-                                </>
-                              ) : (
-                                <>
-                                  <Copy size={11} />
-                                  <span>Copy Email</span>
-                                </>
-                              )}
-                            </Button>
-                          </div>
-                          <div className="p-4 text-xs text-foreground font-sans select-text bg-card/40 max-h-96 overflow-y-auto">
-                            <EmailBody text={c.replyEmail.bodyText} />
-                          </div>
-                        </div>
-                      </div>
-                    )}
-
-                    {/* 5. Pricing & Sizing Breakdown (Financial Audit) */}
-                    {c.pricingDetails && (
-                      <div className="space-y-1">
-                        <div className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider flex items-center justify-between">
-                          <div className="flex items-center gap-1.5">
-                            <Receipt size={13} className="text-pine" />
-                            <span>Pricing & Sizing Breakdown (Commercial Audit)</span>
-                          </div>
-                          <Badge
-                            variant={
-                              c.pricingDetails.status === "quoted"
-                                ? "success"
-                                : c.pricingDetails.status === "awaiting_clarification"
-                                ? "neutral"
-                                : "warning"
-                            }
-                            className="text-[10px]"
-                          >
-                            {c.pricingDetails.status === "quoted"
-                              ? "Quoted & Validated"
-                              : c.pricingDetails.status === "awaiting_clarification"
-                              ? "Awaiting Information"
-                              : "Senior Sales Review"}
-                          </Badge>
-                        </div>
-
-                        {c.pricingDetails.status === "quoted" ? (
-                          <div className="bg-background/95 border border-border/60 rounded-lg p-3 space-y-3 shadow-xs">
-                            {/* Summary Cards */}
-                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                              <div className="p-2 rounded-md bg-muted/40 border border-border/40">
-                                <span className="text-[10px] text-muted-foreground uppercase font-semibold block">Recommended Plan</span>
-                                <span className="text-sm font-bold text-foreground">{c.pricingDetails.recommendedPlan}</span>
-                              </div>
-                              <div className="p-2 rounded-md bg-primary/5 border border-pine/20">
-                                <span className="text-[10px] text-muted-foreground uppercase font-semibold block">Total Annual Price</span>
-                                <span className="text-sm font-bold text-pine">{c.pricingDetails.totalFormatted}</span>
-                              </div>
-                              <div className="p-2 rounded-md bg-muted/40 border border-border/40">
-                                <span className="text-[10px] text-muted-foreground uppercase font-semibold block">Billing Cadence</span>
-                                <span className="text-sm font-bold text-foreground">Annual ({c.pricingDetails.currency})</span>
-                              </div>
-                            </div>
-
-                            {/* Comparison Line */}
-                            {c.pricingDetails.comparisonLine && (
-                              <div className="text-[11px] text-muted-foreground bg-muted/20 border-l-2 border-pine/50 pl-2.5 py-1 italic">
-                                {c.pricingDetails.comparisonLine}
-                              </div>
-                            )}
-
-                            {/* Line items table */}
-                            {c.pricingDetails.lineItems.length > 0 && (
-                              <div className="border border-border/60 rounded-md overflow-hidden">
-                                <Table>
-                                  <TableHeader>
-                                    <TableRow className="bg-muted/30 border-b border-border/50">
-                                      <TableHead className="text-[11px] py-1.5 px-3 font-semibold text-left">Item / Subscription</TableHead>
-                                      <TableHead className="text-[11px] py-1.5 px-2 font-semibold text-center">Qty</TableHead>
-                                      <TableHead className="text-[11px] py-1.5 px-3 font-semibold text-left">What it covers</TableHead>
-                                      <TableHead className="text-[11px] py-1.5 px-2 font-semibold text-right">Unit Rate</TableHead>
-                                      <TableHead className="text-[11px] py-1.5 px-3 font-semibold text-right">Annual Total</TableHead>
-                                    </TableRow>
-                                  </TableHeader>
-                                  <TableBody>
-                                    {c.pricingDetails.lineItems.map((item, idx) => (
-                                      <TableRow key={idx} className="border-b border-border/30 hover:bg-muted/10">
-                                        <TableCell className="text-xs py-1.5 px-3 font-medium text-foreground">
-                                          {item.description}
-                                        </TableCell>
-                                        <TableCell className="text-xs py-1.5 px-2 text-center text-muted-foreground">
-                                          {item.quantity}
-                                        </TableCell>
-                                        <TableCell className="text-xs py-1.5 px-3 text-muted-foreground">
-                                          {item.covers}
-                                        </TableCell>
-                                        <TableCell className="text-xs py-1.5 px-2 text-right text-muted-foreground font-mono">
-                                          {item.unitPriceFormatted}
-                                        </TableCell>
-                                        <TableCell className="text-xs py-1.5 px-3 text-right font-semibold text-foreground font-mono">
-                                          {item.lineTotalFormatted}
-                                        </TableCell>
-                                      </TableRow>
-                                    ))}
-                                    <TableRow className="bg-muted/20 font-bold">
-                                      <TableCell colSpan={4} className="text-xs py-2 px-3 text-right">
-                                        Grand Total (Billed Annually):
-                                      </TableCell>
-                                      <TableCell className="text-xs py-2 px-3 text-right text-pine font-bold font-mono">
-                                        {c.pricingDetails.totalFormatted}
-                                      </TableCell>
-                                    </TableRow>
-                                  </TableBody>
-                                </Table>
-                              </div>
-                            )}
-
-                            {/* Resource Coverage Checklist */}
-                            {c.pricingDetails.coverage.length > 0 && (
-                              <div className="space-y-1.5 pt-1">
-                                <span className="text-[10px] text-muted-foreground uppercase font-semibold block">Resource Coverage Audit</span>
-                                <div className="flex flex-wrap gap-1.5">
-                                  {c.pricingDetails.coverage.map((cov) => (
-                                    <span
-                                      key={cov.unit}
-                                      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] border ${
-                                        cov.isSufficient
-                                          ? "bg-success-soft text-success-soft-foreground border-success/30"
-                                          : "bg-danger-soft text-danger-soft-foreground border-danger/30"
-                                      }`}
-                                    >
-                                      {cov.isSufficient ? <Check size={11} weight="bold" /> : <X size={11} weight="bold" />}
-                                      <span>
-                                        {cov.label}: <strong>{cov.totalCovered}</strong> covered
-                                        {cov.required > 0 ? ` (demanded: ${cov.required})` : ""}
-                                      </span>
-                                    </span>
-                                  ))}
-                                </div>
-                              </div>
-                            )}
-
-                            {/* Official PDF Proposal Action Bar */}
-                            {c.pricingDetails.pdfUrl && (
-                              <div className="space-y-2 pt-2 border-t border-border/40">
-                                <div className="flex flex-wrap items-center justify-between gap-2">
-                                  <div className="flex items-center gap-2">
-                                    <Button
-                                      variant={activePdfCaseId === c.id ? "default" : "outline"}
-                                      size="sm"
-                                      className="h-7 text-xs flex items-center gap-1.5 border-pine/40 shadow-xs cursor-pointer"
-                                      onClick={(e) => {
-                                        e.stopPropagation();
-                                        togglePdf(c.id);
-                                      }}
-                                    >
-                                      <FilePdf size={14} weight="bold" />
-                                      <span>{activePdfCaseId === c.id ? "Close PDF Proposal" : "View PDF Proposal"}</span>
-                                    </Button>
-
-                                    <a
-                                      href={c.pricingDetails.pdfUrl}
-                                      target="_blank"
-                                      rel="noreferrer"
-                                      className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground h-7 px-2 font-medium"
-                                      onClick={(e) => e.stopPropagation()}
-                                    >
-                                      <ArrowSquareOut size={13} />
-                                      <span>Open in New Tab</span>
-                                    </a>
-                                  </div>
-
-                                  <a
-                                    href={c.pricingDetails.pdfUrl}
-                                    download={`Site24x7-Proposal-${c.id}.pdf`}
-                                    className="inline-flex items-center gap-1.5 text-xs text-pine hover:underline h-7 px-2 font-medium"
-                                    onClick={(e) => e.stopPropagation()}
-                                  >
-                                    <DownloadSimple size={13} weight="bold" />
-                                    <span>Download Vector PDF</span>
-                                  </a>
-                                </div>
-
-                                {/* In-line Embedded PDF Proposal Viewer */}
-                                {activePdfCaseId === c.id && (
-                                  <div className="rounded-lg border border-border/70 overflow-hidden bg-background shadow-xs mt-2">
-                                    <div className="bg-muted/50 px-3 py-1.5 border-b border-border/50 flex items-center justify-between text-xs">
-                                      <div className="flex items-center gap-1.5 font-medium text-foreground">
-                                        <FilePdf size={14} className="text-danger" weight="bold" />
-                                        <span>Official Site24x7 Vector PDF Proposal — Case {c.id}</span>
-                                      </div>
-                                      <Button
-                                        variant="ghost"
-                                        size="sm"
-                                        className="h-6 px-2 text-[10px] text-muted-foreground hover:text-foreground"
-                                        onClick={(e) => {
-                                          e.stopPropagation();
-                                          setActivePdfCaseId(null);
-                                        }}
-                                      >
-                                        Close Preview
-                                      </Button>
-                                    </div>
-                                    <iframe
-                                      src={c.pricingDetails.pdfUrl}
-                                      title={`Site24x7 Proposal PDF for ${c.id}`}
-                                      className="w-full h-[520px] border-0 bg-muted/10"
-                                    />
-                                  </div>
-                                )}
-                              </div>
-                            )}
-                          </div>
-                        ) : (
-                          <div className="bg-muted/20 border border-border/50 rounded-lg p-3 text-xs text-muted-foreground flex items-center gap-2">
-                            <Info size={14} className="text-pine shrink-0" />
-                            <span>{c.pricingDetails.comparisonLine}</span>
-                          </div>
-                        )}
-                      </div>
-                    )}
-                  </CardContent>
-                )}
-              </Card>
-            );
-          })}
-        </div>
-      </div>
+        {loadError ? (
+          <div role="alert" className="rounded-xl border border-danger p-6 text-[15px]">
+            The benchmark data did not load.{" "}
+            <button type="button" className="text-pine underline underline-offset-2" onClick={() => void fetchOverview()}>
+              Try again
+            </button>
+          </div>
+        ) : !data ? (
+          <p aria-busy="true" className="text-[15px] text-muted-foreground">
+            Loading cases.
+          </p>
+        ) : filteredCases.length === 0 ? (
+          <p className="rounded-xl border border-dashed border-border-strong p-6 text-[15px] text-muted-foreground">No cases match.</p>
+        ) : (
+          <ul className="space-y-3">
+            {filteredCases.map((c) => (
+              <CaseRow key={c.id} c={c} open={Boolean(expandedCases[c.id])} onToggle={() => toggleCase(c.id)} />
+            ))}
+          </ul>
+        )}
+      </section>
     </div>
   );
 }

@@ -386,7 +386,7 @@ writeToAll('mm-diagram-hybrid-sdwan.jpg', sdwanJpg);
 // 5. Scanned PDFs (Render raster scan image into PDF with pdf-lib)
 // -------------------------------------------------------------
 function makeScannedPoSvg(poNumber, vendor, items) {
-  const itemRows = items.map((it, idx) => `
+  const _itemRows = items.map((it, idx) => `
     <tr>
       <td style="padding: 8px; border: 1px solid #444; text-align: center;">${idx + 1}</td>
       <td style="padding: 8px; border: 1px solid #444;">${it.desc}</td>

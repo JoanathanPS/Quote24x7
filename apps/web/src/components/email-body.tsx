@@ -33,7 +33,7 @@ export function EmailBody({ text, className }: EmailBodyProps) {
               key={idx}
               className="my-3 overflow-x-auto rounded-lg border border-border bg-card/60 shadow-xs"
             >
-              <table className="w-full border-collapse text-left text-xs">
+              <table className="w-full border-collapse text-left text-[13px]">
                 <thead>
                   <tr className="border-b border-border bg-muted/60 text-muted-foreground font-semibold">
                     {block.headers.map((h, hIdx) => {
@@ -74,7 +74,7 @@ export function EmailBody({ text, className }: EmailBodyProps) {
                             <td
                               key={cIdx}
                               className={cn(
-                                "px-3.5 py-2 text-xs",
+                                "px-3.5 py-2 text-[13px]",
                                 isLast
                                   ? "text-right font-medium tabular-nums font-mono whitespace-nowrap"
                                   : isQty
@@ -113,7 +113,7 @@ export function EmailBody({ text, className }: EmailBodyProps) {
           <button
             type="button"
             onClick={() => setShowQuoted((v) => !v)}
-            className="text-[11px] font-medium text-muted-foreground hover:text-foreground"
+            className="text-[13px] font-medium text-muted-foreground hover:text-foreground"
           >
             {showQuoted ? "Hide quoted text" : "Show quoted text"}
           </button>

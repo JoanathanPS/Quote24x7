@@ -96,7 +96,7 @@ export function MessageAttachmentsList({
 
   return (
     <div className={cn("space-y-2 pt-2 border-t border-border/40", className)}>
-      <div className="flex items-center gap-1.5 text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
+      <div className="flex items-center gap-1.5 text-[13px] font-semibold text-muted-foreground">
         <Paperclip className="h-3 w-3" />
         <span>Attachments ({dedupedAttachments.length})</span>
       </div>
@@ -223,14 +223,14 @@ function AttachmentCard({
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-xs font-semibold text-foreground truncate max-w-[240px]">
+              <span className="text-[13px] font-semibold text-foreground truncate max-w-[240px]">
                 {att.name}
               </span>
-              <Badge variant={formatBadgeVariant()} className="text-[10px] uppercase font-mono px-1.5 py-0 h-4">
+              <Badge variant={formatBadgeVariant()} className="text-[13px] font-mono px-1.5 py-0 h-4">
                 {kind}
               </Badge>
             </div>
-            <p className="text-[11px] text-muted-foreground">
+            <p className="text-[13px] text-muted-foreground">
               {sizeKb} KB
               {hasExtractedText && ` • ${lineCount} line${lineCount === 1 ? "" : "s"} extracted`}
             </p>
@@ -253,7 +253,7 @@ function AttachmentCard({
             <button
               type="button"
               onClick={() => setExpanded(!expanded)}
-              className="flex items-center gap-1 text-[11px] font-medium text-pine hover:underline px-1.5 py-0.5 rounded select-none"
+              className="flex items-center gap-1 text-[13px] font-medium text-pine hover:underline px-1.5 py-0.5 rounded select-none"
             >
               {expanded ? (
                 <>
@@ -272,15 +272,15 @@ function AttachmentCard({
       </div>
 
       {expanded && hasExtractedText && (
-        <div className="border-t border-border/50 bg-surface-sunken/40 p-2.5 text-xs">
+        <div className="border-t border-border/50 bg-surface-sunken/40 p-2.5 text-[13px]">
           <div className="flex items-center justify-between mb-1.5 pb-1 border-b border-border/40">
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+            <span className="text-[13px] font-semibold text-muted-foreground">
               Extracted Specification Content
             </span>
             <button
               type="button"
               onClick={handleCopy}
-              className="flex items-center gap-1 text-[11px] text-muted-foreground hover:text-foreground"
+              className="flex items-center gap-1 text-[13px] text-muted-foreground hover:text-foreground"
             >
               {copied ? (
                 <>
@@ -295,7 +295,7 @@ function AttachmentCard({
               )}
             </button>
           </div>
-          <pre className="font-mono text-[11px] text-foreground/90 whitespace-pre-wrap max-h-60 overflow-y-auto leading-relaxed p-2 rounded bg-surface border border-border/40">
+          <pre className="font-mono text-[13px] text-foreground/90 whitespace-pre-wrap max-h-60 overflow-y-auto leading-relaxed p-2 rounded bg-surface border border-border/40">
             {att.extractedText}
           </pre>
         </div>

@@ -44,19 +44,19 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
         {label && (
           <label
             htmlFor={inputId}
-            className="block text-xs font-medium text-foreground select-none"
+            className="block text-[13px] font-medium text-foreground select-none"
           >
             {label}
           </label>
         )}
         {inputElement}
         {error && (
-          <p id={`${inputId}-error`} className="text-xs text-danger">
+          <p id={`${inputId}-error`} className="text-[13px] text-danger">
             {error}
           </p>
         )}
         {!error && helperText && (
-          <p id={`${inputId}-helper`} className="text-xs text-muted-foreground">
+          <p id={`${inputId}-helper`} className="text-[13px] text-muted-foreground">
             {helperText}
           </p>
         )}

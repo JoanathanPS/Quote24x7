@@ -111,7 +111,7 @@ async function createMultiPagePdf(spec) {
 }
 
 // 4. Helper to build a valid PNG buffer of width x height
-function createPngBuffer(width, height, drawBoxCount = 4) {
+function _createPngBuffer(width, height, drawBoxCount = 4) {
   const sig = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 
   const ihdr = Buffer.alloc(13);
@@ -182,7 +182,7 @@ function createPngBuffer(width, height, drawBoxCount = 4) {
 }
 
 // 5. Helper to generate Image-Only Scanned PDF (no text streams)
-async function createImageOnlyPdf(filename, pngBuffer) {
+async function _createImageOnlyPdf(filename, pngBuffer) {
   const doc = await PDFDocument.create();
   const pngImage = await doc.embedPng(pngBuffer);
   const page = doc.addPage([595.28, 841.89]);

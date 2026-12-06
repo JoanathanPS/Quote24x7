@@ -138,21 +138,21 @@ export default function HealthPage() {
         <div className="p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2.5">
-              <Badge variant={overallBadge.variant} className="px-2.5 py-1 text-xs font-semibold">
+              <Badge variant={overallBadge.variant} className="px-2.5 py-1 text-[13px] font-semibold">
                 Overall: {overallBadge.label}
               </Badge>
               <Badge
                 variant={health.sendingEnabled ? "success" : "warning"}
-                className="px-2.5 py-1 text-xs font-bold font-mono"
+                className="px-2.5 py-1 text-[13px] font-bold font-mono"
               >
                 {sendingStatusLabel}
               </Badge>
-              <span className="text-xs text-muted-foreground">
+              <span className="text-[13px] text-muted-foreground">
                 Checked: {formatDateTime(health.checkedAt)}
               </span>
             </div>
 
-            <div className="flex items-center gap-2 text-xs">
+            <div className="flex items-center gap-2 text-[13px]">
               <Link href="/settings" className="text-pine hover:underline font-medium">
                 Change in Settings →
               </Link>
@@ -167,13 +167,13 @@ export default function HealthPage() {
         <Card className="border-border bg-surface shadow-xs">
           <CardContent className="p-4 space-y-1">
             <div className="flex items-center justify-between">
-              <span className="text-xs text-muted-foreground font-medium">Queue Depth</span>
+              <span className="text-[13px] text-muted-foreground font-medium">Queue Depth</span>
               <Queue className="h-4 w-4 text-muted-foreground" />
             </div>
             <div className="text-2xl font-bold font-mono text-foreground">
               {health.queueDepth ?? 0}
             </div>
-            <span className="text-[11px] text-muted-foreground block">
+            <span className="text-[13px] text-muted-foreground block">
               Queued or in-flight dispatches
             </span>
           </CardContent>
@@ -183,7 +183,7 @@ export default function HealthPage() {
         <Card className="border-border bg-surface shadow-xs">
           <CardContent className="p-4 space-y-1">
             <div className="flex items-center justify-between">
-              <span className="text-xs text-muted-foreground font-medium">Stuck Messages (&gt;10m)</span>
+              <span className="text-[13px] text-muted-foreground font-medium">Stuck Messages (&gt;10m)</span>
               <Clock className="h-4 w-4 text-muted-foreground" />
             </div>
             <div
@@ -194,7 +194,7 @@ export default function HealthPage() {
             >
               {health.stuckMessagesOver10m ?? 0}
             </div>
-            <span className="text-[11px] text-muted-foreground block">
+            <span className="text-[13px] text-muted-foreground block">
               {(health.stuckMessagesOver10m ?? 0) > 0 ? "Requires operator reconciliation" : "Zero stuck messages"}
             </span>
           </CardContent>
@@ -204,13 +204,13 @@ export default function HealthPage() {
         <Card className="border-border bg-surface shadow-xs">
           <CardContent className="p-4 space-y-1">
             <div className="flex items-center justify-between">
-              <span className="text-xs text-muted-foreground font-medium">Last Webhook Inbound</span>
+              <span className="text-[13px] text-muted-foreground font-medium">Last Webhook Inbound</span>
               <Tray className="h-4 w-4 text-muted-foreground" />
             </div>
             <div className="text-sm font-semibold font-mono text-foreground truncate mt-1">
               {health.lastWebhookAt ? formatDateTime(health.lastWebhookAt) : "None observed"}
             </div>
-            <span className="text-[11px] text-muted-foreground block">
+            <span className="text-[13px] text-muted-foreground block">
               Recent MTA event receipt
             </span>
           </CardContent>
@@ -220,7 +220,7 @@ export default function HealthPage() {
         <Card className="border-border bg-surface shadow-xs">
           <CardContent className="p-4 space-y-1">
             <div className="flex items-center justify-between">
-              <span className="text-xs text-muted-foreground font-medium">Live AI Call Latency</span>
+              <span className="text-[13px] text-muted-foreground font-medium">Live AI Call Latency</span>
               <Lightning className="h-4 w-4 text-muted-foreground" />
             </div>
             <div className="text-2xl font-bold font-mono text-foreground">
@@ -228,7 +228,7 @@ export default function HealthPage() {
                 ? `${health.liveLatencyMs} ms`
                 : "None measured"}
             </div>
-            <span className="text-[11px] text-muted-foreground block">
+            <span className="text-[13px] text-muted-foreground block">
               Observed provider response time
             </span>
           </CardContent>
@@ -242,17 +242,17 @@ export default function HealthPage() {
             <CardTitle className="text-sm font-semibold text-foreground">
               Counts by Thread State
             </CardTitle>
-            <Badge variant="neutral" className="text-xs font-mono">
+            <Badge variant="neutral" className="text-[13px] font-mono">
               {totalThreads} total threads
             </Badge>
           </div>
-          <CardDescription className="text-xs">
+          <CardDescription className="text-[13px]">
             Measured distribution of customer threads across active lifecycle states.
           </CardDescription>
         </CardHeader>
         <CardContent className="p-5">
           {threadStateEntries.length === 0 ? (
-            <p className="text-xs text-muted-foreground text-center py-4">
+            <p className="text-[13px] text-muted-foreground text-center py-4">
               No threads recorded in store yet.
             </p>
           ) : (
@@ -262,7 +262,7 @@ export default function HealthPage() {
                   key={state}
                   className="rounded-lg border border-border/60 bg-surface-sunken/40 p-3 text-center space-y-1"
                 >
-                  <span className="text-[11px] uppercase tracking-wider text-muted-foreground font-medium block">
+                  <span className="text-[13px] text-muted-foreground font-medium block">
                     {state.replace("_", " ")}
                   </span>
                   <div className="text-xl font-bold font-mono text-foreground">
@@ -282,26 +282,26 @@ export default function HealthPage() {
             <CardTitle className="text-sm font-semibold text-foreground">
               AI vs Rules Engine Decisions (Last 24h)
             </CardTitle>
-            <CardDescription className="text-xs">
+            <CardDescription className="text-[13px]">
               How many thread decisions were made by the AI sales engineer versus the deterministic rules fallback, with the last error category.
             </CardDescription>
           </CardHeader>
           <CardContent className="p-5">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div className="rounded-lg border border-border/60 bg-surface-sunken/40 p-4 text-center space-y-1">
-                <span className="text-[11px] uppercase tracking-wider text-muted-foreground font-medium block">
+                <span className="text-[13px] text-muted-foreground font-medium block">
                   AI Decisions
                 </span>
                 <div className="text-2xl font-bold font-mono text-success">
                   {health.aiDecisionCounts.aiCount}
                 </div>
-                <span className="text-[11px] text-muted-foreground block">
+                <span className="text-[13px] text-muted-foreground block">
                   Gemini or Groq provider
                 </span>
               </div>
 
               <div className="rounded-lg border border-border/60 bg-surface-sunken/40 p-4 text-center space-y-1">
-                <span className="text-[11px] uppercase tracking-wider text-muted-foreground font-medium block">
+                <span className="text-[13px] text-muted-foreground font-medium block">
                   Rules Fallback
                 </span>
                 <div
@@ -312,19 +312,19 @@ export default function HealthPage() {
                 >
                   {health.aiDecisionCounts.rulesFallbackCount}
                 </div>
-                <span className="text-[11px] text-muted-foreground block">
+                <span className="text-[13px] text-muted-foreground block">
                   Deterministic engine took over
                 </span>
               </div>
 
               <div className="rounded-lg border border-border/60 bg-surface-sunken/40 p-4 text-center space-y-1">
-                <span className="text-[11px] uppercase tracking-wider text-muted-foreground font-medium block">
+                <span className="text-[13px] text-muted-foreground font-medium block">
                   Last Error
                 </span>
                 <div className="text-sm font-semibold font-mono text-foreground truncate mt-1">
                   {health.aiDecisionCounts.lastError ?? "None"}
                 </div>
-                <span className="text-[11px] text-muted-foreground block">
+                <span className="text-[13px] text-muted-foreground block">
                   Most recent failure category
                 </span>
               </div>
@@ -339,14 +339,14 @@ export default function HealthPage() {
           <CardTitle className="text-sm font-semibold text-foreground">
             Pipeline Components Status
           </CardTitle>
-          <CardDescription className="text-xs">
+          <CardDescription className="text-[13px]">
             Deterministic status of internal engines, webhooks, and persistence providers.
           </CardDescription>
         </CardHeader>
         <CardContent className="p-0">
           <Table>
             <TableHeader>
-              <TableRow className="bg-surface-sunken/60 text-xs">
+              <TableRow className="bg-surface-sunken/60 text-[13px]">
                 <TableHead>Component</TableHead>
                 <TableHead className="w-[120px]">Status</TableHead>
                 <TableHead>Diagnostic Detail</TableHead>
@@ -357,12 +357,12 @@ export default function HealthPage() {
               {health.components.map((comp) => {
                 const badge = getHealthLevelBadge(comp.level);
                 return (
-                  <TableRow key={comp.id} className="text-xs hover:bg-muted/20">
+                  <TableRow key={comp.id} className="text-[13px] hover:bg-muted/20">
                     <TableCell className="font-medium text-foreground py-3">
                       {comp.name}
                     </TableCell>
                     <TableCell className="py-3">
-                      <Badge variant={badge.variant} className="text-[10px]">
+                      <Badge variant={badge.variant} className="text-[13px]">
                         {badge.label}
                       </Badge>
                     </TableCell>
@@ -370,7 +370,7 @@ export default function HealthPage() {
                       {comp.detail}
                     </TableCell>
                     <TableCell numeric className="font-mono text-muted-foreground py-3">
-                      {comp.latencyMs !== null ? `${comp.latencyMs} ms` : "—"}
+                      {comp.latencyMs !== null ? `${comp.latencyMs} ms` : "n/a"}
                     </TableCell>
                   </TableRow>
                 );

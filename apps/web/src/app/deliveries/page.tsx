@@ -26,7 +26,6 @@ import type { DeliveryRecord, DeliveryStatus, DeliveryEvent } from "@/types/doma
 
 import {
   Card,
-  CardContent,
 } from "@/components/ui/card";
 import {
   Table,
@@ -91,8 +90,6 @@ export default function DeliveriesPage() {
   const [statusFilter, setStatusFilter] = React.useState<FilterStatus>("all");
   const [searchQuery, setSearchQuery] = React.useState("");
   const [selectedDelivery, setSelectedDelivery] = React.useState<DeliveryRecord | null>(null);
-  const [retryingId, setRetryingId] = React.useState<string | null>(null);
-  const [retryFeedback, setRetryFeedback] = React.useState<string | null>(null);
 
   // Summary counts
   const summary = React.useMemo(() => {
@@ -143,15 +140,6 @@ export default function DeliveriesPage() {
     });
   }, [deliveries, statusFilter, searchQuery]);
 
-  const handleRetryNow = (e: React.MouseEvent, delivery: DeliveryRecord) => {
-    e.stopPropagation();
-    setRetryingId(delivery.id);
-    setTimeout(() => {
-      setRetryingId(null);
-      setRetryFeedback(`Retry triggered for ${delivery.recipient}. Outbound dispatch queue updated.`);
-      setTimeout(() => setRetryFeedback(null), 4000);
-    }, 800);
-  };
 
   if (isLoading) {
     return (
@@ -192,98 +180,18 @@ export default function DeliveriesPage() {
 
   return (
     <div className="space-y-6 pb-12">
-      {/* Header */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2">
-            <PaperPlaneTilt className="h-6 w-6 text-pine" weight="duotone" />
-            <h1 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-              Email Deliveries & Provider Logs
-            </h1>
-          </div>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Outbound quotation transmissions, provider webhook events, retry queues, and dead-letter monitoring.
+          <h1 className="text-3xl font-semibold">Deliveries</h1>
+          <p className="mt-1 text-[15px] text-muted-foreground" aria-live="polite">
+            {summary.total} sent, {summary.delivered} delivered, {summary.queued} waiting, {summary.failed} failed or bounced.
           </p>
         </div>
-        <div className="flex items-center gap-2">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => refetch()}
-            className="h-9"
-          >
-            <ArrowsClockwise className="h-4 w-4 mr-1.5" />
-            Refresh
-          </Button>
-        </div>
-      </div>
+        <Button variant="outline" size="sm" onClick={() => refetch()}>
+          Refresh
+        </Button>
+      </header>
 
-      {/* Summary KPI Badges */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <Card className="border-border bg-surface shadow-xs">
-          <CardContent className="p-4 flex items-center justify-between">
-            <div>
-              <span className="text-xs text-muted-foreground block font-medium">Total Outbound Sent</span>
-              <span className="text-2xl font-bold text-foreground mt-0.5 block">
-                {summary.total}
-              </span>
-            </div>
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary-soft text-pine">
-              <EnvelopeSimple className="h-5 w-5" weight="bold" />
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card className="border-border bg-surface shadow-xs">
-          <CardContent className="p-4 flex items-center justify-between">
-            <div>
-              <span className="text-xs text-muted-foreground block font-medium">Successfully Delivered</span>
-              <span className="text-2xl font-bold text-success mt-0.5 block">
-                {summary.delivered}
-              </span>
-            </div>
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-success-soft text-success">
-              <CheckCircle className="h-5 w-5" weight="bold" />
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card className="border-border bg-surface shadow-xs">
-          <CardContent className="p-4 flex items-center justify-between">
-            <div>
-              <span className="text-xs text-muted-foreground block font-medium">In-flight / Queued</span>
-              <span className="text-2xl font-bold text-warning mt-0.5 block">
-                {summary.queued}
-              </span>
-            </div>
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-warning-soft text-warning">
-              <ClockCountdown className="h-5 w-5" weight="bold" />
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card className="border-border bg-surface shadow-xs">
-          <CardContent className="p-4 flex items-center justify-between">
-            <div>
-              <span className="text-xs text-muted-foreground block font-medium">Bounced / Failed</span>
-              <span className="text-2xl font-bold text-danger mt-0.5 block">
-                {summary.failed}
-              </span>
-            </div>
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-danger-soft text-danger">
-              <XCircle className="h-5 w-5" weight="bold" />
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-
-      {/* Feedback Toast Banner */}
-      {retryFeedback && (
-        <div className="flex items-center gap-2 p-3 rounded-lg border border-pine/30 bg-primary-soft text-xs text-primary-soft-foreground animate-fade-in">
-          <CheckCircle className="h-4 w-4 shrink-0 text-pine" weight="fill" />
-          <span>{retryFeedback}</span>
-        </div>
-      )}
 
       {/* Filters & Search */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
@@ -298,7 +206,7 @@ export default function DeliveriesPage() {
                 size="sm"
                 onClick={() => setStatusFilter(filter.value)}
                 className={cn(
-                  "h-8 px-3 text-xs whitespace-nowrap rounded-md font-medium",
+                  "h-8 px-3 text-[13px] whitespace-nowrap rounded-md font-medium",
                   isActive
                     ? "bg-surface text-foreground shadow-xs border border-border"
                     : "text-muted-foreground hover:text-foreground"
@@ -317,7 +225,7 @@ export default function DeliveriesPage() {
             placeholder="Search by recipient, subject, thread..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="pl-9 h-9 text-xs"
+            className="pl-9 h-9 text-[13px]"
           />
         </div>
       </div>
@@ -367,7 +275,7 @@ export default function DeliveriesPage() {
                   >
                     {/* Status */}
                     <TableCell>
-                      <Badge variant={s.variant} className="gap-1 text-[11px] font-medium py-0.5">
+                      <Badge variant={s.variant} className="gap-1 text-[13px] font-medium py-0.5">
                         <Icon className="h-3 w-3" weight="bold" />
                         <span>{s.label}</span>
                       </Badge>
@@ -378,14 +286,14 @@ export default function DeliveriesPage() {
                       <div className="font-medium text-foreground truncate" title={delivery.recipient}>
                         {delivery.recipient}
                       </div>
-                      <div className="text-xs text-muted-foreground truncate mt-0.5" title={delivery.subject}>
+                      <div className="text-[13px] text-muted-foreground truncate mt-0.5" title={delivery.subject}>
                         {delivery.subject}
                       </div>
-                      <div className="flex items-center gap-1.5 text-[10px] text-muted-foreground font-mono mt-0.5">
+                      <div className="flex items-center gap-1.5 text-[13px] text-muted-foreground font-mono mt-0.5">
                         {delivery.threadId.startsWith("th_") ? (
-                          <Badge variant="primary" className="text-[9px] py-0 px-1 font-mono">Live</Badge>
+                          <Badge variant="primary" className="text-[13px] py-0 px-1 font-mono">Live</Badge>
                         ) : (
-                          <Badge variant="neutral" className="text-[9px] py-0 px-1 font-mono">Seed</Badge>
+                          <Badge variant="neutral" className="text-[13px] py-0 px-1 font-mono">Seed</Badge>
                         )}
                         <span>{delivery.provider} • ID: {delivery.providerMessageId ?? "pending"}</span>
                       </div>
@@ -393,10 +301,10 @@ export default function DeliveriesPage() {
 
                     {/* Thread / Quote Links */}
                     <TableCell>
-                      <div className="flex flex-col gap-1 text-xs" onClick={(e) => e.stopPropagation()}>
+                      <div className="flex flex-col gap-1 text-[13px]" onClick={(e) => e.stopPropagation()}>
                         <Link
                           href={`/?thread=${delivery.threadId}`}
-                          className="inline-flex items-center gap-1 text-pine hover:underline font-mono text-[11px]"
+                          className="inline-flex items-center gap-1 text-pine hover:underline font-mono text-[13px]"
                           title="View Email Thread"
                         >
                           <EnvelopeSimple className="h-3 w-3" />
@@ -405,21 +313,21 @@ export default function DeliveriesPage() {
                         {delivery.quoteId ? (
                           <Link
                             href={`/quotes/${delivery.quoteId}`}
-                            className="inline-flex items-center gap-1 text-pine hover:underline font-mono text-[11px]"
+                            className="inline-flex items-center gap-1 text-pine hover:underline font-mono text-[13px]"
                             title="View Quote Document"
                           >
                             <Receipt className="h-3 w-3" />
                             <span>#{formatShortRef(delivery.quoteId)}</span>
                           </Link>
                         ) : (
-                          <span className="text-[11px] text-muted-foreground italic">No quote attached</span>
+                          <span className="text-[13px] text-muted-foreground italic">No quote attached</span>
                         )}
                       </div>
                     </TableCell>
 
                     {/* Attempts */}
                     <TableCell>
-                      <div className="text-xs font-mono">
+                      <div className="text-[13px] font-mono">
                         <span className={cn(
                           "font-semibold",
                           delivery.attemptCount >= delivery.maxAttempts && delivery.status !== "delivered"
@@ -430,7 +338,7 @@ export default function DeliveriesPage() {
                         </span>
                         <span className="text-muted-foreground"> / {delivery.maxAttempts}</span>
                       </div>
-                      <span className="text-[10px] text-muted-foreground block">
+                      <span className="text-[13px] text-muted-foreground block">
                         {formatRelativeTime(delivery.updatedAt)}
                       </span>
                     </TableCell>
@@ -439,66 +347,40 @@ export default function DeliveriesPage() {
                     <TableCell className="max-w-[200px]">
                       {delivery.lastErrorCode ? (
                         <div className="space-y-0.5">
-                          <Badge variant="danger" className="font-mono text-[10px] py-0">
+                          <Badge variant="danger" className="font-mono text-[13px] py-0">
                             {delivery.lastErrorCode}
                           </Badge>
                           <div
-                            className="text-[11px] text-danger-soft-foreground truncate"
+                            className="text-[13px] text-danger-soft-foreground truncate"
                             title={delivery.lastErrorMessage ?? undefined}
                           >
                             {delivery.lastErrorMessage ?? "Transmission error"}
                           </div>
                         </div>
                       ) : (
-                        <span className="text-xs text-muted-foreground">—</span>
+                        <span className="text-[13px] text-muted-foreground">n/a</span>
                       )}
                     </TableCell>
 
                     {/* Next Retry */}
                     <TableCell>
                       {delivery.nextRetryAt ? (
-                        <div className="text-xs font-mono text-warning">
+                        <div className="text-[13px] font-mono text-warning">
                           {formatDateTime(delivery.nextRetryAt)}
                         </div>
                       ) : (
-                        <span className="text-xs text-muted-foreground">None</span>
+                        <span className="text-[13px] text-muted-foreground">None</span>
                       )}
                     </TableCell>
 
                     {/* Actions */}
                     <TableCell numeric onClick={(e) => e.stopPropagation()}>
                       <div className="flex items-center justify-end gap-1.5">
-                        {delivery.retryEligible ? (
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            disabled={retryingId === delivery.id}
-                            onClick={(e) => handleRetryNow(e, delivery)}
-                            className="h-7 text-xs px-2 text-pine hover:text-primary-hover"
-                          >
-                            {retryingId === delivery.id ? (
-                              <ArrowsClockwise className="h-3.5 w-3.5 animate-spin mr-1" />
-                            ) : (
-                              <ArrowsClockwise className="h-3.5 w-3.5 mr-1" />
-                            )}
-                            Retry Now
-                          </Button>
-                        ) : (
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            disabled
-                            className="h-7 text-xs px-2 opacity-40 cursor-not-allowed"
-                            title="Not eligible for automatic retry"
-                          >
-                            No Retry
-                          </Button>
-                        )}
                         <Button
                           variant="ghost"
                           size="sm"
                           onClick={() => setSelectedDelivery(delivery)}
-                          className="h-7 text-xs px-2 text-muted-foreground hover:text-foreground"
+                          className="h-7 text-[13px] px-2 text-muted-foreground hover:text-foreground"
                           title="View Delivery Timeline"
                         >
                           <Eye className="h-3.5 w-3.5 mr-1" />
@@ -530,38 +412,38 @@ export default function DeliveriesPage() {
                 {(() => {
                   const s = getDeliveryStatusBadge(selectedDelivery.status);
                   return (
-                    <Badge variant={s.variant} className="text-xs">
+                    <Badge variant={s.variant} className="text-[13px]">
                       {s.label}
                     </Badge>
                   );
                 })()}
               </div>
-              <DialogDescription className="text-xs">
+              <DialogDescription className="text-[13px]">
                 Comprehensive provider dispatch events, recipient mailbox responses, and diagnostic records.
               </DialogDescription>
             </DialogHeader>
 
-            <div className="space-y-4 py-2 text-xs">
+            <div className="space-y-4 py-2 text-[13px]">
               {/* Delivery Meta Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 rounded-lg bg-muted/40 border border-border/40">
                 <div>
-                  <span className="text-muted-foreground block text-[11px]">Recipient Address:</span>
+                  <span className="text-muted-foreground block text-[13px]">Recipient Address:</span>
                   <span className="font-semibold text-foreground break-all">
                     {selectedDelivery.recipient}
                   </span>
                 </div>
                 <div>
-                  <span className="text-muted-foreground block text-[11px]">Subject:</span>
+                  <span className="text-muted-foreground block text-[13px]">Subject:</span>
                   <span className="text-foreground font-medium">{selectedDelivery.subject}</span>
                 </div>
                 <div>
-                  <span className="text-muted-foreground block text-[11px]">Provider Message ID:</span>
+                  <span className="text-muted-foreground block text-[13px]">Provider Message ID:</span>
                   <span className="font-mono text-foreground font-medium">
                     {selectedDelivery.providerMessageId ?? "Pending generation"}
                   </span>
                 </div>
                 <div>
-                  <span className="text-muted-foreground block text-[11px]">Provider & Attempts:</span>
+                  <span className="text-muted-foreground block text-[13px]">Provider & Attempts:</span>
                   <span className="text-foreground capitalize font-medium">
                     {selectedDelivery.provider} • Attempt {selectedDelivery.attemptCount} of {selectedDelivery.maxAttempts}
                   </span>
@@ -575,7 +457,7 @@ export default function DeliveriesPage() {
                     <XCircle className="h-4 w-4 shrink-0" weight="fill" />
                     <span>Last Transmission Diagnostic</span>
                     {selectedDelivery.lastErrorCode && (
-                      <Badge variant="danger" className="font-mono text-[10px] ml-auto">
+                      <Badge variant="danger" className="font-mono text-[13px] ml-auto">
                         Code: {selectedDelivery.lastErrorCode}
                       </Badge>
                     )}
@@ -588,7 +470,7 @@ export default function DeliveriesPage() {
 
               {/* Chronological Event Timeline */}
               <div className="space-y-2 pt-2">
-                <h4 className="font-semibold text-foreground uppercase tracking-wider text-[11px] flex items-center gap-1.5">
+                <h4 className="font-semibold text-foreground text-[13px] flex items-center gap-1.5">
                   <Clock className="h-3.5 w-3.5 text-muted-foreground" />
                   Chronological Event Timeline ({selectedDelivery.events.length} events)
                 </h4>
@@ -609,7 +491,7 @@ export default function DeliveriesPage() {
                         {/* Dot on line */}
                         <span
                           className={cn(
-                            "absolute -left-[31px] top-0.5 flex h-4 w-4 items-center justify-center rounded-full text-[9px] font-bold ring-4 ring-surface",
+                            "absolute -left-[31px] top-0.5 flex h-4 w-4 items-center justify-center rounded-full text-[13px] font-bold ring-4 ring-surface",
                             eventBadge
                           )}
                         >
@@ -618,14 +500,14 @@ export default function DeliveriesPage() {
 
                         <div className="bg-surface border border-border/60 rounded-md p-3 shadow-2xs space-y-1">
                           <div className="flex items-center justify-between gap-2">
-                            <span className="font-semibold text-foreground uppercase tracking-wider text-[10px]">
+                            <span className="font-semibold text-foreground text-[13px]">
                               {event.status.replace("_", " ")}
                             </span>
-                            <span className="text-[11px] text-muted-foreground font-mono">
+                            <span className="text-[13px] text-muted-foreground font-mono">
                               {formatDateTime(event.at)}
                             </span>
                           </div>
-                          <p className="text-foreground text-xs leading-relaxed">
+                          <p className="text-foreground text-[13px] leading-relaxed">
                             {event.detail}
                           </p>
                         </div>
@@ -636,7 +518,7 @@ export default function DeliveriesPage() {
               </div>
 
               {/* Related Links */}
-              <div className="flex items-center justify-between pt-3 border-t border-border/40 text-xs">
+              <div className="flex items-center justify-between pt-3 border-t border-border/40 text-[13px]">
                 <div className="flex items-center gap-3">
                   <Link
                     href={`/?thread=${selectedDelivery.threadId}`}
@@ -656,18 +538,6 @@ export default function DeliveriesPage() {
                   )}
                 </div>
 
-                {selectedDelivery.retryEligible && (
-                  <Button
-                    variant="default"
-                    size="sm"
-                    disabled={retryingId === selectedDelivery.id}
-                    onClick={(e) => handleRetryNow(e, selectedDelivery)}
-                    className="h-8 text-xs"
-                  >
-                    <ArrowsClockwise className="h-3.5 w-3.5 mr-1" />
-                    Trigger Immediate Retry
-                  </Button>
-                )}
               </div>
             </div>
 

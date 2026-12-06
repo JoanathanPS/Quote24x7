@@ -212,14 +212,14 @@ export function DocumentViewer({
                 <DialogTitle className="text-base font-semibold truncate text-foreground">
                   {document.name}
                 </DialogTitle>
-                <Badge variant="neutral" className="text-[10px] uppercase font-mono px-1.5 py-0">
+                <Badge variant="neutral" className="text-[13px] font-mono px-1.5 py-0">
                   v{document.version}
                 </Badge>
-                <Badge variant="primary" className="text-[10px] capitalize px-1.5 py-0">
+                <Badge variant="primary" className="text-[13px] capitalize px-1.5 py-0">
                   {document.category.replace("_", " ")}
                 </Badge>
               </div>
-              <DialogDescription className="text-xs text-muted-foreground flex items-center gap-2 mt-0.5">
+              <DialogDescription className="text-[13px] text-muted-foreground flex items-center gap-2 mt-0.5">
                 <span>{(document.fileSizeBytes / 1024).toFixed(1)} KB</span>
                 <span>•</span>
                 <span>Uploaded {formatDateTime(document.createdAt)}</span>
@@ -230,7 +230,7 @@ export function DocumentViewer({
                   </>
                 )}
                 <span>•</span>
-                <span className="font-mono text-[10px] text-muted-foreground/80">
+                <span className="font-mono text-[13px] text-muted-foreground/80">
                   SHA: {document.sha256.substring(0, 8)}...
                 </span>
               </DialogDescription>
@@ -245,7 +245,7 @@ export function DocumentViewer({
                 size="sm"
                 onClick={handleReprocess}
                 disabled={isReprocessing}
-                className="h-8 gap-1.5 text-xs"
+                className="h-8 gap-1.5 text-[13px]"
                 title="Reprocess and re-extract document text"
               >
                 <ArrowClockwise className={cn("h-3.5 w-3.5", isReprocessing && "animate-spin")} />
@@ -257,7 +257,7 @@ export function DocumentViewer({
               variant="outline"
               size="sm"
               asChild
-              className="h-8 gap-1.5 text-xs"
+              className="h-8 gap-1.5 text-[13px]"
             >
               <a
                 href={`/api/v1/knowledge/${document.id}/raw?download=true`}
@@ -272,7 +272,7 @@ export function DocumentViewer({
               variant="outline"
               size="sm"
               asChild
-              className="h-8 gap-1.5 text-xs"
+              className="h-8 gap-1.5 text-[13px]"
               title="Open raw file in a new tab"
             >
               <a
@@ -316,14 +316,14 @@ export function DocumentViewer({
             <TabsList className="bg-transparent h-10 p-0 gap-4">
               <TabsTrigger
                 value="preview"
-                className="data-[state=active]:bg-transparent data-[state=active]:border-b-2 data-[state=active]:border-pine data-[state=active]:shadow-none rounded-none px-2 h-10 text-xs font-medium"
+                className="data-[state=active]:bg-transparent data-[state=active]:border-b-2 data-[state=active]:border-pine data-[state=active]:shadow-none rounded-none px-2 h-10 text-[13px] font-medium"
               >
                 <Article className="h-4 w-4 mr-1.5" />
                 Document Preview
               </TabsTrigger>
               <TabsTrigger
                 value="chunks"
-                className="data-[state=active]:bg-transparent data-[state=active]:border-b-2 data-[state=active]:border-pine data-[state=active]:shadow-none rounded-none px-2 h-10 text-xs font-medium"
+                className="data-[state=active]:bg-transparent data-[state=active]:border-b-2 data-[state=active]:border-pine data-[state=active]:shadow-none rounded-none px-2 h-10 text-[13px] font-medium"
               >
                 <ListNumbers className="h-4 w-4 mr-1.5" />
                 Extracted Chunks ({document.chunkCount || previewData?.chunks?.length || 0})
@@ -331,19 +331,19 @@ export function DocumentViewer({
             </TabsList>
           </Tabs>
 
-          <div className="flex items-center gap-2 text-xs text-muted-foreground">
+          <div className="flex items-center gap-2 text-[13px] text-muted-foreground">
             {document.status === "ready" ? (
-              <Badge variant="success" className="gap-1 text-[11px]">
+              <Badge variant="success" className="gap-1 text-[13px]">
                 <ShieldCheck className="h-3 w-3" />
                 Indexed &amp; Ready
               </Badge>
             ) : document.status === "processing" ? (
-              <Badge variant="warning" className="gap-1 text-[11px]">
+              <Badge variant="warning" className="gap-1 text-[13px]">
                 <ArrowClockwise className="h-3 w-3 animate-spin" />
                 Extracting
               </Badge>
             ) : (
-              <Badge variant="danger" className="gap-1 text-[11px]">
+              <Badge variant="danger" className="gap-1 text-[13px]">
                 <WarningCircle className="h-3 w-3" />
                 {document.status}
               </Badge>
@@ -363,7 +363,7 @@ export function DocumentViewer({
             <div className="flex flex-col items-center justify-center h-full p-8 text-center">
               <WarningCircle className="h-10 w-10 text-danger mb-3" />
               <h3 className="text-sm font-semibold text-foreground">Could not preview document</h3>
-              <p className="text-xs text-muted-foreground max-w-md mt-1 mb-4">{error}</p>
+              <p className="text-[13px] text-muted-foreground max-w-md mt-1 mb-4">{error}</p>
               <Button size="sm" asChild>
                 <a href={`/api/v1/knowledge/${document.id}/raw?download=true`}>
                   <DownloadSimple className="h-3.5 w-3.5 mr-1.5" />
@@ -378,14 +378,14 @@ export function DocumentViewer({
               {previewData?.type === "pdf" && (
                 <div className="h-full flex flex-col">
                   {/* PDF Toolbar */}
-                  <div className="flex items-center justify-between px-4 py-2 bg-surface-raised border-b border-border text-xs shrink-0">
+                  <div className="flex items-center justify-between px-4 py-2 bg-surface-raised border-b border-border text-[13px] shrink-0">
                     <div className="flex items-center gap-2">
                       <span className="text-muted-foreground">Zoom:</span>
                       <Button
                         variant="outline"
                         size="sm"
                         onClick={() => setPdfZoom(Math.max(50, pdfZoom - 25))}
-                        className="h-6 px-2 text-xs"
+                        className="h-6 px-2 text-[13px]"
                       >
                         -
                       </Button>
@@ -394,7 +394,7 @@ export function DocumentViewer({
                         variant="outline"
                         size="sm"
                         onClick={() => setPdfZoom(Math.min(200, pdfZoom + 25))}
-                        className="h-6 px-2 text-xs"
+                        className="h-6 px-2 text-[13px]"
                       >
                         +
                       </Button>
@@ -402,7 +402,7 @@ export function DocumentViewer({
                         variant="ghost"
                         size="sm"
                         onClick={() => setPdfZoom(100)}
-                        className="h-6 px-2 text-xs text-muted-foreground"
+                        className="h-6 px-2 text-[13px] text-muted-foreground"
                       >
                         Reset
                       </Button>
@@ -456,7 +456,7 @@ export function DocumentViewer({
                             setTablePage(1);
                           }}
                           className={cn(
-                            "px-3 py-1 text-xs font-medium rounded-md border transition-colors shrink-0",
+                            "px-3 py-1 text-[13px] font-medium rounded-md border transition-colors shrink-0",
                             activeSheetIdx === idx
                               ? "bg-primary text-primary-foreground border-pine"
                               : "bg-surface text-muted-foreground border-border hover:bg-surface-sunken"
@@ -479,10 +479,10 @@ export function DocumentViewer({
                             setTableSearch(e.target.value);
                             setTablePage(1);
                           }}
-                          className="h-7 text-xs pl-8 pr-2"
+                          className="h-7 text-[13px] pl-8 pr-2"
                         />
                       </div>
-                      <span className="text-xs text-muted-foreground shrink-0 font-mono">
+                      <span className="text-[13px] text-muted-foreground shrink-0 font-mono">
                         {filteredRows.length} rows
                       </span>
                     </div>
@@ -491,7 +491,7 @@ export function DocumentViewer({
                   {/* Table Grid */}
                   <div className="flex-1 overflow-auto bg-surface">
                     {currentSheet && currentSheet.rows.length > 0 ? (
-                      <table className="w-full text-xs text-left border-collapse">
+                      <table className="w-full text-[13px] text-left border-collapse">
                         <thead className="bg-surface-sunken sticky top-0 border-b border-border text-muted-foreground z-10">
                           <tr>
                             <th className="p-2.5 w-12 text-center font-mono border-r border-border/80">#</th>
@@ -518,7 +518,7 @@ export function DocumentViewer({
                         </tbody>
                       </table>
                     ) : (
-                      <div className="p-8 text-center text-xs text-muted-foreground">
+                      <div className="p-8 text-center text-[13px] text-muted-foreground">
                         No rows found in this sheet.
                       </div>
                     )}
@@ -526,7 +526,7 @@ export function DocumentViewer({
 
                   {/* Pagination footer */}
                   {totalTablePages > 1 && (
-                    <div className="flex items-center justify-between p-2.5 px-4 bg-surface-raised border-t border-border shrink-0 text-xs text-muted-foreground">
+                    <div className="flex items-center justify-between p-2.5 px-4 bg-surface-raised border-t border-border shrink-0 text-[13px] text-muted-foreground">
                       <span>
                         Page {tablePage} of {totalTablePages}
                       </span>
@@ -536,7 +536,7 @@ export function DocumentViewer({
                           size="sm"
                           onClick={() => setTablePage(Math.max(1, tablePage - 1))}
                           disabled={tablePage === 1}
-                          className="h-6 px-2 text-xs"
+                          className="h-6 px-2 text-[13px]"
                         >
                           Prev
                         </Button>
@@ -545,7 +545,7 @@ export function DocumentViewer({
                           size="sm"
                           onClick={() => setTablePage(Math.min(totalTablePages, tablePage + 1))}
                           disabled={tablePage >= totalTablePages}
-                          className="h-6 px-2 text-xs"
+                          className="h-6 px-2 text-[13px]"
                         >
                           Next
                         </Button>
@@ -558,7 +558,7 @@ export function DocumentViewer({
               {/* Text / Markdown Previewer */}
               {(previewData?.type === "text" || previewData?.type === "markdown") && (
                 <div className="h-full overflow-y-auto p-6 max-w-4xl mx-auto w-full">
-                  <pre className="text-xs font-mono whitespace-pre-wrap leading-relaxed text-foreground bg-surface p-5 rounded-lg border border-border shadow-xs">
+                  <pre className="text-[13px] font-mono whitespace-pre-wrap leading-relaxed text-foreground bg-surface p-5 rounded-lg border border-border shadow-xs">
                     {previewData.content}
                   </pre>
                 </div>
@@ -571,7 +571,7 @@ export function DocumentViewer({
                   <h3 className="text-sm font-semibold text-foreground">
                     Inline Preview Not Supported for this File Type
                   </h3>
-                  <p className="text-xs text-muted-foreground max-w-md mt-1 mb-4">
+                  <p className="text-[13px] text-muted-foreground max-w-md mt-1 mb-4">
                     {previewData.error || "This format cannot be previewed directly inside the dashboard."}
                   </p>
                   <Button size="sm" asChild>
@@ -594,10 +594,10 @@ export function DocumentViewer({
                     placeholder="Search extracted text chunks..."
                     value={chunkSearch}
                     onChange={(e) => setChunkSearch(e.target.value)}
-                    className="h-7 text-xs pl-8 pr-2"
+                    className="h-7 text-[13px] pl-8 pr-2"
                   />
                 </div>
-                <div className="text-xs text-muted-foreground">
+                <div className="text-[13px] text-muted-foreground">
                   Showing {filteredChunks.length} of {previewData?.chunks?.length || 0} chunks
                 </div>
               </div>
@@ -605,22 +605,22 @@ export function DocumentViewer({
               {/* Chunks list */}
               <div className="flex-1 overflow-y-auto p-4 space-y-3">
                 {filteredChunks.length === 0 ? (
-                  <div className="p-8 text-center text-xs text-muted-foreground">
+                  <div className="p-8 text-center text-[13px] text-muted-foreground">
                     {chunkSearch ? "No chunks matched your search term." : "No extracted chunks available."}
                   </div>
                 ) : (
                   filteredChunks.map((chunk) => (
                     <div
                       key={chunk.id}
-                      className="rounded-lg border border-border bg-surface p-4 shadow-xs text-xs space-y-2 hover:border-border/80 transition-colors"
+                      className="rounded-lg border border-border bg-surface p-4 shadow-xs text-[13px] space-y-2 hover:border-border/80 transition-colors"
                     >
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
-                          <Badge variant="neutral" className="font-mono text-[10px] px-1.5">
+                          <Badge variant="neutral" className="font-mono text-[13px] px-1.5">
                             Chunk #{chunk.chunkIndex + 1}
                           </Badge>
                           {chunk.pageNumber && (
-                            <Badge variant="neutral" className="text-[10px] px-1.5">
+                            <Badge variant="neutral" className="text-[13px] px-1.5">
                               Page {chunk.pageNumber}
                             </Badge>
                           )}
@@ -632,7 +632,7 @@ export function DocumentViewer({
                         </div>
 
                         <div className="flex items-center gap-2">
-                          <span className="text-[10px] text-muted-foreground font-mono">
+                          <span className="text-[13px] text-muted-foreground font-mono">
                             {chunk.content.length} chars (~{Math.round(chunk.content.length / 4)} tokens)
                           </span>
                           <Button
@@ -651,12 +651,12 @@ export function DocumentViewer({
                         </div>
                       </div>
 
-                      <p className="font-mono text-xs text-foreground/90 whitespace-pre-wrap leading-relaxed bg-surface-sunken/40 p-3 rounded border border-border/40">
+                      <p className="font-mono text-[13px] text-foreground/90 whitespace-pre-wrap leading-relaxed bg-surface-sunken/40 p-3 rounded border border-border/40">
                         {chunk.content}
                       </p>
 
                       {chunk.sourceMetadata && Object.keys(chunk.sourceMetadata).length > 0 && (
-                        <div className="flex flex-wrap gap-2 pt-1 border-t border-border/40 text-[10px] text-muted-foreground">
+                        <div className="flex flex-wrap gap-2 pt-1 border-t border-border/40 text-[13px] text-muted-foreground">
                           {Object.entries(chunk.sourceMetadata).map(([k, v]) => (
                             <span key={k} className="bg-surface-raised px-1.5 py-0.5 rounded border border-border/60">
                               <span className="font-medium text-foreground">{k}:</span> {String(v)}

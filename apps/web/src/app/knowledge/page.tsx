@@ -108,28 +108,28 @@ export default function KnowledgePage() {
     switch (status) {
       case "ready":
         return (
-          <Badge variant="success" className="gap-1 text-[11px]">
+          <Badge variant="success" className="gap-1 text-[13px]">
             <CheckCircle className="h-3 w-3" />
             Ready
           </Badge>
         );
       case "processing":
         return (
-          <Badge variant="warning" className="gap-1 text-[11px]">
+          <Badge variant="warning" className="gap-1 text-[13px]">
             <ArrowClockwise className="h-3 w-3 animate-spin" />
             Indexing
           </Badge>
         );
       case "failed":
         return (
-          <Badge variant="danger" className="gap-1 text-[11px]">
+          <Badge variant="danger" className="gap-1 text-[13px]">
             <WarningCircle className="h-3 w-3" />
             Failed
           </Badge>
         );
       case "archived":
         return (
-          <Badge variant="neutral" className="gap-1 text-[11px]">
+          <Badge variant="neutral" className="gap-1 text-[13px]">
             <Archive className="h-3 w-3" />
             Archived
           </Badge>
@@ -189,7 +189,7 @@ export default function KnowledgePage() {
             <h1 className="text-2xl font-bold tracking-tight text-foreground">
               Knowledge Library
             </h1>
-            <Badge variant="neutral" className="font-mono text-xs">
+            <Badge variant="neutral" className="font-mono text-[13px]">
               Supabase Storage
             </Badge>
           </div>
@@ -203,7 +203,7 @@ export default function KnowledgePage() {
             variant="outline"
             size="sm"
             onClick={() => refetch()}
-            className="gap-1.5 text-xs h-9"
+            className="gap-1.5 text-[13px] h-9"
           >
             <ArrowClockwise className="h-3.5 w-3.5" />
             Refresh
@@ -213,7 +213,7 @@ export default function KnowledgePage() {
             size="sm"
             variant="default"
             onClick={() => setIsUploaderOpen(true)}
-            className="gap-1.5 text-xs h-9"
+            className="gap-1.5 text-[13px] h-9"
           >
             <UploadSimple className="h-4 w-4" />
             Upload Document
@@ -225,46 +225,46 @@ export default function KnowledgePage() {
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <Card className="border-border/80 bg-surface shadow-xs p-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-muted-foreground">Total Documents</span>
+            <span className="text-[13px] font-medium text-muted-foreground">Total Documents</span>
             <FolderOpen className="h-4 w-4 text-pine" />
           </div>
           <div className="text-2xl font-bold font-mono text-foreground mt-2">
             {totalDocs}
           </div>
-          <p className="text-[11px] text-muted-foreground mt-1">Stored across all categories</p>
+          <p className="text-[13px] text-muted-foreground mt-1">Stored across all categories</p>
         </Card>
 
         <Card className="border-border/80 bg-surface shadow-xs p-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-muted-foreground">Indexed &amp; Ready</span>
+            <span className="text-[13px] font-medium text-muted-foreground">Indexed &amp; Ready</span>
             <CheckCircle className="h-4 w-4 text-success" />
           </div>
           <div className="text-2xl font-bold font-mono text-foreground mt-2">
             {readyDocs}
           </div>
-          <p className="text-[11px] text-muted-foreground mt-1">Available for proposal search</p>
+          <p className="text-[13px] text-muted-foreground mt-1">Available for proposal search</p>
         </Card>
 
         <Card className="border-border/80 bg-surface shadow-xs p-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-muted-foreground">Search Chunks</span>
+            <span className="text-[13px] font-medium text-muted-foreground">Search Chunks</span>
             <Stack className="h-4 w-4 text-info" />
           </div>
           <div className="text-2xl font-bold font-mono text-foreground mt-2">
             {totalChunks}
           </div>
-          <p className="text-[11px] text-muted-foreground mt-1">GIN vector indexed sections</p>
+          <p className="text-[13px] text-muted-foreground mt-1">GIN vector indexed sections</p>
         </Card>
 
         <Card className="border-border/80 bg-surface shadow-xs p-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-muted-foreground">Storage Volume</span>
+            <span className="text-[13px] font-medium text-muted-foreground">Storage Volume</span>
             <HardDrives className="h-4 w-4 text-warning" />
           </div>
           <div className="text-2xl font-bold font-mono text-foreground mt-2">
             {(totalBytes / 1024 / 1024).toFixed(2)} MB
           </div>
-          <p className="text-[11px] text-muted-foreground mt-1">In quote24x7-knowledge</p>
+          <p className="text-[13px] text-muted-foreground mt-1">In quote24x7-knowledge</p>
         </Card>
       </div>
 
@@ -281,7 +281,7 @@ export default function KnowledgePage() {
                 <TabsTrigger
                   key={tab.value}
                   value={tab.value}
-                  className="text-xs px-3 h-7 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground font-medium"
+                  className="text-[13px] px-3 h-7 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground font-medium"
                 >
                   {tab.label}
                 </TabsTrigger>
@@ -298,22 +298,22 @@ export default function KnowledgePage() {
               placeholder="Search documents by name..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="h-8 text-xs pl-9 pr-3"
+              className="h-8 text-[13px] pl-9 pr-3"
             />
           </div>
 
           <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
-            <span className="text-xs text-muted-foreground shrink-0">Status:</span>
+            <span className="text-[13px] text-muted-foreground shrink-0">Status:</span>
             <Select value={selectedStatus} onValueChange={setSelectedStatus}>
-              <SelectTrigger className="h-8 text-xs w-36">
+              <SelectTrigger className="h-8 text-[13px] w-36">
                 <SelectValue placeholder="All Statuses" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all" className="text-xs">All Statuses</SelectItem>
-                <SelectItem value="ready" className="text-xs">Ready</SelectItem>
-                <SelectItem value="processing" className="text-xs">Processing</SelectItem>
-                <SelectItem value="failed" className="text-xs">Failed</SelectItem>
-                <SelectItem value="archived" className="text-xs">Archived</SelectItem>
+                <SelectItem value="all" className="text-[13px]">All Statuses</SelectItem>
+                <SelectItem value="ready" className="text-[13px]">Ready</SelectItem>
+                <SelectItem value="processing" className="text-[13px]">Processing</SelectItem>
+                <SelectItem value="failed" className="text-[13px]">Failed</SelectItem>
+                <SelectItem value="archived" className="text-[13px]">Archived</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -383,12 +383,12 @@ export default function KnowledgePage() {
                           <div className="min-w-0">
                             <button
                               onClick={() => setPreviewDocument(doc)}
-                              className="text-xs font-semibold text-foreground hover:text-pine transition-colors truncate block text-left max-w-[240px]"
+                              className="text-[13px] font-semibold text-foreground hover:text-pine transition-colors truncate block text-left max-w-[240px]"
                               title={doc.name}
                             >
                               {doc.name}
                             </button>
-                            <span className="font-mono text-[10px] text-muted-foreground">
+                            <span className="font-mono text-[13px] text-muted-foreground">
                               SHA: {doc.sha256.substring(0, 8)}...
                             </span>
                           </div>
@@ -397,26 +397,26 @@ export default function KnowledgePage() {
 
                       {/* Category */}
                       <TableCell>
-                        <Badge variant="neutral" className="capitalize text-[11px] font-normal">
+                        <Badge variant="neutral" className="capitalize text-[13px] font-normal">
                           {doc.category.replace("_", " ")}
                         </Badge>
                       </TableCell>
 
                       {/* Version */}
-                      <TableCell className="font-mono text-xs">
+                      <TableCell className="font-mono text-[13px]">
                         v{doc.version}
                       </TableCell>
 
                       {/* Size & Pages */}
-                      <TableCell className="text-xs text-muted-foreground whitespace-nowrap">
+                      <TableCell className="text-[13px] text-muted-foreground whitespace-nowrap">
                         <span>{(doc.fileSizeBytes / 1024).toFixed(1)} KB</span>
                         {doc.pageCount && (
-                          <span className="ml-1 text-[11px]">({doc.pageCount} pgs)</span>
+                          <span className="ml-1 text-[13px]">({doc.pageCount} pgs)</span>
                         )}
                       </TableCell>
 
                       {/* Chunks */}
-                      <TableCell className="font-mono text-xs">
+                      <TableCell className="font-mono text-[13px]">
                         {doc.chunkCount > 0 ? (
                           <span className="text-foreground">{doc.chunkCount}</span>
                         ) : (
@@ -430,7 +430,7 @@ export default function KnowledgePage() {
                       </TableCell>
 
                       {/* Uploaded Date */}
-                      <TableCell className="text-xs text-muted-foreground whitespace-nowrap">
+                      <TableCell className="text-[13px] text-muted-foreground whitespace-nowrap">
                         {formatDateTime(doc.createdAt)}
                       </TableCell>
 
@@ -441,7 +441,7 @@ export default function KnowledgePage() {
                             variant="outline"
                             size="sm"
                             onClick={() => setPreviewDocument(doc)}
-                            className="h-7 px-2 text-xs gap-1"
+                            className="h-7 px-2 text-[13px] gap-1"
                             title="Preview document inline"
                           >
                             <Eye className="h-3.5 w-3.5" />

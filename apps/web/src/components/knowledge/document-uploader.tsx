@@ -200,7 +200,7 @@ export function DocumentUploader({ isOpen, onClose, onSuccess }: DocumentUploade
             <FileArrowUp className="h-5 w-5 text-pine" />
             Upload Knowledge Document
           </DialogTitle>
-          <DialogDescription className="text-xs text-muted-foreground">
+          <DialogDescription className="text-[13px] text-muted-foreground">
             Original files are stored securely in Supabase Storage with extracted text indexed for proposal accuracy.
           </DialogDescription>
         </DialogHeader>
@@ -208,7 +208,7 @@ export function DocumentUploader({ isOpen, onClose, onSuccess }: DocumentUploade
         {status === "duplicate" && duplicateDoc ? (
           /* DUPLICATE WARNING MODAL */
           <div className="py-4 space-y-4">
-            <div className="rounded-lg border border-warning/40 bg-warning-soft/20 p-4 space-y-2 text-xs">
+            <div className="rounded-lg border border-warning/40 bg-warning-soft/20 p-4 space-y-2 text-[13px]">
               <div className="flex items-center gap-2 font-semibold text-warning-soft-foreground">
                 <WarningCircle className="h-4 w-4 text-warning" />
                 <span>Identical Document Already Exists</span>
@@ -216,7 +216,7 @@ export function DocumentUploader({ isOpen, onClose, onSuccess }: DocumentUploade
               <p className="text-foreground/90">
                 A document with the exact same SHA-256 content hash is already registered in the Knowledge Library:
               </p>
-              <div className="p-3 bg-surface rounded border border-border/60 font-mono text-[11px] space-y-1">
+              <div className="p-3 bg-surface rounded border border-border/60 font-mono text-[13px] space-y-1">
                 <div><strong>Name:</strong> {duplicateDoc.name}</div>
                 <div><strong>Category:</strong> {duplicateDoc.category}</div>
                 <div><strong>Version:</strong> v{duplicateDoc.version}</div>
@@ -249,7 +249,7 @@ export function DocumentUploader({ isOpen, onClose, onSuccess }: DocumentUploade
               <h4 className="text-sm font-semibold text-foreground">
                 {status === "uploading" ? "Uploading to Supabase Storage..." : "Extracting Text & Building Search Chunks..."}
               </h4>
-              <p className="text-xs text-muted-foreground">
+              <p className="text-[13px] text-muted-foreground">
                 {status === "uploading"
                   ? "Storing original binary in private bucket quote24x7-knowledge"
                   : "Parsing document structure and persisting full-text search vectors"}
@@ -269,7 +269,7 @@ export function DocumentUploader({ isOpen, onClose, onSuccess }: DocumentUploade
           <div className="py-8 text-center space-y-2">
             <CheckCircle className="h-10 w-10 text-success mx-auto" />
             <h4 className="text-sm font-semibold text-foreground">Document Successfully Indexed!</h4>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-[13px] text-muted-foreground">
               Extracted content is now available for proposal verification and retrieval.
             </p>
           </div>
@@ -306,10 +306,10 @@ export function DocumentUploader({ isOpen, onClose, onSuccess }: DocumentUploade
                 <div className="flex items-center gap-3 p-2 bg-surface rounded-md border border-border shadow-xs w-full max-w-sm">
                   {getDocIcon(selectedFile.name)}
                   <div className="text-left min-w-0 flex-1">
-                    <p className="text-xs font-semibold truncate text-foreground">
+                    <p className="text-[13px] font-semibold truncate text-foreground">
                       {selectedFile.name}
                     </p>
-                    <p className="text-[10px] text-muted-foreground font-mono">
+                    <p className="text-[13px] text-muted-foreground font-mono">
                       {(selectedFile.size / 1024).toFixed(1)} KB
                     </p>
                   </div>
@@ -331,10 +331,10 @@ export function DocumentUploader({ isOpen, onClose, onSuccess }: DocumentUploade
                     <UploadSimple className="h-6 w-6 text-pine" />
                   </div>
                   <div>
-                    <p className="text-xs font-medium text-foreground">
+                    <p className="text-[13px] font-medium text-foreground">
                       Drag &amp; drop document, or <span className="text-pine underline">browse</span>
                     </p>
-                    <p className="text-[11px] text-muted-foreground mt-0.5">
+                    <p className="text-[13px] text-muted-foreground mt-0.5">
                       PDF, DOCX, XLSX, XLS, CSV, TXT, MD up to 50MB
                     </p>
                   </div>
@@ -344,7 +344,7 @@ export function DocumentUploader({ isOpen, onClose, onSuccess }: DocumentUploade
 
             {/* Error Banner */}
             {errorMessage && (
-              <div className="rounded-md border border-danger/40 bg-danger-soft/20 p-2.5 text-xs text-danger-soft-foreground flex items-center gap-2">
+              <div className="rounded-md border border-danger/40 bg-danger-soft/20 p-2.5 text-[13px] text-danger-soft-foreground flex items-center gap-2">
                 <WarningCircle className="h-4 w-4 text-danger shrink-0" />
                 <span>{errorMessage}</span>
               </div>
@@ -353,19 +353,19 @@ export function DocumentUploader({ isOpen, onClose, onSuccess }: DocumentUploade
             {/* Category & Version */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
               <div className="space-y-1.5">
-                <label htmlFor="category" className="text-xs font-semibold block text-foreground">
+                <label htmlFor="category" className="text-[13px] font-semibold block text-foreground">
                   Document Category
                 </label>
                 <Select
                   value={category}
                   onValueChange={(val) => setCategory(val as KnowledgeCategory)}
                 >
-                  <SelectTrigger id="category" className="h-8 text-xs">
+                  <SelectTrigger id="category" className="h-8 text-[13px]">
                     <SelectValue placeholder="Select category" />
                   </SelectTrigger>
                   <SelectContent>
                     {CATEGORIES.map((cat) => (
-                      <SelectItem key={cat.value} value={cat.value} className="text-xs">
+                      <SelectItem key={cat.value} value={cat.value} className="text-[13px]">
                         {cat.label}
                       </SelectItem>
                     ))}
@@ -374,7 +374,7 @@ export function DocumentUploader({ isOpen, onClose, onSuccess }: DocumentUploade
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="version" className="text-xs font-semibold block text-foreground">
+                <label htmlFor="version" className="text-[13px] font-semibold block text-foreground">
                   Version Number
                 </label>
                 <Input
@@ -383,14 +383,14 @@ export function DocumentUploader({ isOpen, onClose, onSuccess }: DocumentUploade
                   min={1}
                   value={version}
                   onChange={(e) => setVersion(parseInt(e.target.value, 10) || 1)}
-                  className="h-8 text-xs font-mono"
+                  className="h-8 text-[13px] font-mono"
                 />
               </div>
             </div>
 
             {/* Bottom Actions */}
             <div className="flex items-center justify-between pt-4 border-t border-border">
-              <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
+              <div className="flex items-center gap-1.5 text-[13px] text-muted-foreground">
                 <ShieldCheck className="h-3.5 w-3.5 text-success" />
                 <span>Private &amp; RLS Protected</span>
               </div>
