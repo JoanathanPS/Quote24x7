@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { ADMIN_TOKEN_HINT, adminHeaders } from "@/lib/admin-token";
 import {
   BookOpen,
   FilePdf,
@@ -139,11 +140,16 @@ export default function KnowledgePage() {
     }
   };
 
+  const [actionError, setActionError] = React.useState<string | null>(null);
+
   const handleReprocess = async (id: string) => {
+    setActionError(null);
     try {
-      const res = await fetch(`/api/v1/knowledge/${id}/reprocess`, { method: "POST" });
+      const res = await fetch(`/api/v1/knowledge/${id}/reprocess`, { method: "POST", headers: adminHeaders() });
       if (res.ok) {
         refetch();
+      } else {
+        setActionError(res.status === 401 ? ADMIN_TOKEN_HINT : "Could not save that change. Try again.");
       }
     } catch (err) {
       console.error("Failed to reprocess:", err);
@@ -155,11 +161,13 @@ export default function KnowledgePage() {
     try {
       const res = await fetch(`/api/v1/knowledge/${doc.id}`, {
         method: "PATCH",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...adminHeaders() },
         body: JSON.stringify({ status: nextStatus }),
       });
       if (res.ok) {
         refetch();
+      } else {
+        setActionError(res.status === 401 ? ADMIN_TOKEN_HINT : "Could not save that change. Try again.");
       }
     } catch (err) {
       console.error("Failed to archive/restore:", err);
@@ -171,9 +179,11 @@ export default function KnowledgePage() {
       return;
     }
     try {
-      const res = await fetch(`/api/v1/knowledge/${id}`, { method: "DELETE" });
+      const res = await fetch(`/api/v1/knowledge/${id}`, { method: "DELETE", headers: adminHeaders() });
       if (res.ok) {
         refetch();
+      } else {
+        setActionError(res.status === 401 ? ADMIN_TOKEN_HINT : "Could not save that change. Try again.");
       }
     } catch (err) {
       console.error("Failed to delete:", err);
@@ -182,6 +192,11 @@ export default function KnowledgePage() {
 
   return (
     <div className="space-y-6 pb-12">
+      {actionError && (
+        <p role="alert" className="rounded-lg border border-danger p-3 text-[15px]">
+          {actionError}
+        </p>
+      )}
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>

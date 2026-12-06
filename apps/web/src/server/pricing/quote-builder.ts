@@ -85,7 +85,7 @@ export function buildQuote(input: BuildQuoteInput): { quote: Quote; rejected: Ca
   for (const c of candidates) {
     if (seenPlanNames.has(c.plan.name)) continue;
     seenPlanNames.add(c.plan.name);
-    const totalFormatted = c.valid ? formatMoney(c.total, "INR") : "—";
+    const totalFormatted = c.valid ? formatMoney(c.total, "INR") : "Not priced";
     candidateTable.push({
       planId: c.plan.id,
       planName: c.plan.name,
@@ -160,7 +160,7 @@ function buildAssumptions(
     (unit) => `${UNIT_LABELS[unit]}: ${demand[unit].toLocaleString("en-IN")}`,
   );
   if (stated.length > 0) {
-    assumptions.push(`Priced against the quantities understood from the request — ${stated.join("; ")}.`);
+    assumptions.push(`Priced against the quantities understood from the request: ${stated.join("; ")}.`);
   }
 
   // Requirement 2: Mandatory explicit assumption lines
@@ -237,11 +237,11 @@ function buildAssumptions(
 
 function buildExclusions(catalogue: CatalogueVersion): string[] {
   return [
-    "Taxes, duties and levies — no verified tax treatment exists for this market in the active catalogue, so none has been applied.",
-    "Discounts and promotional pricing — standard catalogue list prices are applied; volume or partner discounts are calculated during official checkout.",
+    "Taxes, duties and levies: no verified tax treatment exists for this market in the active catalogue, so none has been applied.",
+    "Discounts and promotional pricing: standard catalogue list prices are applied; volume or partner discounts are calculated during official checkout.",
     "Onboarding, professional services, migration and training.",
     "Any monitoring capability not listed in the coverage table for the chosen option.",
-    `Contractual terms, service-level commitments and quote validity periods — catalogue ${catalogue.version} carries no authorised policy for these.`,
+    `Contractual terms, service-level commitments and quote validity periods: catalogue ${catalogue.version} carries no authorised policy for these.`,
   ];
 }
 

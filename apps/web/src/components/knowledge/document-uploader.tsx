@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { ADMIN_TOKEN_HINT, adminHeaders } from "@/lib/admin-token";
 import {
   UploadSimple,
   FileText,
@@ -145,8 +146,12 @@ export function DocumentUploader({ isOpen, onClose, onSuccess }: DocumentUploade
 
       const res = await fetch("/api/v1/knowledge", {
         method: "POST",
+        headers: adminHeaders(),
         body: formData,
       });
+      if (res.status === 401) {
+        throw new Error(ADMIN_TOKEN_HINT);
+      }
 
       const data = await res.json();
 

@@ -8,7 +8,7 @@ import { ArrowLeft, WarningCircle } from "@phosphor-icons/react";
 
 import { useQuote, useThread, useThreadRequirements } from "@/hooks/use-api";
 import { formatMoney } from "@/server/pricing/money";
-import { formatDateTime, formatShortRef, cn } from "@/lib/utils";
+import { formatDateTime, formatShortRef, cn, plainText } from "@/lib/utils";
 import type { OptionType, PricingStatus, QuoteOption, QuoteStatus } from "@/types/domain";
 
 import { Badge } from "@/components/ui/badge";
@@ -237,7 +237,7 @@ export default function QuoteDetailPage() {
                   {active.lineItems.map((item) => (
                     <TableRow key={item.id}>
                       <TableCell>
-                        <span className="font-medium">{item.description.replace(" — ", ", ")}</span>
+                        <span className="font-medium">{plainText(item.description)}</span>
                         {item.includedQuantity != null && (
                           <span className="block text-[13px] text-muted-foreground">
                             Base includes {item.includedQuantity} {item.unit}
@@ -414,7 +414,7 @@ export default function QuoteDetailPage() {
           ) : (
             <ul className="list-disc space-y-2 pl-5 text-[15px]">
               {quote.assumptions.map((a, i) => (
-                <li key={i}>{a}</li>
+                <li key={i}>{plainText(a)}</li>
               ))}
             </ul>
           )}
@@ -425,7 +425,7 @@ export default function QuoteDetailPage() {
           ) : (
             <ul className="list-disc space-y-2 pl-5 text-[15px]">
               {quote.exclusions.map((a, i) => (
-                <li key={i}>{a}</li>
+                <li key={i}>{plainText(a)}</li>
               ))}
             </ul>
           )}
@@ -457,7 +457,7 @@ export default function QuoteDetailPage() {
                 <TableRow key={s.step}>
                   <TableCell className="text-muted-foreground">{s.step}</TableCell>
                   <TableCell className="font-mono text-[13px] text-pine">{s.ruleId}</TableCell>
-                  <TableCell>{s.description.replace(" — ", ", ")}</TableCell>
+                  <TableCell>{plainText(s.description)}</TableCell>
                   <TableCell className="font-mono text-[13px] text-muted-foreground">{s.computation}</TableCell>
                   <TableCell numeric>{s.resultMinor != null ? formatMoney(s.resultMinor, quote.currency) : "n/a"}</TableCell>
                 </TableRow>

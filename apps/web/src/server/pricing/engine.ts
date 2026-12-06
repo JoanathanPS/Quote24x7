@@ -376,8 +376,8 @@ export function evaluateCandidate(
     id: `${plan.id}__base`,
     ruleId: "RULE-BASE-PRICE",
     description: isMsp
-      ? `${plan.name} plan — monthly subscription`
-      : `${plan.name} plan — annual subscription (${formatMoney(monthlyListPrice, catalogue.currency)}/mo × 12 months)`,
+      ? `${plan.name} plan, monthly subscription`
+      : `${plan.name} plan, annual subscription (${formatMoney(monthlyListPrice, catalogue.currency)}/mo × 12 months)`,
     quantity: 1,
     unit: isMsp ? "month" : "annual subscription",
     unitPrice: planBaseTotal,
@@ -926,7 +926,7 @@ export function runIntegrityChecks(
     detail: integersOnly
       ? "Arithmetic stayed in whole paise throughout."
       : hasOptions
-        ? "A non-integer amount was produced — the quote is not trustworthy."
+        ? "A non-integer amount was produced, so the quote is not trustworthy."
         : "No options available to evaluate minor unit integrity.",
   });
 
@@ -940,7 +940,7 @@ export function runIntegrityChecks(
     passed: lowestCostIsMinimum,
     detail: lowestCostIsMinimum
       ? "Lowest cost option represents the true minimum commitment across all presented configurations."
-      : "Lowest cost option has a higher price than another option — recommendation ranking failed.",
+      : "Lowest cost option has a higher price than another option, so recommendation ranking failed.",
   });
 
   const notAuthorised = catalogue.verificationStatus !== "company_authorized";

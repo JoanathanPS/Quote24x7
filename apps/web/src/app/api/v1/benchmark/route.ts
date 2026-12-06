@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { ADMIN_DENIED, isAdminRequest } from "@/server/auth/admin";
 import fs from "node:fs/promises";
 import fsSync from "node:fs";
 import path from "node:path";
@@ -497,6 +498,9 @@ export async function GET(req: Request) {
 }
 
 export async function PUT(req: Request) {
+  if (!isAdminRequest(req)) {
+    return NextResponse.json(ADMIN_DENIED, { status: 401 });
+  }
   try {
     const body = (await req.json()) as { dataset?: "v1" | "v2"; result?: BenchmarkResult };
     if (!body.result || !body.dataset) return NextResponse.json({ success: false, error: "dataset and result are required" }, { status: 400 });
@@ -519,6 +523,9 @@ export async function PUT(req: Request) {
 }
 
 export async function POST(req: Request) {
+  if (!isAdminRequest(req)) {
+    return NextResponse.json(ADMIN_DENIED, { status: 401 });
+  }
   try {
     const resultsDir = getResultsDir();
     const body = await req.json();

@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { getAdminToken, setAdminToken as setStoredAdminToken } from "@/lib/admin-token";
 import {
   GearSix,
   CheckCircle,
@@ -66,21 +67,36 @@ export default function SettingsPage() {
   const [resetDialogOpen, setResetDialogOpen] = React.useState<boolean>(false);
   const [isResetting, setIsResetting] = React.useState<boolean>(false);
   const [resetFeedback, setResetFeedback] = React.useState<string | null>(null);
-  const [adminToken, setAdminToken] = React.useState<string>("");
+  const [adminToken, setAdminTokenState] = React.useState<string>("");
+  React.useEffect(() => setAdminTokenState(getAdminToken()), []);
+  const setAdminToken = (value: string) => {
+    setAdminTokenState(value);
+    setStoredAdminToken(value);
+  };
 
   const handleToggleDispatch = async (checked: boolean) => {
     const shouldPause = !checked;
-    setDispatchActive(checked);
     try {
-      await fetch("/api/v1/health", {
+      const res = await fetch("/api/v1/health", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          ...(adminToken ? { Authorization: `Bearer ${adminToken}` } : {}),
+        },
         body: JSON.stringify({ outboundSendingPaused: shouldPause }),
       });
+      if (!res.ok) {
+        setSwitchFeedback(res.status === 401 ? "Enter the admin token below to change sending." : "Could not change sending. Try again.");
+        setTimeout(() => setSwitchFeedback(null), 4500);
+        return;
+      }
+      setDispatchActive(checked);
       await refetchHealth();
       await queryClient.invalidateQueries({ queryKey: ["health"] });
     } catch {
-      // Ignore network errors in local dev
+      setSwitchFeedback("Could not reach the server. Try again.");
+      setTimeout(() => setSwitchFeedback(null), 4500);
+      return;
     }
 
     if (checked) {
@@ -115,7 +131,6 @@ export default function SettingsPage() {
     } finally {
       setIsResetting(false);
       setResetDialogOpen(false);
-      setAdminToken("");
       setTimeout(() => setResetFeedback(null), 6000);
     }
   };
@@ -209,11 +224,6 @@ export default function SettingsPage() {
                 When active, generated customer proposals and clarification emails are dispatched live via email. When paused, the kill switch holds all outbound messages safely in the database for operator review without buyer exposure.
               </p>
               <div className="flex items-center gap-3 pt-1 text-[13px] text-muted-foreground font-mono">
-                <span className="flex items-center gap-1">
-                  <span className="h-2 w-2 rounded-full bg-emerald-400 inline-block" />
-                  ALLOW_EXTERNAL_DISPATCH: <strong>true</strong> (.env configured)
-                </span>
-                <span>•</span>
                 <span>
                   Current Status: <strong className={dispatchActive ? "text-emerald-400" : "text-amber-400"}>
                     {dispatchActive ? "Live Dispatch Enabled" : "Safe Mode (Holding in Queue)"}
@@ -289,6 +299,26 @@ export default function SettingsPage() {
         </CardContent>
       </Card>
 
+      {/* Admin token, used by the sending switch and the reset */}
+      <Card className="border-border bg-surface shadow-xs">
+        <CardContent className="space-y-1.5 p-5 sm:p-6">
+          <label htmlFor="admin-token" className="text-base font-semibold text-foreground">
+            Admin token
+          </label>
+          <p className="text-[13px] text-muted-foreground">
+            Needed to pause sending or clear data. It is the ADMIN_TOKEN value set on the server. Kept for this browser tab only, and also used on the Knowledge page.
+          </p>
+          <input
+            id="admin-token"
+            type="password"
+            autoComplete="off"
+            value={adminToken}
+            onChange={(e) => setAdminToken(e.target.value)}
+            className="h-11 w-full max-w-md rounded-md border border-control bg-surface px-3 text-[15px] text-foreground focus-visible:outline-2 focus-visible:outline-offset-0"
+          />
+        </CardContent>
+      </Card>
+
       {/* Data Management & Fresh Start Card */}
       <Card className="border-border bg-surface shadow-xs">
         <CardContent className="p-5 sm:p-6">
@@ -347,21 +377,6 @@ export default function SettingsPage() {
 
           <div className="p-3 my-2 rounded-lg bg-danger-soft/40 border border-danger/30 text-danger-soft-foreground text-[13px] leading-relaxed">
             <strong>Warning:</strong> This cannot be undone. All incoming emails, active quotes, and conversation history will be wiped so you can start with a completely empty inbox.
-          </div>
-
-          <div className="space-y-1.5">
-            <label htmlFor="admin-token" className="text-[13px] font-medium text-foreground">
-              Admin token
-            </label>
-            <input
-              id="admin-token"
-              type="password"
-              autoComplete="off"
-              value={adminToken}
-              onChange={(e) => setAdminToken(e.target.value)}
-              className="h-11 w-full rounded-md border border-control bg-surface px-3 text-[15px] text-foreground focus-visible:outline-2 focus-visible:outline-offset-0"
-            />
-            <p className="text-[13px] text-muted-foreground">The ADMIN_TOKEN value set on the server.</p>
           </div>
 
           <DialogFooter className="gap-2 sm:gap-0">

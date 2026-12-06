@@ -69,3 +69,11 @@ export function formatShortRef(quoteId?: string | null): string {
   }
   return "Q-1042";
 }
+
+/**
+ * Display text without em dashes. Quotes stored before the generator was fixed carry
+ * "Label — detail"; show "Label: detail" instead.
+ */
+export function plainText(text: string): string {
+  return text.replace(/\s*—\s*/g, ": ");
+}

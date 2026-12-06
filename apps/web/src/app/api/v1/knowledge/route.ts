@@ -1,4 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
+import { ADMIN_DENIED, isAdminRequest } from "@/server/auth/admin";
 import {
   listKnowledgeDocuments,
   ingestKnowledgeDocument,
@@ -26,6 +27,9 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
+  if (!isAdminRequest(request)) {
+    return NextResponse.json(ADMIN_DENIED, { status: 401 });
+  }
   try {
     const formData = await request.formData();
     const file = formData.get("file") as File | null;

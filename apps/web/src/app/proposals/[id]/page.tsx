@@ -17,7 +17,7 @@ import { useTheme } from "next-themes";
 
 import { useQuote, useThread } from "@/hooks/use-api";
 import { formatMoney } from "@/server/pricing/money";
-import { formatDateTime, formatShortRef } from "@/lib/utils";
+import { formatDateTime, formatShortRef, plainText } from "@/lib/utils";
 import type { QuoteOption } from "@/types/domain";
 
 import { Button } from "@/components/ui/button";
@@ -250,7 +250,7 @@ export default function CustomerProposalPage() {
                   {currentOption.lineItems.map((item) => (
                     <tr key={item.id} className="hover:bg-muted/20">
                       <td className="py-3 px-3 font-medium text-foreground">
-                        {item.description}
+                        {plainText(item.description)}
                         {item.includedQuantity != null && item.includedQuantity > 0 && (
                           <span className="text-[13px] text-muted-foreground block">
                             (Base allowance: {item.includedQuantity} {item.unit})

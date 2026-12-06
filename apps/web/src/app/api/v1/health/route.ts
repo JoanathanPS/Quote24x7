@@ -1,5 +1,6 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { store } from "@/server/store/session-store";
+import { ADMIN_DENIED, isAdminRequest } from "@/server/auth/admin";
 
 export async function GET() {
   await store.ensureInitializedAsync();
@@ -9,6 +10,9 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
+  if (!isAdminRequest(request)) {
+    return NextResponse.json(ADMIN_DENIED, { status: 401 });
+  }
   try {
     await store.ensureInitializedAsync();
     const body = await request.json();

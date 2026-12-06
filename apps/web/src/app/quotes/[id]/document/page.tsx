@@ -23,7 +23,7 @@ import {
 
 import { useQuote, useThread } from "@/hooks/use-api";
 import { formatMoney } from "@/server/pricing/money";
-import { formatDateTime, formatShortRef, cn } from "@/lib/utils";
+import { formatDateTime, formatShortRef, cn, plainText } from "@/lib/utils";
 import type { OptionType, QuoteOption } from "@/types/domain";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -496,7 +496,7 @@ export default function QuoteDocumentPage() {
                     <tr key={item.id} className="hover:bg-muted/20">
                       <td className="py-2.5 px-3">
                         <div className="font-medium text-foreground print:text-black">
-                          {item.description}
+                          {plainText(item.description)}
                         </div>
                         {item.includedQuantity != null && item.includedQuantity > 0 && (
                           <div className="text-[10px] text-muted-foreground print:text-neutral-600">
@@ -643,7 +643,7 @@ export default function QuoteDocumentPage() {
                   quote.assumptions.map((assumption, index) => (
                     <li key={index} className="flex items-start gap-2">
                       <span className="text-pine print:text-black font-bold">•</span>
-                      <span>{assumption}</span>
+                      <span>{plainText(assumption)}</span>
                     </li>
                   ))
                 ) : (
@@ -675,7 +675,7 @@ export default function QuoteDocumentPage() {
                   quote.exclusions.map((exclusion, index) => (
                     <li key={index} className="flex items-start gap-2">
                       <span className="text-danger print:text-black font-bold">•</span>
-                      <span>{exclusion}</span>
+                      <span>{plainText(exclusion)}</span>
                     </li>
                   ))
                 ) : (

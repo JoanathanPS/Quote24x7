@@ -1,4 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
+import { ADMIN_DENIED, isAdminRequest } from "@/server/auth/admin";
 import {
   getKnowledgeDocument,
   deleteKnowledgeDocument,
@@ -26,9 +27,12 @@ export async function GET(
 }
 
 export async function DELETE(
-  _request: NextRequest,
+  request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  if (!isAdminRequest(request)) {
+    return NextResponse.json(ADMIN_DENIED, { status: 401 });
+  }
   try {
     const { id } = await params;
     const success = await deleteKnowledgeDocument(id);
@@ -48,6 +52,9 @@ export async function PATCH(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  if (!isAdminRequest(request)) {
+    return NextResponse.json(ADMIN_DENIED, { status: 401 });
+  }
   try {
     const { id } = await params;
     const body = await request.json();

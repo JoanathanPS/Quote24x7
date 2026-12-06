@@ -3,7 +3,7 @@
 import * as React from "react";
 import { CaretDown } from "@phosphor-icons/react";
 
-import { cn } from "@/lib/utils";
+import { cn, plainText } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { EmailBody } from "@/components/email-body";
@@ -217,7 +217,7 @@ export function CaseRow({ c, open, onToggle }: { c: BenchmarkCaseItem; open: boo
                         <TableBody>
                           {pd.lineItems.map((li, i) => (
                             <TableRow key={i}>
-                              <TableCell>{li.description}</TableCell>
+                              <TableCell>{plainText(li.description)}</TableCell>
                               <TableCell numeric>{li.quantity}</TableCell>
                               <TableCell className="text-muted-foreground">{li.covers}</TableCell>
                               <TableCell numeric>{li.unitPriceFormatted}</TableCell>
