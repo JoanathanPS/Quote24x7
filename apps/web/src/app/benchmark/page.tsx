@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components/ui/data-table";
-import { CaseRow, type BenchmarkCaseItem } from "@/components/proof/case-row";
+import { CaseRow, categoryLabel, type BenchmarkCaseItem } from "@/components/proof/case-row";
 
 interface BenchmarkApiResponse {
   success: boolean;
@@ -195,7 +195,7 @@ export default function BenchmarkPage() {
           ].map(([label, value, note]) => (
             <div key={label} aria-busy={!metrics}>
               <dt className="text-[15px] text-muted-foreground">{label}</dt>
-              <dd className="font-display text-5xl font-semibold tabular-nums tracking-tight">
+              <dd className="font-display text-4xl font-semibold tabular-nums tracking-tight sm:text-5xl">
                 {value ?? <span className="text-subtle-foreground">{loadError ? "Not loaded" : "Loading"}</span>}
               </dd>
               {metrics && <dd className="mt-1 text-[13px] text-muted-foreground">{note}</dd>}
@@ -305,7 +305,7 @@ export default function BenchmarkPage() {
           </button>
           {categories.map((cat) => (
             <button key={cat} type="button" aria-pressed={activeCategory === cat} onClick={() => setActiveCategory(cat)} className={chip(activeCategory === cat)}>
-              {cat}
+              {categoryLabel(cat)}
             </button>
           ))}
         </div>

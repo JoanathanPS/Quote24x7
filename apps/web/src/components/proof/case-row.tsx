@@ -9,6 +9,12 @@ import { Button } from "@/components/ui/button";
 import { EmailBody } from "@/components/email-body";
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components/ui/data-table";
 
+/** "multi_turn_correction" to "Multi turn correction". */
+export function categoryLabel(category: string) {
+  const words = category.replace(/_/g, " ");
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
 export interface BenchmarkCaseItem {
   id: string;
   category: string;
@@ -90,7 +96,7 @@ export function CaseRow({ c, open, onToggle }: { c: BenchmarkCaseItem; open: boo
           <span className="font-mono text-[13px] text-muted-foreground">{c.id}</span>
           <span className="truncate text-[15px] font-medium">{c.subject}</span>
           <span className="text-[13px] text-muted-foreground">
-            {c.category}
+            {categoryLabel(c.category)}
             {c.turnsCount > 1 ? `, ${c.turnsCount} turns` : ""}
           </span>
         </span>
