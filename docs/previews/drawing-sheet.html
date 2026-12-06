@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quote24x7 preview: Drawing Sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&family=Red+Hat+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F4F7FB; --sheet:#FFFFFF; --ink:#0A1226; --ink-2:#4A5672; --rule:#C5CFE0;
+  --blue:#0070F2; --navy:#002288; --mark:#E6F0FF; --danger:#B3261E;
+  --sans:'Barlow',system-ui,sans-serif; --cond:'Barlow Condensed',system-ui,sans-serif; --mono:'Red Hat Mono',ui-monospace,monospace;
+}
+[data-theme=dark]{
+  --paper:#050B1F; --sheet:#071033; --ink:#E8EEFF; --ink-2:#97A6CC; --rule:#1F2D63;
+  --blue:#4C9AFF; --navy:#8FB4FF; --mark:#10235E; --danger:#FF8A80;
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--sans);min-height:100vh;display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:16px;padding:12px 20px;border-bottom:1px solid var(--rule);background:var(--sheet)}
+.bar img{height:28px}
+.bar nav{display:flex;gap:4px;margin-left:12px}
+.bar nav a{font:600 15px var(--cond);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);padding:12px 12px;min-height:44px;display:flex;align-items:center;text-decoration:none;border-bottom:2px solid transparent}
+.bar nav a[aria-current]{color:var(--ink);border-color:var(--blue)}
+.bar .sp{flex:1}
+button.t{font:600 14px var(--cond);letter-spacing:.04em;min-height:44px;min-width:44px;padding:0 14px;background:var(--blue);color:#fff;border:0;border-radius:2px;cursor:pointer}
+[data-theme=dark] button.t{color:#050B1F}
+main{flex:1;padding:24px;display:flex;justify-content:center}
+.sheet{position:relative;width:100%;max-width:1240px;background:var(--sheet);border:1.5px solid var(--ink);padding:36px 36px 0;display:grid;grid-template-columns:1fr 1fr;gap:0 72px}
+.sheet::before{content:"";position:absolute;inset:8px;border:1px solid var(--ink);pointer-events:none}
+.zones-t,.zones-b{position:absolute;left:8px;right:8px;display:flex;font:600 11px var(--cond);color:var(--ink-2)}
+.zones-t{top:10px}.zones-b{bottom:10px}
+.zones-t span,.zones-b span{flex:1;text-align:center}
+.zones-l{position:absolute;left:11px;top:8px;bottom:8px;display:flex;flex-direction:column;font:600 11px var(--cond);color:var(--ink-2)}
+.zones-l span{flex:1;display:flex;align-items:center}
+h2{font:600 13px var(--cond);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid var(--ink)}
+.email{padding-bottom:28px}
+.meta{font:400 13px var(--mono);color:var(--ink-2);margin-bottom:14px;line-height:1.7}
+.email p{margin-bottom:12px;max-width:52ch}
+.ref{background:var(--mark);box-shadow:inset 0 -2px 0 var(--blue);position:relative;padding:0 2px;cursor:pointer}
+.ref sup{font:700 11px var(--cond);color:var(--blue);margin-left:2px}
+.qa{padding-bottom:28px}
+table{width:100%;border-collapse:collapse}
+th{font:600 12px var(--cond);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);text-align:left;padding:6px 8px;border-bottom:1px solid var(--ink)}
+th.n,td.n{text-align:right}
+td{padding:10px 8px;border-bottom:1px solid var(--rule);vertical-align:top;font-size:15px}
+td.n{font:500 14px var(--mono);font-variant-numeric:tabular-nums}
+td .src{display:block;font:400 12px var(--mono);color:var(--ink-2);margin-top:2px}
+tr.line td:first-child{width:36px}
+.no{display:inline-grid;place-items:center;width:22px;height:22px;border:1.5px solid var(--blue);border-radius:50%;font:700 12px var(--cond);color:var(--blue)}
+.total{display:flex;justify-content:space-between;align-items:baseline;padding:18px 8px 6px;border-top:2px solid var(--ink)}
+.total span:first-child{font:600 13px var(--cond);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.total strong{font:600 clamp(44px,5vw,68px)/1 var(--cond);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.note{font:400 13px var(--mono);color:var(--ink-2);padding:0 8px}
+.assume{color:var(--danger)}
+.actions{display:flex;gap:8px;padding:18px 8px 28px;flex-wrap:wrap}
+.btn{font:600 15px var(--cond);letter-spacing:.04em;text-transform:uppercase;min-height:44px;padding:0 20px;border-radius:2px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn.p{background:var(--blue);border-color:var(--blue);color:#fff}
+[data-theme=dark] .btn.p{color:#050B1F}
+.title-block{grid-column:1/-1;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr;border-top:1.5px solid var(--ink);margin:0 -36px;font-size:13px}
+.title-block>div{padding:8px 14px 10px;border-right:1px solid var(--ink)}
+.title-block>div:last-child{border-right:0}
+.title-block small{display:block;font:600 10.5px var(--cond);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.title-block b{font:600 17px var(--cond)}
+.title-block .m{font:500 13px var(--mono)}
+svg.leaders{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+svg.leaders path{fill:none;stroke:var(--blue);stroke-width:1.2}
+svg.leaders circle{fill:var(--blue)}
+.synthetic{font:400 12px var(--mono);color:var(--ink-2);text-align:center;padding:10px}
+@media (max-width:880px){
+  .sheet{grid-template-columns:1fr;padding:32px 18px 0}
+  .title-block{grid-template-columns:1fr 1fr;margin:0 -18px}
+  .title-block>div{border-bottom:1px solid var(--ink)}
+  svg.leaders{display:none}
+  .bar nav{display:none}
+  main{padding:10px}
+}
+@media (prefers-reduced-motion:no-preference){
+  svg.leaders path{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 900ms cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--d)}
+  @keyframes draw{to{stroke-dashoffset:0}}
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <img src="../../apps/web/public/logo.png" alt="Quote24x7">
+  <nav aria-label="Main">
+    <a href="#" aria-current="page">Inbox</a><a href="#">Quotes</a><a href="#">Catalogue</a><a href="#">Proof</a><a href="#">Tools</a>
+  </nav>
+  <span class="sp"></span>
+  <button class="t" id="theme" type="button">Dark</button>
+</header>
+<main>
+<article class="sheet" id="sheet" aria-label="Quote sheet">
+  <div class="zones-t" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+  <div class="zones-b" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+  <div class="zones-l" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+
+  <section class="email" aria-labelledby="h-email">
+    <h2 id="h-email">Customer email</h2>
+    <p class="meta">From  priya@northwind-logistics.example<br>Received  06 Dec 2026, 09:42<br>Thread  #THR-1042</p>
+    <p>Hi team, we need monitoring for our logistics portal. We run <span class="ref" data-ref="1">40 servers</span> across two data centres and about <span class="ref" data-ref="2">120 websites and APIs</span> that we want checked every minute.</p>
+    <p>Our customer app gets roughly <span class="ref" data-ref="3">2 million page views a month</span>. We would also like <span class="ref" data-ref="4">30 network switches and routers</span> covered. Please send a yearly quote.</p>
+  </section>
+
+  <section class="qa" aria-labelledby="h-quote">
+    <h2 id="h-quote">Quote, version 2</h2>
+    <table>
+      <thead><tr><th></th><th>Item</th><th class="n">Qty</th><th class="n">Amount</th></tr></thead>
+      <tbody>
+        <tr class="line" data-line="1"><td><span class="no">1</span></td><td>Servers<span class="src">catalogue row PRO-HOST-01</span></td><td class="n">40</td><td class="n">₹ 1,20,000</td></tr>
+        <tr class="line" data-line="2"><td><span class="no">2</span></td><td>Website and API monitors<span class="src">catalogue row PRO-MON-02</span></td><td class="n">120</td><td class="n">₹ 54,000</td></tr>
+        <tr class="line" data-line="3"><td><span class="no">3</span></td><td>Real user monitoring<span class="src">catalogue row PRO-RUM-03</span></td><td class="n">2,000,000</td><td class="n">₹ 36,000</td></tr>
+        <tr class="line" data-line="4"><td><span class="no">4</span></td><td>Network devices<span class="src">catalogue row PRO-NET-04</span></td><td class="n">30</td><td class="n">₹ 48,000</td></tr>
+      </tbody>
+    </table>
+    <div class="total"><span>Total per year</span><strong>₹ 2,58,000</strong></div>
+    <p class="note">Plan Professional. Priced from catalogue, no estimates. <span class="assume">Assumed: AppLogs 0 (not mentioned).</span></p>
+    <div class="actions"><button class="btn p" type="button">Send quote</button><button class="btn" type="button">Edit</button><button class="btn" type="button">Hold</button><button class="btn" type="button">PDF</button></div>
+  </section>
+
+  <div class="title-block">
+    <div><small>Customer</small><b>Northwind Logistics</b></div>
+    <div><small>Thread</small><span class="m">THR-1042</span></div>
+    <div><small>Version</small><span class="m">v2 of 2</span></div>
+    <div><small>Prepared by</small><b>Engine</b></div>
+    <div><small>Status</small><b>Ready to send</b></div>
+  </div>
+  <svg class="leaders" id="leaders" aria-hidden="true"></svg>
+</article>
+</main>
+<p class="synthetic">Synthetic demo data for design preview only.</p>
+<script>
+const root=document.documentElement;
+document.getElementById('theme').addEventListener('click',e=>{
+  const d=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=d;e.target.textContent=d==='dark'?'Light':'Dark';draw();
+});
+function draw(){
+  const sheet=document.getElementById('sheet'),svg=document.getElementById('leaders');
+  svg.innerHTML='';
+  if(innerWidth<=880)return;
+  const sr=sheet.getBoundingClientRect();
+  document.querySelectorAll('.ref').forEach((r,i)=>{
+    const n=r.dataset.ref,row=document.querySelector('[data-line="'+n+'"] .no');
+    const a=r.getBoundingClientRect(),b=row.getBoundingClientRect();
+    const x1=a.right-sr.left,y1=a.bottom-sr.top-2,x2=b.left-sr.left-4,y2=b.top-sr.top+b.height/2;
+    const mx=(x1+x2)/2;
+    const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+    const d=`M${x1},${y1} L${x1},${y1+14+i*6} L${mx},${y1+14+i*6} L${mx},${y2} L${x2},${y2}`;
+    p.setAttribute('d',d);
+    const len=Math.abs(y1+14+i*6-y1)+Math.abs(mx-x1)+Math.abs(y2-y1-14-i*6)+Math.abs(x2-mx)+40;
+    p.style.setProperty('--len',len);p.style.setProperty('--d',(i*140)+'ms');
+    svg.appendChild(p);
+    const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    c.setAttribute('cx',x1);c.setAttribute('cy',y1);c.setAttribute('r',3);svg.appendChild(c);
+  });
+}
+addEventListener('load',()=>setTimeout(draw,300));addEventListener('resize',draw);
+document.fonts&&document.fonts.ready.then(draw);
+</script>
+</body>
+</html>
