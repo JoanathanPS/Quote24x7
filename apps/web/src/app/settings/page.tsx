@@ -210,9 +210,9 @@ export default function SettingsPage() {
             <div className="space-y-1.5 max-w-2xl">
               <div className="flex items-center gap-2.5 flex-wrap">
                 <SlidersHorizontal className="h-5 w-5 text-pine" weight="bold" />
-                <h3 className="text-base font-semibold text-foreground">
+                <h2 className="text-base font-semibold text-foreground">
                   Email sending
-                </h3>
+                </h2>
                 <Badge
                   variant={dispatchActive ? "success" : "warning"}
                   className="text-[13px] font-bold font-mono"
@@ -225,7 +225,7 @@ export default function SettingsPage() {
               </p>
               <div className="flex items-center gap-3 pt-1 text-[13px] text-muted-foreground font-mono">
                 <span>
-                  Current Status: <strong className={dispatchActive ? "text-emerald-400" : "text-amber-400"}>
+                  Current Status: <strong className="text-foreground">
                     {dispatchActive ? "Live Dispatch Enabled" : "Safe Mode (Holding in Queue)"}
                   </strong>
                 </span>
@@ -326,9 +326,9 @@ export default function SettingsPage() {
             <div className="space-y-1 max-w-2xl">
               <div className="flex items-center gap-2">
                 <Trash className="h-5 w-5 text-danger" weight="bold" />
-                <h3 className="text-base font-semibold text-foreground">
+                <h2 className="text-base font-semibold text-foreground">
                   Data Management & Fresh Start
-                </h3>
+                </h2>
                 <Badge variant="neutral" className="text-[13px]">
                   Zero Data Reset
                 </Badge>

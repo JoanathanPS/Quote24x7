@@ -233,7 +233,7 @@ export default function HealthPage() {
       <Card className="border-border bg-surface shadow-xs">
         <CardHeader className="p-5 pb-3 border-b border-border/40">
           <div className="flex items-center justify-between">
-            <CardTitle className="text-sm font-semibold text-foreground">
+            <CardTitle as="h2" className="text-sm font-semibold text-foreground">
               Counts by Thread State
             </CardTitle>
             <Badge variant="neutral" className="text-[13px] font-mono">
@@ -273,7 +273,7 @@ export default function HealthPage() {
       {health.aiDecisionCounts && (
         <Card className="border-border bg-surface shadow-xs">
           <CardHeader className="p-5 pb-3 border-b border-border/40">
-            <CardTitle className="text-sm font-semibold text-foreground">
+            <CardTitle as="h2" className="text-sm font-semibold text-foreground">
               AI vs Rules Engine Decisions (Last 24h)
             </CardTitle>
             <CardDescription className="text-[13px]">
@@ -330,7 +330,7 @@ export default function HealthPage() {
       {/* Component Readiness Table */}
       <Card className="border-border bg-surface shadow-xs">
         <CardHeader className="p-5 pb-3 border-b border-border/40">
-          <CardTitle className="text-sm font-semibold text-foreground">
+          <CardTitle as="h2" className="text-sm font-semibold text-foreground">
             Pipeline Components Status
           </CardTitle>
           <CardDescription className="text-[13px]">

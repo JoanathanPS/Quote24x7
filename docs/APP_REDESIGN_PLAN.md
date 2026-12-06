@@ -24,9 +24,9 @@ Accent rule: lime appears only on things you can press, plus the single signatur
 Type:
 | Use | Face | Reason |
 |---|---|---|
-| Headings, totals | Bricolage Grotesque | Tight, slightly quirky grotesque. Gives price figures character without decoration. |
-| UI and body | Hanken Grotesk | Neutral and highly legible at 14 to 16px. Tabular figures available. |
-| IDs, refs, headers | Red Hat Mono | Mono reserved for identifiers and catalogue codes only. |
+| Headings, totals, wordmark | Fraunces | Invoice-style serif. Gives totals and the wordmark weight without decoration. |
+| UI and body | Source Sans 3 | Neutral and highly legible at 14 to 16px. Tabular figures available. |
+| IDs, refs | Courier Prime | Typewriter mono reserved for reference numbers and catalogue codes only. |
 
 Scale (px): 13 meta, 15 body, 17 row title, 22 section, 32 page title, 56 total figure. Nothing below 13.
 

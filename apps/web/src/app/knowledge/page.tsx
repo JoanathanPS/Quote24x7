@@ -23,7 +23,7 @@ import {
   HardDrives,
 } from "@phosphor-icons/react";
 import { useKnowledgeDocuments } from "@/hooks/use-api";
-import { formatDateTime } from "@/lib/utils";
+import { cn, formatDateTime } from "@/lib/utils";
 import type { KnowledgeDocument, KnowledgeDocumentStatus } from "@/types/domain";
 
 import {
@@ -43,7 +43,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Select,
   SelectContent,
@@ -278,25 +277,27 @@ export default function KnowledgePage() {
 
       {/* Category Tabs & Filter Toolbar */}
       <div className="space-y-3">
-        <Tabs
-          value={selectedCategory}
-          onValueChange={setSelectedCategory}
-          className="w-full"
-        >
-          <div className="overflow-x-auto pb-1">
-            <TabsList className="bg-surface border border-border h-14 p-1 gap-1">
-              {CATEGORY_TABS.map((tab) => (
-                <TabsTrigger
+        <div className="overflow-x-auto pb-1">
+          <div role="group" aria-label="Filter by category" className="inline-flex h-14 gap-1 rounded-md border border-border bg-surface p-1">
+            {CATEGORY_TABS.map((tab) => {
+              const active = selectedCategory === tab.value;
+              return (
+                <button
                   key={tab.value}
-                  value={tab.value}
-                  className="text-[13px] px-3 h-11 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground font-medium"
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setSelectedCategory(tab.value)}
+                  className={cn(
+                    "h-11 whitespace-nowrap rounded-sm px-3 text-[13px] font-medium transition-colors",
+                    active ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                  )}
                 >
                   {tab.label}
-                </TabsTrigger>
-              ))}
-            </TabsList>
+                </button>
+              );
+            })}
           </div>
-        </Tabs>
+        </div>
 
         {/* Search & Status Filters */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-surface p-3 rounded-lg border border-border/80 shadow-xs">
@@ -313,7 +314,7 @@ export default function KnowledgePage() {
           <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
             <span className="text-[13px] text-muted-foreground shrink-0">Status:</span>
             <Select value={selectedStatus} onValueChange={setSelectedStatus}>
-              <SelectTrigger className="h-11 text-[13px] w-36">
+              <SelectTrigger aria-label="Status" className="h-11 text-[13px] w-36">
                 <SelectValue placeholder="All Statuses" />
               </SelectTrigger>
               <SelectContent>

@@ -27,9 +27,7 @@ export function EmptyState({
       <div className="flex h-12 w-12 items-center justify-center rounded-full bg-muted/60 ring-1 ring-border text-muted-foreground mb-4">
         <Icon className="h-6 w-6 shrink-0" aria-hidden="true" />
       </div>
-      <h3 className="text-base font-semibold text-foreground tracking-tight">
-        {title}
-      </h3>
+      <p className="text-base font-semibold text-foreground tracking-tight">{title}</p>
       <p className="mt-1.5 max-w-sm text-sm text-muted-foreground leading-normal">
         {description}
       </p>

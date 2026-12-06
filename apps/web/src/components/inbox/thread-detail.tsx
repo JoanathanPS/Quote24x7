@@ -89,7 +89,7 @@ export function ThreadDetail({ thread }: { thread: EmailThread }) {
         )}
       </header>
 
-      <div className="min-h-0 flex-1 overflow-y-auto">
+      <div tabIndex={0} role="region" aria-label="Thread preview" className="min-h-0 flex-1 overflow-y-auto">
         <section aria-labelledby="understood-h" className="border-b border-border px-6 py-5">
           <h3 id="understood-h" className="text-lg font-semibold">
             What we understood

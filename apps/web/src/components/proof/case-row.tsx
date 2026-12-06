@@ -53,7 +53,7 @@ function Block({ title, children, aside }: { title: string; children: React.Reac
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between gap-2">
-        <h4 className="text-[15px] font-semibold">{title}</h4>
+        <h3 className="text-[15px] font-semibold">{title}</h3>
         {aside}
       </div>
       {children}
@@ -179,7 +179,7 @@ export function CaseRow({ c, open, onToggle }: { c: BenchmarkCaseItem; open: boo
             >
               <div className="overflow-hidden rounded-lg border border-border">
                 <p className="border-b border-border bg-muted px-4 py-2 text-[13px] text-muted-foreground">Subject: {c.replyEmail.subject}</p>
-                <div className="max-h-96 overflow-y-auto p-4 text-[15px]">
+                <div tabIndex={0} role="region" aria-label="Email text" className="max-h-96 overflow-y-auto p-4 text-[15px]">
                   <EmailBody text={c.replyEmail.bodyText} />
                 </div>
               </div>
