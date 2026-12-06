@@ -3,192 +3,124 @@
 import * as React from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import {
-  ArrowLeft,
-  Printer,
-  CheckCircle,
-  XCircle,
-  WarningCircle,
-  ShieldCheck,
-  Calculator,
-  CaretDown,
-  CaretUp,
-  Info,
-  Prohibit,
-  Lightning,
-  Sparkle,
-  TrendUp,
-  Stack,
-  BookOpen,
-  ArrowSquareOut,
-} from "@phosphor-icons/react";
+import { ArrowLeft, WarningCircle } from "@phosphor-icons/react";
 
-import { useQuote } from "@/hooks/use-api";
+import { useQuote, useThread, useThreadRequirements } from "@/hooks/use-api";
 import { formatMoney } from "@/server/pricing/money";
 import { formatDateTime, formatShortRef, cn } from "@/lib/utils";
-import type {
-  OptionType,
-  PricingStatus,
-  QuoteOption,
-  QuoteStatus,
-} from "@/types/domain";
+import type { OptionType, PricingStatus, QuoteOption, QuoteStatus } from "@/types/domain";
 
-import {
-  Card,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-  CardContent,
-} from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
-import {
-  Table,
-  TableHeader,
-  TableBody,
-  TableRow,
-  TableHead,
-  TableCell,
-} from "@/components/ui/data-table";
+import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components/ui/data-table";
+import { QuoteTrace } from "@/components/quotes/quote-trace";
 
-function getQuoteStatusBadge(status: QuoteStatus): {
-  label: string;
-  variant: "default" | "primary" | "success" | "warning" | "danger" | "info" | "neutral";
-} {
+type Variant = "default" | "success" | "warning" | "danger" | "info" | "neutral";
+
+function quoteStatus(status: QuoteStatus): { label: string; variant: Variant } {
   switch (status) {
     case "validated":
       return { label: "Validated", variant: "success" };
     case "estimate":
       return { label: "Estimate", variant: "info" };
     case "sent":
-      return { label: "Sent to Buyer", variant: "success" };
+      return { label: "Sent", variant: "success" };
     case "delivery_failed":
-      return { label: "Delivery Failed", variant: "danger" };
+      return { label: "Not delivered", variant: "danger" };
     case "superseded":
-      return { label: "Superseded", variant: "neutral" };
+      return { label: "Replaced", variant: "neutral" };
     default:
       return { label: status, variant: "default" };
   }
 }
 
-function getPricingStatusBadge(status: PricingStatus): {
-  label: string;
-  variant: "default" | "primary" | "success" | "warning" | "danger" | "info" | "neutral";
-  warningText?: string;
-} {
+function pricingStatus(status: PricingStatus): { label: string; note: string | null; variant: Variant } {
   switch (status) {
     case "demo_unverified":
       return {
-        label: "Demo Data / Unverified Catalogue",
+        label: "Demo catalogue",
+        note: "Prices come from public marketing pages and are not verified by Zoho.",
         variant: "warning",
-        warningText: "Catalogue prices derived from publicly available marketing pages, unverified by Zoho.",
       };
     case "research_estimate":
-      return {
-        label: "Research Estimate",
-        variant: "info",
-        warningText: "Pricing is an indicative engineering estimate.",
-      };
+      return { label: "Research estimate", note: "Prices are an indicative estimate.", variant: "info" };
     case "authorized":
-      return {
-        label: "Company Authorized",
-        variant: "success",
-      };
+      return { label: "Authorised", note: null, variant: "success" };
     default:
-      return {
-        label: status,
-        variant: "neutral",
-      };
+      return { label: status, note: null, variant: "neutral" };
   }
 }
 
-function getOptionMeta(optionType: OptionType): {
-  title: string;
-  badge: string;
-  badgeVariant: "primary" | "neutral" | "info";
-  icon: React.ElementType;
-} {
-  switch (optionType) {
+function optionTitle(t: OptionType): string {
+  switch (t) {
     case "best_value":
-      return {
-        title: "Best Value",
-        badge: "Recommended",
-        badgeVariant: "primary",
-        icon: Sparkle,
-      };
+      return "Best value";
     case "lowest_cost":
-      return {
-        title: "Lowest Cost",
-        badge: "Minimum Commitment",
-        badgeVariant: "neutral",
-        icon: Lightning,
-      };
+      return "Lowest cost";
     case "best_coverage":
-      return {
-        title: "Best Coverage",
-        badge: "Max Headroom",
-        badgeVariant: "info",
-        icon: TrendUp,
-      };
+      return "Most headroom";
     default:
-      return {
-        title: "Standard Option",
-        badge: "Option",
-        badgeVariant: "neutral",
-        icon: Stack,
-      };
+      return "Option";
   }
+}
+
+function Section({ id, title, hint, children }: { id: string; title: string; hint?: string; children: React.ReactNode }) {
+  return (
+    <section aria-labelledby={id} className="rounded-xl border border-border bg-surface">
+      <div className="border-b border-border px-6 py-4">
+        <h2 id={id} className="text-xl font-semibold">
+          {title}
+        </h2>
+        {hint && <p className="mt-0.5 text-[15px] text-muted-foreground">{hint}</p>}
+      </div>
+      <div className="p-6">{children}</div>
+    </section>
+  );
 }
 
 export default function QuoteDetailPage() {
   const params = useParams<{ id: string }>();
   const quoteId = params?.id ?? "";
 
-  const { data: quote, isLoading: quoteLoading } = useQuote(quoteId);
+  const { data: quote, isLoading } = useQuote(quoteId);
+  const { data: thread } = useThread(quote?.threadId ?? "");
+  const { data: profile } = useThreadRequirements(quote?.threadId ?? "");
 
-  const [selectedOptionId, setSelectedOptionId] = React.useState<string | null>(null);
-  const [traceOpen, setTraceOpen] = React.useState<boolean>(false);
+  const [selectedId, setSelectedId] = React.useState<string | null>(null);
 
-  // Active option resolver: default to best_value or the first option
-  const activeOption = React.useMemo<QuoteOption | null>(() => {
-    if (!quote?.options || quote.options.length === 0) return null;
-    if (selectedOptionId) {
-      const match = quote.options.find((o) => o.id === selectedOptionId);
-      if (match) return match;
-    }
-    return quote.options.find((o) => o.optionType === "best_value") ?? quote.options[0] ?? null;
-  }, [quote, selectedOptionId]);
-
-  if (quoteLoading) {
+  const active = React.useMemo<QuoteOption | null>(() => {
+    if (!quote?.options?.length) return null;
     return (
-      <div className="mx-auto max-w-7xl space-y-6 pb-12">
-        <Skeleton className="h-4 w-28" />
+      quote.options.find((o) => o.id === selectedId) ??
+      quote.options.find((o) => o.optionType === "best_value") ??
+      quote.options[0] ??
+      null
+    );
+  }, [quote, selectedId]);
+
+  if (isLoading) {
+    return (
+      <div className="mx-auto w-full max-w-5xl space-y-6" aria-busy="true" aria-label="Loading quote">
+        <Skeleton className="h-5 w-28" />
         <Skeleton className="h-10 w-80" />
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <Skeleton className="h-44 w-full" />
-          <Skeleton className="h-44 w-full" />
-          <Skeleton className="h-44 w-full" />
-        </div>
-        <Skeleton className="h-96 w-full" />
+        <Skeleton className="h-32 w-full" />
+        <Skeleton className="h-80 w-full" />
       </div>
     );
   }
 
   if (!quote) {
     return (
-      <div className="mx-auto max-w-7xl pb-12">
+      <div className="mx-auto w-full max-w-5xl">
         <EmptyState
           icon={WarningCircle}
-          title="Quote Not Found"
-          description={`The requested quote identifier "${quoteId}" was not found in the calculation datastore.`}
+          title="Quote not found"
+          description="This quote does not exist, or it was removed."
           action={
-            <Button variant="default" size="sm" asChild>
-              <Link href="/">
-                <ArrowLeft className="mr-1.5 h-4 w-4" />
-                Back to Inbox
-              </Link>
+            <Button asChild>
+              <Link href="/quotes">Back to quotes</Link>
             </Button>
           }
         />
@@ -196,637 +128,342 @@ export default function QuoteDetailPage() {
     );
   }
 
-  const quoteStatusInfo = getQuoteStatusBadge(quote.status);
-  const pricingStatusInfo = getPricingStatusBadge(quote.pricingStatus);
+  const status = quoteStatus(quote.status);
+  const pricing = pricingStatus(quote.pricingStatus);
+  const ref = quote.shortRef || formatShortRef(quote.id);
+  const passedAll = quote.integrityChecks.every((c) => c.passed);
 
   return (
-    <div className="mx-auto max-w-7xl space-y-6 pb-12">
-      {/* Top Breadcrumb Link */}
-      <div>
-        <Link
-          href={`/threads/${quote.threadId}`}
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          Back to Thread
-        </Link>
-      </div>
+    <div className="mx-auto w-full max-w-5xl space-y-6 pb-8">
+      <Link
+        href="/quotes"
+        className="inline-flex min-h-11 items-center gap-2 text-[15px] text-muted-foreground hover:text-foreground"
+      >
+        <ArrowLeft className="size-4" aria-hidden="true" />
+        Quotes
+      </Link>
 
-      {/* Page Header */}
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-        <div className="space-y-2.5">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground font-mono">
-              Quote #{quote.shortRef || formatShortRef(quote.id)}
+      <header className="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <div className="flex flex-wrap items-center gap-3">
+            <h1 className="text-3xl font-semibold">
+              Quote <span className="font-mono text-2xl">{ref}</span>
             </h1>
-            <Badge variant={quoteStatusInfo.variant} className="text-xs">
-              {quoteStatusInfo.label}
-            </Badge>
-            <Badge variant={pricingStatusInfo.variant} className="text-xs">
-              {pricingStatusInfo.label}
-            </Badge>
+            <Badge variant={status.variant}>{status.label}</Badge>
+            <Badge variant={pricing.variant}>{pricing.label}</Badge>
           </div>
-
-          {/* Meta Info Strip */}
-          <div className="flex flex-wrap items-center gap-2 text-xs">
-            <Badge variant="neutral" className="text-[11px] font-mono">
-              Catalogue: {quote.catalogueVersion}
-            </Badge>
-            <Badge variant="neutral" className="text-[11px] font-mono">
-              Engine: {quote.calculationVersion}
-            </Badge>
-            <Badge variant="neutral" className="text-[11px]">
-              Market: {quote.market}
-            </Badge>
-            <Badge variant="neutral" className="text-[11px]">
-              Currency: {quote.currency}
-            </Badge>
-            <Badge variant="neutral" className="text-[11px] capitalize">
-              Billing: {quote.billingPeriod}
-            </Badge>
-            <span className="text-muted-foreground ml-1">
-              Calculated on {formatDateTime(quote.createdAt)}
-            </span>
-          </div>
+          <p className="mt-2 text-[15px] text-muted-foreground">
+            Catalogue {quote.catalogueVersion}, engine {quote.calculationVersion}, {quote.market}, {quote.currency}, billed{" "}
+            {quote.billingPeriod}. Calculated {formatDateTime(quote.createdAt)}.{" "}
+            <Link href={`/threads/${quote.threadId}`} className="underline underline-offset-2 hover:text-foreground">
+              Open thread
+            </Link>
+          </p>
+          {pricing.note && <p className="mt-1 text-[15px] text-warning">{pricing.note}</p>}
         </div>
-
-        {/* Primary Action Button */}
-        <div className="flex items-center gap-2 shrink-0">
-          <Button
-            variant="default"
-            size="md"
-            asChild
-            className="gap-2 shadow-xs"
-          >
+        <div className="flex gap-2">
+          <Button asChild>
             <Link href={`/quotes/${quote.id}/document`} target="_blank">
-              <Printer className="h-4 w-4" />
-              View / Print PDF Quotation
+              Print quote
             </Link>
           </Button>
+          <Button asChild variant="outline">
+            <a href={`/api/v1/quotes/${quote.id}/pdf`} download={`Quote24x7-${ref}.pdf`}>
+              PDF
+            </a>
+          </Button>
         </div>
-      </div>
+      </header>
 
-      {/* Options Selection Cards Strip */}
-      <div className="space-y-3">
-        <div className="flex items-center justify-between">
-          <h2 className="text-base font-semibold text-foreground">
-            Calculated Quotation Options
-          </h2>
-          <span className="text-xs text-muted-foreground">
-            Select an option to inspect detailed line items and coverage
-          </span>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {quote.options.map((option) => {
-            const isSelected = activeOption?.id === option.id;
-            const meta = getOptionMeta(option.optionType);
-            const OptionIcon = meta.icon;
-
-            return (
-              <div
-                key={option.id}
-                role="button"
-                tabIndex={0}
-                onClick={() => setSelectedOptionId(option.id)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    setSelectedOptionId(option.id);
-                  }
-                }}
-                className={cn(
-                  "relative flex flex-col justify-between rounded-lg border p-5 cursor-pointer text-left transition-all select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                  isSelected
-                    ? "border-pine bg-primary-soft/10 ring-2 ring-pine/40 shadow-sm"
-                    : "border-border bg-surface hover:border-border-strong hover:bg-muted/30 shadow-xs"
-                )}
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <Badge variant={meta.badgeVariant} className="text-[11px] gap-1">
-                      <OptionIcon className="h-3 w-3" />
-                      {meta.title}
-                    </Badge>
-                    <span className="text-[10px] uppercase tracking-wider font-semibold text-muted-foreground">
-                      {meta.badge}
-                    </span>
-                  </div>
-
-                  <h3 className="mt-3 text-lg font-bold text-foreground">
-                    {option.planName}
-                  </h3>
-
-                  <p className="mt-1 text-xs text-muted-foreground leading-relaxed line-clamp-3">
-                    {option.rankReason}
-                  </p>
-                </div>
-
-                <div className="mt-5 pt-3 border-t border-border/50">
-                  <span className="text-[11px] font-medium text-muted-foreground">
-                    Quoted Total ({quote.billingPeriod})
-                  </span>
-                  <div className="mt-0.5 text-2xl font-bold font-mono text-foreground">
-                    {formatMoney(option.total, quote.currency)}
-                  </div>
-                  <span className="text-[10px] text-muted-foreground">
-                    Subtotal: {formatMoney(option.subtotal, quote.currency)}
-                    {option.taxTotal ? ` + Tax: ${formatMoney(option.taxTotal, quote.currency)}` : " (Excl. Tax)"}
-                  </span>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Active Option Detailed Breakdown */}
-      {activeOption && (
-        <Card className="border-border/80 bg-surface shadow-xs space-y-6">
-          <CardHeader className="p-6 pb-0">
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-              <div>
-                <div className="flex items-center gap-2">
-                  <CardTitle className="text-lg font-bold text-foreground">
-                    Detailed Breakdown: {activeOption.planName}
-                  </CardTitle>
-                  <Badge variant="primary" className="text-xs capitalize">
-                    {activeOption.optionType.replace("_", " ")}
-                  </Badge>
-                </div>
-                <CardDescription className="text-xs mt-1">
-                  {activeOption.rankReason}
-                </CardDescription>
-              </div>
-
-              <div className="text-right">
-                <span className="text-xs text-muted-foreground font-medium block">
-                  Option Quoted Total
-                </span>
-                <span className="text-2xl font-bold font-mono text-foreground">
-                  {formatMoney(activeOption.total, quote.currency)}
-                </span>
-              </div>
-            </div>
-          </CardHeader>
-
-          <CardContent className="p-6 pt-0 space-y-8">
-            {/* 1. Line Items Table */}
-            <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-                  Line Items &amp; Pricing Rules
-                </h3>
-                <span className="text-xs text-muted-foreground font-mono">
-                  {activeOption.lineItems.length} items
-                </span>
-              </div>
-
-              <div className="rounded-md border border-border overflow-hidden">
-                <Table>
-                  <TableHeader>
-                    <TableRow className="border-b border-border bg-surface-sunken/60 hover:bg-surface-sunken/60">
-                      <TableHead className="min-w-[200px]">Description</TableHead>
-                      <TableHead numeric className="w-[80px]">Qty</TableHead>
-                      <TableHead className="w-[100px]">Unit</TableHead>
-                      <TableHead numeric className="w-[120px]">Unit Price</TableHead>
-                      <TableHead numeric className="w-[130px]">Line Total</TableHead>
-                      <TableHead className="w-[140px]">Source Ref</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {activeOption.lineItems.map((item) => (
-                      <TableRow key={item.id} className="border-b border-border/60 hover:bg-muted/30">
-                        <TableCell className="font-medium text-foreground py-3">
-                          <div>{item.description}</div>
-                          {item.includedQuantity != null && (
-                            <span className="text-[11px] text-muted-foreground">
-                              (Base includes {item.includedQuantity} {item.unit})
-                            </span>
-                          )}
-                        </TableCell>
-                        <TableCell numeric className="font-mono py-3">
-                          {item.quantity}
-                        </TableCell>
-                        <TableCell className="text-muted-foreground text-xs py-3">
-                          {item.unit}
-                        </TableCell>
-                        <TableCell numeric className="font-mono py-3">
-                          {formatMoney(item.unitPrice, quote.currency)}
-                        </TableCell>
-                        <TableCell numeric className="font-mono font-semibold text-foreground py-3">
-                          {formatMoney(item.lineTotal, quote.currency)}
-                        </TableCell>
-                        <TableCell className="py-3">
-                          <span className="font-mono text-[10px] text-muted-foreground bg-surface-sunken px-1.5 py-0.5 rounded border border-border/50">
-                            {item.sourceId}
-                          </span>
-                        </TableCell>
-                      </TableRow>
-                    ))}
-
-                    {/* Subtotal Row */}
-                    <TableRow className="border-t border-border bg-surface-sunken/30">
-                      <TableCell colSpan={4} className="text-right font-medium text-xs text-muted-foreground py-2.5">
-                        Subtotal:
-                      </TableCell>
-                      <TableCell numeric className="font-mono font-medium text-foreground py-2.5">
-                        {formatMoney(activeOption.subtotal, quote.currency)}
-                      </TableCell>
-                      <TableCell className="py-2.5" />
-                    </TableRow>
-
-                    {/* Tax Row */}
-                    <TableRow className="border-b border-border bg-surface-sunken/30">
-                      <TableCell colSpan={4} className="text-right font-medium text-xs text-muted-foreground py-2">
-                        Taxes:
-                      </TableCell>
-                      <TableCell numeric className="font-mono text-xs text-muted-foreground py-2">
-                        {activeOption.taxTotal != null
-                          ? formatMoney(activeOption.taxTotal, quote.currency)
-                          : "Excluded / Unverified"}
-                      </TableCell>
-                      <TableCell className="py-2" />
-                    </TableRow>
-
-                    {/* Total Row */}
-                    <TableRow className="bg-surface-sunken/60 font-bold">
-                      <TableCell colSpan={4} className="text-right text-sm text-foreground py-3">
-                        Total Amount ({quote.billingPeriod}):
-                      </TableCell>
-                      <TableCell numeric className="font-mono text-base font-bold text-pine py-3">
-                        {formatMoney(activeOption.total, quote.currency)}
-                      </TableCell>
-                      <TableCell className="py-3" />
-                    </TableRow>
-                  </TableBody>
-                </Table>
-              </div>
-            </div>
-
-            {/* 2. Coverage vs Demanded Requirements Matrix */}
-            <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-                    Coverage vs Demanded Requirements Matrix
-                  </h3>
-                  <p className="text-xs text-muted-foreground">
-                    Deterministic verification of capacity delivered by base plan + add-ons
-                  </p>
-                </div>
-              </div>
-
-              <div className="rounded-md border border-border overflow-hidden">
-                <Table>
-                  <TableHeader>
-                    <TableRow className="border-b border-border bg-surface-sunken/60 hover:bg-surface-sunken/60">
-                      <TableHead className="min-w-[180px]">Unit Metric</TableHead>
-                      <TableHead numeric className="w-[110px]">Demanded</TableHead>
-                      <TableHead numeric className="w-[110px]">Base Plan</TableHead>
-                      <TableHead numeric className="w-[110px]">Via Add-ons</TableHead>
-                      <TableHead numeric className="w-[120px]">Total Delivered</TableHead>
-                      <TableHead className="w-[120px]">Status</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {activeOption.coverage.map((row) => (
-                      <TableRow key={row.unit} className="border-b border-border/60 hover:bg-muted/30">
-                        <TableCell className="font-medium text-foreground py-3">
-                          <div>{row.label}</div>
-                          <span className="font-mono text-[10px] text-muted-foreground">
-                            {row.unit}
-                          </span>
-                        </TableCell>
-                        <TableCell numeric className="font-mono py-3 font-semibold">
-                          {row.required}
-                        </TableCell>
-                        <TableCell numeric className="font-mono py-3 text-muted-foreground">
-                          {row.included}
-                        </TableCell>
-                        <TableCell numeric className="font-mono py-3 text-muted-foreground">
-                          {row.viaAddOns}
-                        </TableCell>
-                        <TableCell numeric className="font-mono py-3 font-bold text-foreground">
-                          {row.total}
-                        </TableCell>
-                        <TableCell className="py-3">
-                          {row.satisfied ? (
-                            <Badge variant="success" className="gap-1 text-[11px]">
-                              <CheckCircle className="h-3 w-3" />
-                              Satisfied
-                            </Badge>
-                          ) : (
-                            <Badge variant="danger" className="gap-1 text-[11px]">
-                              <XCircle className="h-3 w-3" />
-                              Deficit
-                            </Badge>
-                          )}
-                        </TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </div>
-
-              {/* Headroom Notes for Spare Capacity */}
-              {activeOption.headroomNotes && activeOption.headroomNotes.length > 0 && (
-                <div className="rounded-md border border-info/30 bg-info-soft/20 p-3.5 space-y-1.5 text-xs text-info-soft-foreground">
-                  <div className="flex items-center gap-1.5 font-semibold">
-                    <Info className="h-4 w-4 text-info" />
-                    <span>Headroom &amp; Spare Capacity Buffer</span>
-                  </div>
-                  <ul className="list-disc list-inside space-y-1 text-foreground/85 pl-1">
-                    {activeOption.headroomNotes.map((note, idx) => (
-                      <li key={idx}>{note}</li>
-                    ))}
-                  </ul>
-                </div>
+      {/* Option chooser */}
+      <div role="radiogroup" aria-label="Quote option" className="grid gap-3 md:grid-cols-3">
+        {quote.options.map((option) => {
+          const selected = active?.id === option.id;
+          return (
+            <button
+              key={option.id}
+              type="button"
+              role="radio"
+              aria-checked={selected}
+              onClick={() => setSelectedId(option.id)}
+              className={cn(
+                "flex min-h-11 flex-col gap-2 rounded-xl border p-5 text-left transition-colors",
+                selected ? "border-pine bg-surface ring-2 ring-pine" : "border-border bg-surface hover:border-border-strong"
               )}
-            </div>
-          </CardContent>
-        </Card>
-      )}
+            >
+              <span className="flex items-center justify-between gap-2 text-[15px]">
+                <span className={cn("font-semibold", selected && "text-pine")}>{optionTitle(option.optionType)}</span>
+                {selected && <span className="text-[13px] text-pine">Selected</span>}
+              </span>
+              <span className="font-display text-xl font-semibold">{option.planName}</span>
+              <span className="text-[15px] text-muted-foreground">{option.rankReason}</span>
+              <span className="mt-1 font-display text-3xl font-semibold tabular-nums">
+                {formatMoney(option.total, quote.currency)}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+      {quote.optionCountNote && <p className="text-[15px] text-muted-foreground">{quote.optionCountNote}</p>}
 
-      {/* Integrity Checks Card */}
-      <Card className="border-border/80 bg-surface shadow-xs">
-        <CardHeader className="p-5 pb-3">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <ShieldCheck className="h-5 w-5 text-success" />
-              <CardTitle className="text-base font-semibold">
-                Engine Integrity Checks
-              </CardTitle>
-            </div>
-            <Badge variant="success" className="text-xs gap-1">
-              <CheckCircle className="h-3.5 w-3.5" />
-              All Checks Passed ({quote.integrityChecks.length})
-            </Badge>
-          </div>
-          <CardDescription className="text-xs">
-            Calculated options pass algorithmic sanity checks prior to document rendering
-          </CardDescription>
-        </CardHeader>
+      {active && (
+        <>
+          <QuoteTrace
+            playKey={`${quote.id}:${active.id}`}
+            coverage={active.coverage}
+            fields={profile?.fields}
+            thread={thread}
+            total={active.total}
+            currency={quote.currency}
+            billingPeriod={quote.billingPeriod}
+          />
 
-        <CardContent className="p-5 pt-0">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            {quote.integrityChecks.map((check) => (
-              <div
-                key={check.id}
-                className="flex items-start gap-2.5 rounded-md border border-border/60 bg-surface-sunken/40 p-3 text-xs"
-              >
-                <CheckCircle className="h-4 w-4 text-success shrink-0 mt-0.5" />
-                <div className="space-y-0.5">
-                  <div className="flex items-center gap-1.5">
-                    <span className="font-semibold text-foreground">
-                      {check.label}
-                    </span>
-                    <Badge variant="success" className="text-[9px] py-0 px-1 font-mono">
-                      PASSED
-                    </Badge>
-                  </div>
-                  <p className="text-muted-foreground leading-relaxed">
-                    {check.detail}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </CardContent>
-      </Card>
-
-      {/* Source Document Provenance & Evidence Audit */}
-      <Card className="border-border/80 bg-surface shadow-xs">
-        <CardHeader className="p-5 pb-3">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <BookOpen className="h-5 w-5 text-pine" />
-              <CardTitle className="text-base font-semibold">
-                Source Document Provenance &amp; Evidence Audit
-              </CardTitle>
-            </div>
-            <Badge variant="success" className="text-xs gap-1">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              Document Evidence Tracing ({quote.sourceCitations?.length || 0})
-            </Badge>
-          </div>
-          <CardDescription className="text-xs">
-            Traces proposal pricing, tier inclusions, and product claims back to approved Knowledge Library documents in Supabase Storage
-          </CardDescription>
-        </CardHeader>
-
-        <CardContent className="p-5 pt-0">
-          {!quote.sourceCitations || quote.sourceCitations.length === 0 ? (
-            <div className="rounded-md border border-border/60 bg-surface-sunken/40 p-4 text-xs text-muted-foreground flex items-center justify-between">
-              <div>
-                <p className="font-medium text-foreground">Standard Catalogue Baseline</p>
-                <p className="text-[11px] mt-0.5">
-                  Calculated against the active Site24x7 catalogue seed ({quote.catalogueVersion}). No custom overriding contracts or customer-specific rate cards were referenced.
-                </p>
-              </div>
-              <Link href="/knowledge">
-                <Button variant="outline" size="sm" className="h-7 text-xs gap-1">
-                  <span>Knowledge Library</span>
-                  <ArrowSquareOut className="h-3.5 w-3.5" />
-                </Button>
-              </Link>
-            </div>
-          ) : (
-            <div className="overflow-x-auto rounded-md border border-border/60">
+          <Section id="lines-h" title="Line items" hint={`${active.lineItems.length} lines for ${active.planName}.`}>
+            <div className="-m-6 overflow-x-auto">
               <Table>
                 <TableHeader>
-                  <TableRow className="border-border bg-surface-sunken/40">
-                    <TableHead className="w-[180px]">Field / Claim</TableHead>
-                    <TableHead>Selected Value</TableHead>
-                    <TableHead>Source Document</TableHead>
-                    <TableHead>Page / Section</TableHead>
-                    <TableHead className="w-[280px]">Extracted Evidence Quote</TableHead>
-                    <TableHead className="text-right">Verification</TableHead>
+                  <TableRow>
+                    <TableHead>Description</TableHead>
+                    <TableHead numeric>Qty</TableHead>
+                    <TableHead>Unit</TableHead>
+                    <TableHead numeric>Unit price</TableHead>
+                    <TableHead numeric>Line total</TableHead>
+                    <TableHead>Source</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {quote.sourceCitations.map((citation) => (
-                    <TableRow key={citation.id} className="border-border/60 text-xs">
-                      <TableCell className="font-semibold text-foreground">
-                        {citation.field}
-                      </TableCell>
-                      <TableCell className="font-mono text-muted-foreground">
-                        {citation.selectedValue}
-                      </TableCell>
+                  {active.lineItems.map((item) => (
+                    <TableRow key={item.id}>
                       <TableCell>
-                        <div className="flex items-center gap-1.5">
-                          <Badge variant="neutral" className="text-[10px] capitalize">
-                            {citation.category}
-                          </Badge>
-                          <span className="font-medium text-foreground truncate max-w-[150px]" title={citation.documentName}>
-                            {citation.documentName}
+                        <span className="font-medium">{item.description}</span>
+                        {item.includedQuantity != null && (
+                          <span className="block text-[13px] text-muted-foreground">
+                            Base includes {item.includedQuantity} {item.unit}
                           </span>
-                        </div>
-                      </TableCell>
-                      <TableCell className="text-muted-foreground">
-                        {citation.pageNumber ? `Page ${citation.pageNumber}` : citation.sectionTitle || "—"}
-                      </TableCell>
-                      <TableCell className="font-mono text-[11px] text-foreground/80 italic max-w-xs truncate" title={citation.evidenceQuote}>
-                        &ldquo;{citation.evidenceQuote}&rdquo;
-                      </TableCell>
-                      <TableCell className="text-right">
-                        {citation.verificationStatus === "verified" ? (
-                          <Badge variant="success" className="text-[10px] gap-1">
-                            <CheckCircle className="h-3 w-3" />
-                            Verified
-                          </Badge>
-                        ) : citation.verificationStatus === "conflicting" ? (
-                          <Badge variant="danger" className="text-[10px] gap-1">
-                            <WarningCircle className="h-3 w-3" />
-                            Conflicting
-                          </Badge>
-                        ) : (
-                          <Badge variant="warning" className="text-[10px] gap-1">
-                            <WarningCircle className="h-3 w-3" />
-                            Unverified
-                          </Badge>
                         )}
                       </TableCell>
+                      <TableCell numeric>{item.quantity}</TableCell>
+                      <TableCell className="text-muted-foreground">{item.unit}</TableCell>
+                      <TableCell numeric>{formatMoney(item.unitPrice, quote.currency)}</TableCell>
+                      <TableCell numeric className="font-semibold">
+                        {formatMoney(item.lineTotal, quote.currency)}
+                      </TableCell>
+                      <TableCell className="font-mono text-[13px] text-muted-foreground">{item.sourceId}</TableCell>
                     </TableRow>
                   ))}
+                  <TableRow>
+                    <TableCell colSpan={4} className="text-right text-muted-foreground">
+                      Subtotal
+                    </TableCell>
+                    <TableCell numeric>{formatMoney(active.subtotal, quote.currency)}</TableCell>
+                    <TableCell />
+                  </TableRow>
+                  <TableRow>
+                    <TableCell colSpan={4} className="text-right text-muted-foreground">
+                      Tax
+                    </TableCell>
+                    <TableCell numeric className="text-muted-foreground">
+                      {active.taxTotal != null ? formatMoney(active.taxTotal, quote.currency) : "Not included"}
+                    </TableCell>
+                    <TableCell />
+                  </TableRow>
+                  <TableRow>
+                    <TableCell colSpan={4} className="text-right font-semibold">
+                      Total per {quote.billingPeriod}
+                    </TableCell>
+                    <TableCell numeric className="font-display text-lg font-semibold">
+                      {formatMoney(active.total, quote.currency)}
+                    </TableCell>
+                    <TableCell />
+                  </TableRow>
                 </TableBody>
               </Table>
             </div>
-          )}
-        </CardContent>
-      </Card>
+          </Section>
 
-      {/* Assumptions & Exclusions (2-Column Grid) */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {/* Card 1: Stated Assumptions */}
-        <Card className="border-border/80 bg-surface shadow-xs">
-          <CardHeader className="p-5 pb-3">
-            <div className="flex items-center gap-2 text-foreground">
-              <Info className="h-4 w-4 text-pine" />
-              <CardTitle className="text-sm font-semibold">
-                Stated Assumptions
-              </CardTitle>
-            </div>
-            <CardDescription className="text-xs">
-              Baseline parameters driving the quote calculation
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="p-5 pt-0">
-            {quote.assumptions.length === 0 ? (
-              <p className="text-xs text-muted-foreground">None specified.</p>
-            ) : (
-              <ul className="space-y-2 text-xs text-foreground/90">
-                {quote.assumptions.map((assump, idx) => (
-                  <li key={idx} className="flex items-start gap-2">
-                    <span className="mt-1 h-1.5 w-1.5 rounded-full bg-primary shrink-0" />
-                    <span>{assump}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </CardContent>
-        </Card>
-
-        {/* Card 2: Stated Exclusions */}
-        <Card className="border-border/80 bg-surface shadow-xs">
-          <CardHeader className="p-5 pb-3">
-            <div className="flex items-center gap-2 text-foreground">
-              <Prohibit className="h-4 w-4 text-muted-foreground" />
-              <CardTitle className="text-sm font-semibold">
-                Stated Exclusions
-              </CardTitle>
-            </div>
-            <CardDescription className="text-xs">
-              Items explicitly excluded from this pricing scope
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="p-5 pt-0">
-            {quote.exclusions.length === 0 ? (
-              <p className="text-xs text-muted-foreground">None specified.</p>
-            ) : (
-              <ul className="space-y-2 text-xs text-foreground/90">
-                {quote.exclusions.map((excl, idx) => (
-                  <li key={idx} className="flex items-start gap-2">
-                    <span className="mt-1 h-1.5 w-1.5 rounded-full bg-muted-foreground shrink-0" />
-                    <span>{excl}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </CardContent>
-        </Card>
-      </div>
-
-      {/* Calculation Trace (Accordion / Collapsible) */}
-      <Card className="border-border/80 bg-surface shadow-xs overflow-hidden">
-        <button
-          type="button"
-          onClick={() => setTraceOpen(!traceOpen)}
-          className="flex w-full items-center justify-between p-5 text-left transition-colors hover:bg-muted/30 select-none"
-        >
-          <div className="flex items-center gap-2.5">
-            <Calculator className="h-5 w-5 text-muted-foreground" />
-            <div>
-              <h3 className="text-sm font-semibold text-foreground">
-                Calculation Trace &amp; Arithmetic Audit
-              </h3>
-              <p className="text-xs text-muted-foreground">
-                Deterministic step-by-step arithmetic trace produced by the pricing engine
-              </p>
-            </div>
-          </div>
-          <div className="flex items-center gap-3">
-            <Badge variant="neutral" className="text-xs font-mono">
-              {quote.calculationTrace.length} Steps
-            </Badge>
-            {traceOpen ? (
-              <CaretUp className="h-4 w-4 text-muted-foreground" />
-            ) : (
-              <CaretDown className="h-4 w-4 text-muted-foreground" />
-            )}
-          </div>
-        </button>
-
-        {traceOpen && (
-          <div className="border-t border-border p-5 pt-3 animate-fade-in">
-            <div className="rounded-md border border-border overflow-x-auto">
+          <Section id="cov-h" title="Coverage" hint="What the customer needs against what this option delivers.">
+            <div className="-m-6 overflow-x-auto">
               <Table>
                 <TableHeader>
-                  <TableRow className="border-b border-border bg-surface-sunken/60 hover:bg-surface-sunken/60">
-                    <TableHead className="w-[60px]">Step</TableHead>
-                    <TableHead className="w-[140px]">Rule ID</TableHead>
-                    <TableHead className="min-w-[200px]">Description</TableHead>
-                    <TableHead className="min-w-[280px]">Computation</TableHead>
-                    <TableHead numeric className="w-[140px]">Intermediate Minor</TableHead>
+                  <TableRow>
+                    <TableHead>Metric</TableHead>
+                    <TableHead numeric>Needed</TableHead>
+                    <TableHead numeric>In plan</TableHead>
+                    <TableHead numeric>Add-ons</TableHead>
+                    <TableHead numeric>Delivered</TableHead>
+                    <TableHead>Result</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {quote.calculationTrace.map((step) => (
-                    <TableRow key={step.step} className="border-b border-border/50 text-xs hover:bg-muted/20">
-                      <TableCell className="font-mono text-muted-foreground py-2.5 font-semibold">
-                        #{step.step}
+                  {active.coverage.map((row) => (
+                    <TableRow key={row.unit}>
+                      <TableCell className="font-medium">{row.label}</TableCell>
+                      <TableCell numeric>{row.required}</TableCell>
+                      <TableCell numeric className="text-muted-foreground">
+                        {row.included}
                       </TableCell>
-                      <TableCell className="font-mono text-[11px] text-pine py-2.5">
-                        {step.ruleId}
+                      <TableCell numeric className="text-muted-foreground">
+                        {row.viaAddOns}
                       </TableCell>
-                      <TableCell className="text-foreground py-2.5">
-                        {step.description}
+                      <TableCell numeric className="font-semibold">
+                        {row.total}
                       </TableCell>
-                      <TableCell className="font-mono text-muted-foreground py-2.5 bg-surface-sunken/30">
-                        {step.computation}
-                      </TableCell>
-                      <TableCell numeric className="font-mono font-medium py-2.5 text-foreground">
-                        {step.resultMinor != null
-                          ? formatMoney(step.resultMinor, quote.currency)
-                          : "—"}
+                      <TableCell>
+                        <Badge variant={row.satisfied ? "success" : "danger"}>{row.satisfied ? "Covered" : "Short"}</Badge>
                       </TableCell>
                     </TableRow>
                   ))}
                 </TableBody>
               </Table>
             </div>
+            {active.headroomNotes && active.headroomNotes.length > 0 && (
+              <ul className="mt-8 space-y-1 text-[15px] text-muted-foreground">
+                {active.headroomNotes.map((n, i) => (
+                  <li key={i}>{n}</li>
+                ))}
+              </ul>
+            )}
+          </Section>
+        </>
+      )}
+
+      <Section
+        id="checks-h"
+        title="Checks"
+        hint={passedAll ? "Every check passed before the document was made." : "Some checks did not pass."}
+      >
+        <ul className="grid gap-3 md:grid-cols-2">
+          {quote.integrityChecks.map((c) => (
+            <li key={c.id} className="rounded-lg border border-border p-4">
+              <p className="flex items-center gap-2 text-[15px] font-semibold">
+                <Badge variant={c.passed ? "success" : "danger"}>{c.passed ? "Passed" : "Failed"}</Badge>
+                {c.label}
+              </p>
+              <p className="mt-1 text-[15px] text-muted-foreground">{c.detail}</p>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section
+        id="src-h"
+        title="Sources"
+        hint="Every price and plan claim traces to a document in the knowledge library."
+      >
+        {!quote.sourceCitations || quote.sourceCitations.length === 0 ? (
+          <p className="text-[15px] text-muted-foreground">
+            Priced from the {quote.catalogueVersion} catalogue only. No customer rate cards were used.{" "}
+            <Link href="/knowledge" className="underline underline-offset-2 hover:text-foreground">
+              Open knowledge library
+            </Link>
+          </p>
+        ) : (
+          <div className="-m-6 overflow-x-auto">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Claim</TableHead>
+                  <TableHead>Value</TableHead>
+                  <TableHead>Document</TableHead>
+                  <TableHead>Where</TableHead>
+                  <TableHead>Evidence</TableHead>
+                  <TableHead>Status</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {quote.sourceCitations.map((c) => (
+                  <TableRow key={c.id}>
+                    <TableCell className="font-medium">{c.field}</TableCell>
+                    <TableCell>{c.selectedValue}</TableCell>
+                    <TableCell>{c.documentName}</TableCell>
+                    <TableCell className="text-muted-foreground">
+                      {c.pageNumber ? `Page ${c.pageNumber}` : c.sectionTitle || "n/a"}
+                    </TableCell>
+                    <TableCell className="max-w-xs text-muted-foreground">“{c.evidenceQuote}”</TableCell>
+                    <TableCell>
+                      <Badge
+                        variant={
+                          c.verificationStatus === "verified"
+                            ? "success"
+                            : c.verificationStatus === "conflicting"
+                              ? "danger"
+                              : "warning"
+                        }
+                      >
+                        {c.verificationStatus === "verified"
+                          ? "Verified"
+                          : c.verificationStatus === "conflicting"
+                            ? "Conflict"
+                            : "Unverified"}
+                      </Badge>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
           </div>
         )}
-      </Card>
+      </Section>
+
+      <div className="grid gap-6 md:grid-cols-2">
+        <Section id="assume-h" title="Assumptions">
+          {quote.assumptions.length === 0 ? (
+            <p className="text-[15px] text-muted-foreground">None.</p>
+          ) : (
+            <ul className="list-disc space-y-2 pl-5 text-[15px]">
+              {quote.assumptions.map((a, i) => (
+                <li key={i}>{a}</li>
+              ))}
+            </ul>
+          )}
+        </Section>
+        <Section id="excl-h" title="Exclusions">
+          {quote.exclusions.length === 0 ? (
+            <p className="text-[15px] text-muted-foreground">None.</p>
+          ) : (
+            <ul className="list-disc space-y-2 pl-5 text-[15px]">
+              {quote.exclusions.map((a, i) => (
+                <li key={i}>{a}</li>
+              ))}
+            </ul>
+          )}
+        </Section>
+      </div>
+
+      <details className="group rounded-xl border border-border bg-surface">
+        <summary className="flex min-h-14 list-none items-center justify-between gap-4 px-6 py-4 [&::-webkit-details-marker]:hidden">
+          <span className="font-display text-xl font-semibold">Calculation steps</span>
+          <span className="text-[15px] text-muted-foreground">
+            {quote.calculationTrace.length} steps
+            <span className="ml-3 text-pine group-open:hidden">Show</span>
+            <span className="ml-3 hidden text-pine group-open:inline">Hide</span>
+          </span>
+        </summary>
+        <div className="overflow-x-auto border-t border-border">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Step</TableHead>
+                <TableHead>Rule</TableHead>
+                <TableHead>What happened</TableHead>
+                <TableHead>Arithmetic</TableHead>
+                <TableHead numeric>Result</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {quote.calculationTrace.map((s) => (
+                <TableRow key={s.step}>
+                  <TableCell className="text-muted-foreground">{s.step}</TableCell>
+                  <TableCell className="font-mono text-[13px] text-pine">{s.ruleId}</TableCell>
+                  <TableCell>{s.description}</TableCell>
+                  <TableCell className="font-mono text-[13px] text-muted-foreground">{s.computation}</TableCell>
+                  <TableCell numeric>{s.resultMinor != null ? formatMoney(s.resultMinor, quote.currency) : "n/a"}</TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
+      </details>
     </div>
   );
 }
