@@ -253,7 +253,7 @@ function AttachmentCard({
             <button
               type="button"
               onClick={() => setExpanded(!expanded)}
-              className="flex items-center gap-1 text-[11px] font-medium text-primary hover:underline px-1.5 py-0.5 rounded select-none"
+              className="flex items-center gap-1 text-[11px] font-medium text-pine hover:underline px-1.5 py-0.5 rounded select-none"
             >
               {expanded ? (
                 <>

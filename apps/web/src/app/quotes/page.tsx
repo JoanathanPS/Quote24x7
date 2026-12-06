@@ -142,7 +142,7 @@ export default function QuotesPage() {
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex items-center gap-2">
-            <Receipt className="h-6 w-6 text-primary" weight="duotone" />
+            <Receipt className="h-6 w-6 text-pine" weight="duotone" />
             <h1 className="text-2xl font-bold tracking-tight text-foreground">
               Quotes &amp; Proposals
             </h1>
@@ -164,7 +164,7 @@ export default function QuotesPage() {
           <Card className="border-border/70 bg-surface shadow-xs p-4">
             <div className="flex items-center justify-between text-muted-foreground mb-1">
               <span className="text-xs font-medium">Total Proposals</span>
-              <Stack className="h-4 w-4 text-primary" />
+              <Stack className="h-4 w-4 text-pine" />
             </div>
             <div className="text-xl font-bold font-mono text-foreground">
               {metrics.totalQuotes}
@@ -190,7 +190,7 @@ export default function QuotesPage() {
           <Card className="border-border/70 bg-surface shadow-xs p-4">
             <div className="flex items-center justify-between text-muted-foreground mb-1">
               <span className="text-xs font-medium">Avg Deal Size</span>
-              <Receipt className="h-4 w-4 text-primary" />
+              <Receipt className="h-4 w-4 text-pine" />
             </div>
             <div className="text-xl font-bold font-mono text-foreground truncate">
               {formatMoney(metrics.avgValue, "INR")}
@@ -271,7 +271,7 @@ export default function QuotesPage() {
                       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                         <div className="space-y-1.5">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="font-mono text-sm font-bold text-foreground bg-primary/10 text-primary border border-primary/20 px-2 py-0.5 rounded">
+                            <span className="font-mono text-sm font-bold text-foreground bg-primary/10 text-pine border border-pine/20 px-2 py-0.5 rounded">
                               #{displayRef}
                             </span>
                             <Badge variant={statusInfo.variant} className="text-[11px]">
@@ -281,7 +281,7 @@ export default function QuotesPage() {
                               Thread:{" "}
                               <Link
                                 href={`/threads/${quote.threadId}`}
-                                className="font-mono text-primary hover:underline"
+                                className="font-mono text-pine hover:underline"
                               >
                                 #{quote.threadId.replace(/^th_/, "T-")}
                               </Link>
@@ -325,7 +325,7 @@ export default function QuotesPage() {
                               <span className="text-muted-foreground font-medium">{row.label}:</span>
                               <span className="font-mono font-semibold">{row.total}</span>
                               {row.viaAddOns > 0 && (
-                                <span className="text-[10px] text-primary">(+{row.viaAddOns} pack)</span>
+                                <span className="text-[10px] text-pine">(+{row.viaAddOns} pack)</span>
                               )}
                             </div>
                           ))}

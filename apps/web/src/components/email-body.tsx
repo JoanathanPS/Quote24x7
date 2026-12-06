@@ -80,7 +80,7 @@ export function EmailBody({ text, className }: EmailBodyProps) {
                                   : isQty
                                   ? "text-right sm:text-center tabular-nums"
                                   : "text-left",
-                                isTotal && isLast && "text-primary font-bold text-sm"
+                                isTotal && isLast && "text-pine font-bold text-sm"
                               )}
                             >
                               {cell}

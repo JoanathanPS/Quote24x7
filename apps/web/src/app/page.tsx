@@ -150,7 +150,7 @@ export default function InboxPage() {
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-b border-border/60 pb-3 shrink-0">
         <div>
           <h1 className="text-xl font-bold tracking-tight text-foreground flex items-center gap-2">
-            <Tray className="h-5 w-5 text-primary" />
+            <Tray className="h-5 w-5 text-pine" />
             Quotation Inbox
           </h1>
           <p className="text-xs text-muted-foreground mt-0.5">
@@ -166,7 +166,7 @@ export default function InboxPage() {
             className="h-8 gap-1.5 text-xs"
           >
             <ArrowClockwise
-              className={cn("h-3.5 w-3.5", threadsFetching && "animate-spin text-primary")}
+              className={cn("h-3.5 w-3.5", threadsFetching && "animate-spin text-pine")}
             />
             {threadsFetching ? "Syncing..." : "Sync"}
           </Button>
@@ -183,7 +183,7 @@ export default function InboxPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search sender, organisation, subject..."
-            className="flex h-8 w-full rounded-md border border-border bg-surface pl-8 pr-3 py-1 text-xs text-foreground shadow-xs placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
+            className="flex h-8 w-full rounded-md border border-border bg-surface pl-8 pr-3 py-1 text-xs text-foreground shadow-xs placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-pine"
           />
           {search && (
             <button
@@ -272,7 +272,7 @@ export default function InboxPage() {
                     className={cn(
                       "cursor-pointer rounded-lg border p-3.5 transition-all text-left",
                       isSelected
-                        ? "border-primary bg-primary/5 shadow-xs ring-1 ring-primary/25"
+                        ? "border-pine bg-primary/5 shadow-xs ring-1 ring-pine/25"
                         : "border-border/80 bg-surface hover:border-border hover:bg-muted/30"
                     )}
                   >
@@ -297,7 +297,7 @@ export default function InboxPage() {
                     <p
                       className={cn(
                         "mt-1 text-xs font-medium line-clamp-1",
-                        isSelected ? "text-primary" : "text-foreground"
+                        isSelected ? "text-pine" : "text-foreground"
                       )}
                     >
                       {thread.subject}
@@ -448,7 +448,7 @@ function SelectedThreadPanel({ thread }: { thread: EmailThread }) {
       <div className="px-4 py-2.5 bg-surface border-b border-border text-xs shrink-0">
         <div className="flex items-center justify-between gap-2 mb-1.5">
           <span className="font-semibold text-[11px] uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-            <GearSix className="h-3.5 w-3.5 text-primary" />
+            <GearSix className="h-3.5 w-3.5 text-pine" />
             Extracted Monitoring Sizing
           </span>
           {thread.quoteTotal != null && thread.currency && (
@@ -464,31 +464,31 @@ function SelectedThreadPanel({ thread }: { thread: EmailThread }) {
           <div className="flex flex-wrap gap-1.5">
             {extractedHosts != null && (
               <span className="inline-flex items-center gap-1 rounded bg-muted/60 border border-border px-2 py-0.5 text-[11px] text-foreground font-mono">
-                <HardDrives className="h-3 w-3 text-primary" />
+                <HardDrives className="h-3 w-3 text-pine" />
                 {String(extractedHosts)} Hosts
               </span>
             )}
             {extractedNetwork != null && (
               <span className="inline-flex items-center gap-1 rounded bg-muted/60 border border-border px-2 py-0.5 text-[11px] text-foreground font-mono">
-                <Network className="h-3 w-3 text-primary" />
+                <Network className="h-3 w-3 text-pine" />
                 {String(extractedNetwork)} Network Devices
               </span>
             )}
             {extractedSynthetic != null && (
               <span className="inline-flex items-center gap-1 rounded bg-muted/60 border border-border px-2 py-0.5 text-[11px] text-foreground font-mono">
-                <Globe className="h-3 w-3 text-primary" />
+                <Globe className="h-3 w-3 text-pine" />
                 {String(extractedSynthetic)} Synthetic
               </span>
             )}
             {extractedBasic != null && (
               <span className="inline-flex items-center gap-1 rounded bg-muted/60 border border-border px-2 py-0.5 text-[11px] text-foreground font-mono">
-                <Globe className="h-3 w-3 text-primary" />
+                <Globe className="h-3 w-3 text-pine" />
                 {String(extractedBasic)} Basic Monitors
               </span>
             )}
             {extractedRum != null && (
               <span className="inline-flex items-center gap-1 rounded bg-muted/60 border border-border px-2 py-0.5 text-[11px] text-foreground font-mono">
-                <FileText className="h-3 w-3 text-primary" />
+                <FileText className="h-3 w-3 text-pine" />
                 {Number(extractedRum) >= 1_000_000
                   ? `${(Number(extractedRum) / 1_000_000).toFixed(0)}M`
                   : Number(extractedRum).toLocaleString()}{" "}
@@ -497,7 +497,7 @@ function SelectedThreadPanel({ thread }: { thread: EmailThread }) {
             )}
             {extractedLogs != null && (
               <span className="inline-flex items-center gap-1 rounded bg-muted/60 border border-border px-2 py-0.5 text-[11px] text-foreground font-mono">
-                <Database className="h-3 w-3 text-primary" />
+                <Database className="h-3 w-3 text-pine" />
                 {String(extractedLogs)} GB Logs/mo
               </span>
             )}
@@ -553,7 +553,7 @@ function SelectedThreadPanel({ thread }: { thread: EmailThread }) {
                   "rounded-lg border p-3.5 space-y-2 transition-all",
                   isInbound
                     ? "border-border/80 bg-surface/90"
-                    : "border-primary/20 bg-primary-soft/10"
+                    : "border-pine/20 bg-primary-soft/10"
                 )}
               >
                 {/* Message Header */}

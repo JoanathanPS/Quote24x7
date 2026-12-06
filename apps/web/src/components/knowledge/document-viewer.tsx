@@ -152,7 +152,7 @@ export function DocumentViewer({
   const getDocIcon = () => {
     const ext = document?.fileExtension.toLowerCase() || "";
     if (ext === "pdf") return <FilePdf className="h-5 w-5 text-danger" weight="fill" />;
-    if (ext === "docx") return <FileDoc className="h-5 w-5 text-primary" weight="fill" />;
+    if (ext === "docx") return <FileDoc className="h-5 w-5 text-pine" weight="fill" />;
     if (ext === "xlsx" || ext === "xls" || ext === "csv")
       return <FileXls className="h-5 w-5 text-success" weight="fill" />;
     if (ext === "md" || ext === "markdown")
@@ -316,14 +316,14 @@ export function DocumentViewer({
             <TabsList className="bg-transparent h-10 p-0 gap-4">
               <TabsTrigger
                 value="preview"
-                className="data-[state=active]:bg-transparent data-[state=active]:border-b-2 data-[state=active]:border-primary data-[state=active]:shadow-none rounded-none px-2 h-10 text-xs font-medium"
+                className="data-[state=active]:bg-transparent data-[state=active]:border-b-2 data-[state=active]:border-pine data-[state=active]:shadow-none rounded-none px-2 h-10 text-xs font-medium"
               >
                 <Article className="h-4 w-4 mr-1.5" />
                 Document Preview
               </TabsTrigger>
               <TabsTrigger
                 value="chunks"
-                className="data-[state=active]:bg-transparent data-[state=active]:border-b-2 data-[state=active]:border-primary data-[state=active]:shadow-none rounded-none px-2 h-10 text-xs font-medium"
+                className="data-[state=active]:bg-transparent data-[state=active]:border-b-2 data-[state=active]:border-pine data-[state=active]:shadow-none rounded-none px-2 h-10 text-xs font-medium"
               >
                 <ListNumbers className="h-4 w-4 mr-1.5" />
                 Extracted Chunks ({document.chunkCount || previewData?.chunks?.length || 0})
@@ -458,7 +458,7 @@ export function DocumentViewer({
                           className={cn(
                             "px-3 py-1 text-xs font-medium rounded-md border transition-colors shrink-0",
                             activeSheetIdx === idx
-                              ? "bg-primary text-primary-foreground border-primary"
+                              ? "bg-primary text-primary-foreground border-pine"
                               : "bg-surface text-muted-foreground border-border hover:bg-surface-sunken"
                           )}
                         >

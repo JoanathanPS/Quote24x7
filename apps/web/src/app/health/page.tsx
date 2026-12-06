@@ -111,7 +111,7 @@ export default function HealthPage() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex items-center gap-2">
-            <Heartbeat className="h-6 w-6 text-primary" weight="duotone" />
+            <Heartbeat className="h-6 w-6 text-pine" weight="duotone" />
             <h1 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
               System Health &amp; Measured Telemetry
             </h1>
@@ -153,7 +153,7 @@ export default function HealthPage() {
             </div>
 
             <div className="flex items-center gap-2 text-xs">
-              <Link href="/settings" className="text-primary hover:underline font-medium">
+              <Link href="/settings" className="text-pine hover:underline font-medium">
                 Change in Settings →
               </Link>
             </div>

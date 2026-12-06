@@ -93,7 +93,7 @@ export default function KnowledgePage() {
       return <FilePdf className="h-5 w-5 text-danger" weight="fill" />;
     }
     if (ext === "docx" || mimeType.includes("wordprocessingml")) {
-      return <FileDoc className="h-5 w-5 text-primary" weight="fill" />;
+      return <FileDoc className="h-5 w-5 text-pine" weight="fill" />;
     }
     if (ext === "xlsx" || ext === "xls" || ext === "csv" || mimeType.includes("spreadsheet")) {
       return <FileXls className="h-5 w-5 text-success" weight="fill" />;
@@ -226,7 +226,7 @@ export default function KnowledgePage() {
         <Card className="border-border/80 bg-surface shadow-xs p-4">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-muted-foreground">Total Documents</span>
-            <FolderOpen className="h-4 w-4 text-primary" />
+            <FolderOpen className="h-4 w-4 text-pine" />
           </div>
           <div className="text-2xl font-bold font-mono text-foreground mt-2">
             {totalDocs}
@@ -383,7 +383,7 @@ export default function KnowledgePage() {
                           <div className="min-w-0">
                             <button
                               onClick={() => setPreviewDocument(doc)}
-                              className="text-xs font-semibold text-foreground hover:text-primary transition-colors truncate block text-left max-w-[240px]"
+                              className="text-xs font-semibold text-foreground hover:text-pine transition-colors truncate block text-left max-w-[240px]"
                               title={doc.name}
                             >
                               {doc.name}

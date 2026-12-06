@@ -273,7 +273,7 @@ export default function QuoteDocumentPage() {
           {/* Legal Notice Callout */}
           <div className="mt-6 rounded-md border border-border bg-muted/30 p-3.5 text-xs text-muted-foreground print:border-neutral-300 print:bg-neutral-50 print:text-neutral-800 print-avoid-break">
             <div className="flex items-start gap-2.5">
-              <Info size={16} className="mt-0.5 shrink-0 text-primary print:text-neutral-700" weight="bold" />
+              <Info size={16} className="mt-0.5 shrink-0 text-pine print:text-neutral-700" weight="bold" />
               <div className="leading-relaxed">
                 <span className="font-semibold text-foreground print:text-black">QUOTATION (Catalogue v{quote.catalogueVersion}):</span> This quotation is calculated by Quote24x7 based on requested infrastructure quantities and active catalogue rates.
               </div>
@@ -354,7 +354,7 @@ export default function QuoteDocumentPage() {
                 Based on your stated infrastructure requirements, this proposal details the{" "}
                 <strong className="font-semibold text-foreground print:text-black">{currentOption.planName}</strong> plan,
                 configured as the{" "}
-                <span className="font-semibold text-primary print:text-black">
+                <span className="font-semibold text-pine print:text-black">
                   {formatOptionLabel(currentOption.optionType)}
                 </span>{" "}
                 recommendation for your workload.
@@ -550,7 +550,7 @@ export default function QuoteDocumentPage() {
                     <td colSpan={2} className="py-3 px-3 text-right text-base text-foreground print:text-black">
                       Total {billingPeriodLabel} Subscription:
                     </td>
-                    <td className="py-3 px-3 text-right text-lg tabular text-primary print:text-black font-extrabold">
+                    <td className="py-3 px-3 text-right text-lg tabular text-pine print:text-black font-extrabold">
                       {formatMoney(currentOption.total, quote.currency)}
                     </td>
                   </tr>
@@ -642,22 +642,22 @@ export default function QuoteDocumentPage() {
                 {quote.assumptions && quote.assumptions.length > 0 ? (
                   quote.assumptions.map((assumption, index) => (
                     <li key={index} className="flex items-start gap-2">
-                      <span className="text-primary print:text-black font-bold">•</span>
+                      <span className="text-pine print:text-black font-bold">•</span>
                       <span>{assumption}</span>
                     </li>
                   ))
                 ) : (
                   <>
                     <li className="flex items-start gap-2">
-                      <span className="text-primary print:text-black font-bold">•</span>
+                      <span className="text-pine print:text-black font-bold">•</span>
                       <span>Quantities sized strictly against customer requirements received via email.</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <span className="text-primary print:text-black font-bold">•</span>
+                      <span className="text-pine print:text-black font-bold">•</span>
                       <span>All add-on packs sized in whole units with unpartitioned excess capacity.</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <span className="text-primary print:text-black font-bold">•</span>
+                      <span className="text-pine print:text-black font-bold">•</span>
                       <span>Priced under standard catalogue terms for market {quote.market}.</span>
                     </li>
                   </>
@@ -718,7 +718,7 @@ export default function QuoteDocumentPage() {
                 href="https://quotes.joanathan.in/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface px-3 py-1.5 font-medium text-primary hover:underline print:border-none print:p-0 print:text-black"
+                className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface px-3 py-1.5 font-medium text-pine hover:underline print:border-none print:p-0 print:text-black"
               >
                 <span>Visit quotes.joanathan.in</span>
                 <ArrowSquareOut size={13} />

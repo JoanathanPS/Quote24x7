@@ -4,26 +4,22 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center font-medium transition-colors select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98]",
+  "inline-flex items-center justify-center font-medium transition-[background-color,color,border-color] duration-150 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
-        default:
-          "bg-primary text-primary-foreground hover:bg-primary-hover shadow-xs",
-        secondary:
-          "bg-muted text-foreground hover:bg-muted-hover shadow-xs",
-        ghost:
-          "text-foreground hover:bg-muted",
-        danger:
-          "bg-danger text-white hover:opacity-90 shadow-xs",
-        outline:
-          "border border-border bg-transparent text-foreground hover:bg-muted shadow-xs",
+        // Lime is the only accent and only fills pressable things. Ink text, 11:1.
+        default: "bg-primary text-primary-foreground hover:bg-primary-hover active:brightness-95",
+        secondary: "bg-muted text-foreground hover:bg-muted-hover",
+        ghost: "text-foreground hover:bg-muted",
+        danger: "bg-danger text-white hover:opacity-90 dark:text-[#10231d]",
+        outline: "border border-border-strong bg-transparent text-foreground hover:bg-muted",
       },
       size: {
-        sm: "h-8 px-3 text-xs gap-1.5 rounded-md",
-        md: "h-9 px-4 text-sm gap-2 rounded-md",
-        lg: "h-10 px-5 text-base gap-2.5 rounded-md",
-        icon: "h-9 w-9 p-0 rounded-md",
+        sm: "h-9 px-3 text-sm gap-1.5 rounded-md pointer-coarse:h-11",
+        md: "h-11 px-4 text-sm gap-2 rounded-md",
+        lg: "h-12 px-5 text-base gap-2.5 rounded-md",
+        icon: "size-11 p-0 rounded-md",
       },
     },
     defaultVariants: {

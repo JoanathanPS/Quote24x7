@@ -133,7 +133,7 @@ export default function CustomerProposalPage() {
         <div className="rounded-xl border border-border bg-surface p-6 sm:p-8 shadow-xs space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
             <div>
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary-soft px-3 py-1 text-xs font-semibold text-primary-soft-foreground mb-3">
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-pine/30 bg-primary-soft px-3 py-1 text-xs font-semibold text-primary-soft-foreground mb-3">
                 <Sparkle size={13} weight="bold" />
                 <span>Custom Monitoring Proposal</span>
               </div>
@@ -149,7 +149,7 @@ export default function CustomerProposalPage() {
               <span className="text-xs font-medium text-muted-foreground block">
                 Total Subscription ({billingPeriodLabel})
               </span>
-              <div className="text-2xl sm:text-3xl font-extrabold font-mono text-primary mt-0.5">
+              <div className="text-2xl sm:text-3xl font-extrabold font-mono text-pine mt-0.5">
                 {currentOption ? formatMoney(currentOption.total, quote.currency) : "—"}
               </div>
               <span className="text-[11px] text-muted-foreground block mt-0.5">
@@ -291,7 +291,7 @@ export default function CustomerProposalPage() {
                   <tr className="border-t border-border/60 font-bold bg-muted/30">
                     <td colSpan={3} />
                     <td className="py-3 px-3 text-right text-sm">Total ({billingPeriodLabel}):</td>
-                    <td className="py-3 px-3 text-right font-mono text-base text-primary font-black">
+                    <td className="py-3 px-3 text-right font-mono text-base text-pine font-black">
                       {formatMoney(currentOption.total, quote.currency)}
                     </td>
                   </tr>
@@ -302,7 +302,7 @@ export default function CustomerProposalPage() {
         )}
 
         {/* Primary Call to Action Box */}
-        <div className="rounded-xl border-2 border-primary/30 bg-primary-soft/10 p-6 sm:p-8 text-center space-y-4">
+        <div className="rounded-xl border-2 border-pine/30 bg-primary-soft/10 p-6 sm:p-8 text-center space-y-4">
           <div className="max-w-xl mx-auto space-y-2">
             <h3 className="text-xl font-bold text-foreground">
               Ready to proceed with this configuration?
@@ -348,7 +348,7 @@ export default function CustomerProposalPage() {
       <Dialog open={handoffOpen} onOpenChange={setHandoffOpen}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-primary-soft text-primary">
+            <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-primary-soft text-pine">
               <ShieldCheck size={24} weight="fill" />
             </div>
             <DialogTitle className="text-center text-lg">
@@ -370,7 +370,7 @@ export default function CustomerProposalPage() {
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Total ({billingPeriodLabel}):</span>
-                <span className="font-bold font-mono text-primary">
+                <span className="font-bold font-mono text-pine">
                   {currentOption ? formatMoney(currentOption.total, quote.currency) : "—"}
                 </span>
               </div>

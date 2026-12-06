@@ -297,7 +297,7 @@ export default function QuoteDetailPage() {
                 className={cn(
                   "relative flex flex-col justify-between rounded-lg border p-5 cursor-pointer text-left transition-all select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                   isSelected
-                    ? "border-primary bg-primary-soft/10 ring-2 ring-primary/40 shadow-sm"
+                    ? "border-pine bg-primary-soft/10 ring-2 ring-pine/40 shadow-sm"
                     : "border-border bg-surface hover:border-border-strong hover:bg-muted/30 shadow-xs"
                 )}
               >
@@ -453,7 +453,7 @@ export default function QuoteDetailPage() {
                       <TableCell colSpan={4} className="text-right text-sm text-foreground py-3">
                         Total Amount ({quote.billingPeriod}):
                       </TableCell>
-                      <TableCell numeric className="font-mono text-base font-bold text-primary py-3">
+                      <TableCell numeric className="font-mono text-base font-bold text-pine py-3">
                         {formatMoney(activeOption.total, quote.currency)}
                       </TableCell>
                       <TableCell className="py-3" />
@@ -599,7 +599,7 @@ export default function QuoteDetailPage() {
         <CardHeader className="p-5 pb-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <BookOpen className="h-5 w-5 text-primary" />
+              <BookOpen className="h-5 w-5 text-pine" />
               <CardTitle className="text-base font-semibold">
                 Source Document Provenance &amp; Evidence Audit
               </CardTitle>
@@ -701,7 +701,7 @@ export default function QuoteDetailPage() {
         <Card className="border-border/80 bg-surface shadow-xs">
           <CardHeader className="p-5 pb-3">
             <div className="flex items-center gap-2 text-foreground">
-              <Info className="h-4 w-4 text-primary" />
+              <Info className="h-4 w-4 text-pine" />
               <CardTitle className="text-sm font-semibold">
                 Stated Assumptions
               </CardTitle>
@@ -805,7 +805,7 @@ export default function QuoteDetailPage() {
                       <TableCell className="font-mono text-muted-foreground py-2.5 font-semibold">
                         #{step.step}
                       </TableCell>
-                      <TableCell className="font-mono text-[11px] text-primary py-2.5">
+                      <TableCell className="font-mono text-[11px] text-pine py-2.5">
                         {step.ruleId}
                       </TableCell>
                       <TableCell className="text-foreground py-2.5">

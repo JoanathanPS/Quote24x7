@@ -177,7 +177,7 @@ export function DocumentUploader({ isOpen, onClose, onSuccess }: DocumentUploade
   const getDocIcon = (filename: string) => {
     const ext = filename.split(".").pop()?.toLowerCase();
     if (ext === "pdf") return <FilePdf className="h-6 w-6 text-danger" weight="fill" />;
-    if (ext === "docx") return <FileDoc className="h-6 w-6 text-primary" weight="fill" />;
+    if (ext === "docx") return <FileDoc className="h-6 w-6 text-pine" weight="fill" />;
     if (ext === "xlsx" || ext === "xls" || ext === "csv")
       return <FileXls className="h-6 w-6 text-success" weight="fill" />;
     if (ext === "md") return <FileCode className="h-6 w-6 text-warning" weight="fill" />;
@@ -197,7 +197,7 @@ export function DocumentUploader({ isOpen, onClose, onSuccess }: DocumentUploade
       <DialogContent className="max-w-lg bg-surface border-border p-6 shadow-2xl">
         <DialogHeader className="pb-3 border-b border-border">
           <DialogTitle className="text-base font-semibold flex items-center gap-2">
-            <FileArrowUp className="h-5 w-5 text-primary" />
+            <FileArrowUp className="h-5 w-5 text-pine" />
             Upload Knowledge Document
           </DialogTitle>
           <DialogDescription className="text-xs text-muted-foreground">
@@ -244,7 +244,7 @@ export function DocumentUploader({ isOpen, onClose, onSuccess }: DocumentUploade
         ) : status === "uploading" || status === "indexing" ? (
           /* PROGRESS BAR VIEW */
           <div className="py-8 space-y-4 text-center">
-            <ArrowClockwise className="h-8 w-8 text-primary animate-spin mx-auto" />
+            <ArrowClockwise className="h-8 w-8 text-pine animate-spin mx-auto" />
             <div className="space-y-1">
               <h4 className="text-sm font-semibold text-foreground">
                 {status === "uploading" ? "Uploading to Supabase Storage..." : "Extracting Text & Building Search Chunks..."}
@@ -285,8 +285,8 @@ export function DocumentUploader({ isOpen, onClose, onSuccess }: DocumentUploade
               className={cn(
                 "border-2 border-dashed rounded-lg p-6 text-center cursor-pointer transition-colors flex flex-col items-center justify-center gap-2",
                 isDragging
-                  ? "border-primary bg-primary-soft/10"
-                  : "border-border/80 hover:border-primary/60 bg-surface-sunken/30"
+                  ? "border-pine bg-primary-soft/10"
+                  : "border-border/80 hover:border-pine/60 bg-surface-sunken/30"
               )}
             >
               <input
@@ -328,11 +328,11 @@ export function DocumentUploader({ isOpen, onClose, onSuccess }: DocumentUploade
               ) : (
                 <>
                   <div className="p-3 rounded-full bg-surface-raised border border-border shadow-xs">
-                    <UploadSimple className="h-6 w-6 text-primary" />
+                    <UploadSimple className="h-6 w-6 text-pine" />
                   </div>
                   <div>
                     <p className="text-xs font-medium text-foreground">
-                      Drag &amp; drop document, or <span className="text-primary underline">browse</span>
+                      Drag &amp; drop document, or <span className="text-pine underline">browse</span>
                     </p>
                     <p className="text-[11px] text-muted-foreground mt-0.5">
                       PDF, DOCX, XLSX, XLS, CSV, TXT, MD up to 50MB

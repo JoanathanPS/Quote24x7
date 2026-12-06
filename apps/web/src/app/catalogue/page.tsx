@@ -131,7 +131,7 @@ export default function CataloguePage() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex items-center gap-2">
-            <Database className="h-6 w-6 text-primary" weight="duotone" />
+            <Database className="h-6 w-6 text-pine" weight="duotone" />
             <h1 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
               Pricing Catalogue
             </h1>
@@ -370,7 +370,7 @@ export default function CataloguePage() {
                                 {formatMoney(minGridPrice!, catalogue.currency)} – {formatMoney(maxGridPrice!, catalogue.currency)}/yr
                               </span>
                             )}
-                            <span className="block text-[10px] text-primary/80 font-sans font-normal">
+                            <span className="block text-[10px] text-pine/80 font-sans font-normal">
                               Tiered in Store grid
                             </span>
                           </div>

@@ -3,118 +3,122 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ---------------------------------------------------------------------------
-   Quote24x7 design tokens.
+   Quote24x7 tokens. Pine and Lime.
 
-   Palette intent: a calm, layered neutral surface stack with exactly one
-   accent (indigo-violet). The accent is deliberately NOT green — Quote24x7 is
-   an independent project and must not imitate Site24x7 / ManageEngine brand
-   colour. Status colours are semantic and are always paired with an icon or
-   text label, never used as the sole carrier of meaning.
+   Two core colours plus one accent.
+     Pine  : the working colour. Selected state, links, emphasis, charts.
+     Lime  : the only accent. Fills for things you can press, always with ink
+             text on top. Never used as text colour (it fails contrast on paper).
+   Paper and ink are neutrals tinted toward pine so nothing is pure grey.
+   Status colours are semantic and always paired with a mark and a word.
 --------------------------------------------------------------------------- */
 
 :root {
   --radius: 0.625rem;
 
   /* Surfaces */
-  --background: oklch(0.984 0.003 264);
-  --surface: oklch(1 0 0);
-  --surface-sunken: oklch(0.966 0.004 264);
-  --overlay: oklch(0.21 0.012 264 / 0.45);
+  --background: #f1f4ef;
+  --surface: #ffffff;
+  --surface-sunken: #e9eee8;
+  --overlay: rgb(16 35 29 / 0.5);
 
   /* Text */
-  --foreground: oklch(0.212 0.013 264);
-  --muted-foreground: oklch(0.515 0.014 264);
-  --subtle-foreground: oklch(0.63 0.013 264);
+  --foreground: #10231d;
+  --muted-foreground: #4f6258;
+  --subtle-foreground: #5b6f64;
 
   /* Lines */
-  --border: oklch(0.912 0.005 264);
-  --border-strong: oklch(0.855 0.007 264);
-  --ring: oklch(0.545 0.195 278);
+  --border: #d5ddd6;
+  --border-strong: #b9c6bd;
+  --ring: #0e4b3c;
 
-  /* Accent */
-  --primary: oklch(0.545 0.195 278);
-  --primary-hover: oklch(0.495 0.2 278);
-  --primary-foreground: oklch(0.99 0.004 278);
-  --primary-soft: oklch(0.955 0.025 278);
-  --primary-soft-foreground: oklch(0.44 0.18 278);
+  /* Core 2: pine (text-safe) */
+  --pine: #0e4b3c;
+
+  /* Accent: lime (fill only) */
+  --primary: #b8e62e;
+  --primary-hover: #a9d626;
+  --primary-foreground: #10231d;
+  --primary-soft: #e3ede6;
+  --primary-soft-foreground: #0e4b3c;
 
   /* Neutral interactive */
-  --muted: oklch(0.966 0.004 264);
-  --muted-hover: oklch(0.938 0.005 264);
+  --muted: #e9eee8;
+  --muted-hover: #dde5de;
 
   /* Semantic status */
-  --success: oklch(0.57 0.145 158);
-  --success-soft: oklch(0.955 0.04 158);
-  --success-soft-foreground: oklch(0.44 0.12 158);
+  --success: #0e4b3c;
+  --success-soft: #e0ede6;
+  --success-soft-foreground: #0e4b3c;
 
-  --warning: oklch(0.69 0.155 72);
-  --warning-soft: oklch(0.962 0.05 82);
-  --warning-soft-foreground: oklch(0.49 0.12 62);
+  --warning: #8a5a00;
+  --warning-soft: #f6ebd0;
+  --warning-soft-foreground: #6e4700;
 
-  --danger: oklch(0.577 0.21 20);
-  --danger-soft: oklch(0.959 0.03 20);
-  --danger-soft-foreground: oklch(0.49 0.19 20);
+  --danger: #b3321f;
+  --danger-soft: #f8e4df;
+  --danger-soft-foreground: #8f2414;
 
-  --info: oklch(0.6 0.14 236);
-  --info-soft: oklch(0.957 0.032 236);
-  --info-soft-foreground: oklch(0.46 0.13 236);
+  --info: #3c5663;
+  --info-soft: #e4ecef;
+  --info-soft-foreground: #2f4651;
 
-  --neutral-soft: oklch(0.953 0.004 264);
-  --neutral-soft-foreground: oklch(0.45 0.012 264);
+  --neutral-soft: #e9eee8;
+  --neutral-soft-foreground: #3d5047;
 
-  /* Elevation — restrained, never decorative */
-  --shadow-xs: 0 1px 2px 0 oklch(0.21 0.012 264 / 0.05);
-  --shadow-sm: 0 1px 3px 0 oklch(0.21 0.012 264 / 0.07), 0 1px 2px -1px oklch(0.21 0.012 264 / 0.05);
-  --shadow-md: 0 4px 12px -2px oklch(0.21 0.012 264 / 0.08), 0 2px 4px -2px oklch(0.21 0.012 264 / 0.04);
-  --shadow-lg: 0 12px 32px -8px oklch(0.21 0.012 264 / 0.14), 0 4px 10px -4px oklch(0.21 0.012 264 / 0.06);
+  /* Elevation: borders do the work. Shadows only lift overlays. */
+  --shadow-xs: none;
+  --shadow-sm: none;
+  --shadow-md: 0 8px 24px -8px rgb(16 35 29 / 0.16), 0 2px 6px -2px rgb(16 35 29 / 0.08);
+  --shadow-lg: 0 20px 48px -12px rgb(16 35 29 / 0.24), 0 4px 12px -4px rgb(16 35 29 / 0.1);
 }
 
 .dark {
-  --background: oklch(0.163 0.008 266);
-  --surface: oklch(0.204 0.01 266);
-  --surface-sunken: oklch(0.182 0.009 266);
-  --overlay: oklch(0.11 0.008 266 / 0.65);
+  --background: #0a1512;
+  --surface: #101e19;
+  --surface-sunken: #0d1a15;
+  --overlay: rgb(5 10 8 / 0.7);
 
-  --foreground: oklch(0.955 0.004 266);
-  --muted-foreground: oklch(0.68 0.012 266);
-  --subtle-foreground: oklch(0.57 0.012 266);
+  --foreground: #e9f0ea;
+  --muted-foreground: #9db0a4;
+  --subtle-foreground: #86998d;
 
-  --border: oklch(0.283 0.012 266);
-  --border-strong: oklch(0.355 0.014 266);
-  --ring: oklch(0.66 0.17 278);
+  --border: #1f332b;
+  --border-strong: #2c463b;
+  --ring: #5fb89f;
 
-  --primary: oklch(0.645 0.175 278);
-  --primary-hover: oklch(0.7 0.165 278);
-  --primary-foreground: oklch(0.16 0.02 278);
-  --primary-soft: oklch(0.285 0.075 278);
-  --primary-soft-foreground: oklch(0.82 0.1 278);
+  --pine: #5fb89f;
 
-  --muted: oklch(0.246 0.011 266);
-  --muted-hover: oklch(0.288 0.012 266);
+  --primary: #b8e62e;
+  --primary-hover: #c8f044;
+  --primary-foreground: #10231d;
+  --primary-soft: #16302a;
+  --primary-soft-foreground: #8fd4bb;
 
-  --success: oklch(0.68 0.145 158);
-  --success-soft: oklch(0.27 0.055 158);
-  --success-soft-foreground: oklch(0.83 0.12 158);
+  --muted: #162720;
+  --muted-hover: #1d3329;
 
-  --warning: oklch(0.78 0.145 78);
-  --warning-soft: oklch(0.29 0.055 72);
-  --warning-soft-foreground: oklch(0.86 0.12 82);
+  --success: #5fb89f;
+  --success-soft: #14302a;
+  --success-soft-foreground: #8fd4bb;
 
-  --danger: oklch(0.66 0.195 22);
-  --danger-soft: oklch(0.29 0.07 20);
-  --danger-soft-foreground: oklch(0.84 0.13 22);
+  --warning: #e0b04a;
+  --warning-soft: #2e2610;
+  --warning-soft-foreground: #f0cf85;
 
-  --info: oklch(0.7 0.13 236);
-  --info-soft: oklch(0.275 0.055 236);
-  --info-soft-foreground: oklch(0.84 0.1 236);
+  --danger: #ff8a73;
+  --danger-soft: #3a1914;
+  --danger-soft-foreground: #ffb3a3;
 
-  --neutral-soft: oklch(0.255 0.009 266);
-  --neutral-soft-foreground: oklch(0.76 0.01 266);
+  --info: #8db4c4;
+  --info-soft: #162a33;
+  --info-soft-foreground: #b5d0dc;
 
-  --shadow-xs: 0 1px 2px 0 oklch(0 0 0 / 0.3);
-  --shadow-sm: 0 1px 3px 0 oklch(0 0 0 / 0.4), 0 1px 2px -1px oklch(0 0 0 / 0.3);
-  --shadow-md: 0 4px 12px -2px oklch(0 0 0 / 0.45), 0 2px 4px -2px oklch(0 0 0 / 0.3);
-  --shadow-lg: 0 12px 32px -8px oklch(0 0 0 / 0.6), 0 4px 10px -4px oklch(0 0 0 / 0.4);
+  --neutral-soft: #162720;
+  --neutral-soft-foreground: #a9bbaf;
+
+  --shadow-md: 0 8px 24px -8px rgb(0 0 0 / 0.55), 0 2px 6px -2px rgb(0 0 0 / 0.4);
+  --shadow-lg: 0 20px 48px -12px rgb(0 0 0 / 0.7), 0 4px 12px -4px rgb(0 0 0 / 0.5);
 }
 
 @theme inline {
@@ -130,6 +134,8 @@
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
   --color-ring: var(--ring);
+
+  --color-pine: var(--pine);
 
   --color-primary: var(--primary);
   --color-primary-hover: var(--primary-hover);
@@ -159,22 +165,25 @@
   --color-neutral-soft: var(--neutral-soft);
   --color-neutral-soft-foreground: var(--neutral-soft-foreground);
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: var(--font-mono-stack), ui-monospace, "SF Mono", "Cascadia Mono", monospace;
+  /* Hanken Grotesk for UI, Bricolage Grotesque for headings and totals,
+     Red Hat Mono for identifiers only. */
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-bricolage), var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-redhat-mono), ui-monospace, "SF Mono", "Cascadia Mono", monospace;
 
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 10px);
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
 
   --shadow-xs: var(--shadow-xs);
   --shadow-sm: var(--shadow-sm);
   --shadow-md: var(--shadow-md);
   --shadow-lg: var(--shadow-lg);
 
-  --animate-fade-in: fade-in 0.2s ease-out;
-  --animate-slide-up: slide-up 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-fade-in: fade-in 0.16s ease-out;
+  --animate-slide-up: slide-up 0.2s cubic-bezier(0.22, 1, 0.36, 1);
   --animate-shimmer: shimmer 1.6s ease-in-out infinite;
 }
 
@@ -221,13 +230,31 @@
     background-color: var(--background);
     color: var(--foreground);
     font-family: var(--font-sans);
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    font-size: 15px;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
 
-  /* Visible, consistent focus ring for keyboard users across the console. */
+  /* Every enabled control signals that it is pressable. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"],
+  [role="switch"],
+  summary,
+  select,
+  label[for],
+  a[href] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  /* Visible focus ring for keyboard users. Pine on paper, light pine on dark. */
   :focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 2px;
@@ -238,7 +265,8 @@
   h2,
   h3,
   h4 {
-    letter-spacing: -0.016em;
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
 
@@ -247,16 +275,22 @@
   }
 
   /* Numeric columns line up; IDs and money never reflow between rows. */
-  .tabular {
+  .tabular,
+  table {
     font-variant-numeric: tabular-nums;
   }
 
+  /* Browser surfaces that normally ship unthemed. */
   ::selection {
-    background-color: var(--primary-soft);
-    color: var(--primary-soft-foreground);
+    background-color: var(--primary);
+    color: var(--primary-foreground);
   }
 
-  /* Scrollbars that read as part of the surface rather than the OS. */
+  input,
+  textarea {
+    caret-color: var(--pine);
+  }
+
   @supports (scrollbar-width: thin) {
     * {
       scrollbar-width: thin;
@@ -266,12 +300,8 @@
 }
 
 @layer utilities {
-  .surface-grid {
-    background-image:
-      linear-gradient(to right, var(--border) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--border) 1px, transparent 1px);
-    background-size: 48px 48px;
-    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 25%, transparent 78%);
+  .font-display {
+    font-family: var(--font-display);
   }
 }
 
@@ -288,7 +318,7 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Print — the quote document preview prints to a real PDF via the browser.
+   Print: the quote document preview prints to a real PDF via the browser.
 --------------------------------------------------------------------------- */
 @media print {
   @page {

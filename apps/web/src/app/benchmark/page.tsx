@@ -394,7 +394,7 @@ export default function BenchmarkPage() {
       {/* Header */}
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between border-b border-border/40 pb-5">
         <div className="flex items-center gap-3">
-          <div className="p-2 rounded-xl bg-primary/10 text-primary border border-primary/20 shadow-xs">
+          <div className="p-2 rounded-xl bg-primary/10 text-pine border border-pine/20 shadow-xs">
             <Gauge size={22} weight="bold" />
           </div>
           <div>
@@ -423,7 +423,7 @@ export default function BenchmarkPage() {
             ))}
           </div>
           <Button variant="outline" onClick={handleDownloadDataset} className="flex items-center gap-2 text-xs font-medium h-8 px-3.5 bg-card/80 hover:bg-muted border-border/80 shadow-xs cursor-pointer">
-            <DownloadSimple size={15} weight="bold" className="text-primary" />
+            <DownloadSimple size={15} weight="bold" className="text-pine" />
             <span>Download Dataset (JSON)</span>
           </Button>
         </div>
@@ -510,7 +510,7 @@ export default function BenchmarkPage() {
       <Card className="border-border/70 shadow-xs bg-card/60">
         <CardHeader className="py-3 px-4 border-b border-border/40">
           <CardTitle className="text-sm flex items-center gap-2 font-bold text-foreground">
-            <Brain size={16} className="text-primary" />
+            <Brain size={16} className="text-pine" />
             Benchmark Evaluation
           </CardTitle>
         </CardHeader>
@@ -549,10 +549,10 @@ export default function BenchmarkPage() {
                         </Badge>
                       </div>
                     </TableCell>
-                    <TableCell className={`text-xs py-2.5 px-3 text-right ${row.highlight ? "font-bold text-primary" : "font-semibold"}`}>
+                    <TableCell className={`text-xs py-2.5 px-3 text-right ${row.highlight ? "font-bold text-pine" : "font-semibold"}`}>
                       {row.actionAccuracy}
                     </TableCell>
-                    <TableCell className={`text-xs py-2.5 px-3 text-right ${row.highlight ? "font-bold text-primary" : "font-semibold"}`}>
+                    <TableCell className={`text-xs py-2.5 px-3 text-right ${row.highlight ? "font-bold text-pine" : "font-semibold"}`}>
                       {row.exactMatch}
                     </TableCell>
                     <TableCell className="text-xs py-2.5 px-3 text-right">
@@ -561,7 +561,7 @@ export default function BenchmarkPage() {
                     <TableCell className="text-xs py-2.5 px-3 text-right">
                       {row.recall}
                     </TableCell>
-                    <TableCell className={`text-xs py-2.5 px-3 text-right ${row.highlight ? "font-bold text-primary" : "font-semibold"}`}>
+                    <TableCell className={`text-xs py-2.5 px-3 text-right ${row.highlight ? "font-bold text-pine" : "font-semibold"}`}>
                       {row.f1}
                     </TableCell>
                     <TableCell className="text-xs py-2.5 px-3 text-right text-success font-semibold">
@@ -597,7 +597,7 @@ export default function BenchmarkPage() {
                 placeholder="Search case ID, keyword..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-card border border-border/70 rounded-lg pl-7 pr-2.5 py-1 text-xs text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:border-primary/60"
+                className="w-full bg-card border border-border/70 rounded-lg pl-7 pr-2.5 py-1 text-xs text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:border-pine/60"
               />
             </div>
 
@@ -720,7 +720,7 @@ export default function BenchmarkPage() {
                     {/* 1. Tested Customer Inquiry (Input) */}
                     <div className="space-y-1 pt-2">
                       <div className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider flex items-center gap-1.5">
-                        <ChatCircleText size={13} className="text-primary" />
+                        <ChatCircleText size={13} className="text-pine" />
                         <span>Tested Customer Inquiry (Input)</span>
                       </div>
                       <div className="bg-muted/40 border border-border/50 rounded-lg p-3 text-xs text-foreground font-sans whitespace-pre-wrap leading-relaxed select-text">
@@ -731,12 +731,12 @@ export default function BenchmarkPage() {
                     {c.attachments.length > 0 && (
                       <div className="space-y-1">
                         <div className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider flex items-center gap-1.5">
-                          <DownloadSimple size={13} className="text-primary" />
+                          <DownloadSimple size={13} className="text-pine" />
                           <span>Original Customer Documents</span>
                         </div>
                         <div className="bg-background/90 border border-border/50 rounded-lg p-2.5 flex flex-wrap gap-2">
                           {c.attachments.map((attachment) => (
-                            <a key={attachment.filename} href={attachment.available ? attachment.url : undefined} target={attachment.available ? "_blank" : undefined} rel={attachment.available ? "noreferrer" : undefined} className={`inline-flex items-center gap-1.5 rounded border px-2 py-1 text-xs ${attachment.available ? "border-primary/30 bg-primary/5 text-primary hover:bg-primary/10" : "border-border/60 text-muted-foreground cursor-not-allowed"}`} aria-disabled={!attachment.available}>
+                            <a key={attachment.filename} href={attachment.available ? attachment.url : undefined} target={attachment.available ? "_blank" : undefined} rel={attachment.available ? "noreferrer" : undefined} className={`inline-flex items-center gap-1.5 rounded border px-2 py-1 text-xs ${attachment.available ? "border-pine/30 bg-primary/5 text-pine hover:bg-primary/10" : "border-border/60 text-muted-foreground cursor-not-allowed"}`} aria-disabled={!attachment.available}>
                               <DownloadSimple size={12} />
                               {attachment.filename}
                             </a>
@@ -763,7 +763,7 @@ export default function BenchmarkPage() {
                               key={unit}
                               className="inline-flex items-center px-1.5 py-0.5 rounded text-xs bg-muted text-foreground border border-border/60"
                             >
-                              {unit}: <strong className="ml-1 text-primary">{qty}</strong>
+                              {unit}: <strong className="ml-1 text-pine">{qty}</strong>
                             </span>
                           ))
                         ) : (
@@ -777,7 +777,7 @@ export default function BenchmarkPage() {
                     {/* 3. AI Extracted Output */}
                     <div className="space-y-1">
                       <div className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider flex items-center gap-1.5">
-                        <Brain size={13} className="text-primary" />
+                        <Brain size={13} className="text-pine" />
                         <span>AI Model Output (Extracted Demands)</span>
                       </div>
                       <div className="bg-background/90 border border-border/50 rounded-lg p-2.5 flex flex-wrap items-center gap-2">
@@ -829,7 +829,7 @@ export default function BenchmarkPage() {
                       <div className="space-y-1">
                         <div className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider flex items-center justify-between">
                           <div className="flex items-center gap-1.5">
-                            <EnvelopeSimple size={13} className="text-primary" />
+                            <EnvelopeSimple size={13} className="text-pine" />
                             <span>Generated Outbound Reply Mail</span>
                           </div>
                           <Badge
@@ -893,7 +893,7 @@ export default function BenchmarkPage() {
                       <div className="space-y-1">
                         <div className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider flex items-center justify-between">
                           <div className="flex items-center gap-1.5">
-                            <Receipt size={13} className="text-primary" />
+                            <Receipt size={13} className="text-pine" />
                             <span>Pricing & Sizing Breakdown (Commercial Audit)</span>
                           </div>
                           <Badge
@@ -922,9 +922,9 @@ export default function BenchmarkPage() {
                                 <span className="text-[10px] text-muted-foreground uppercase font-semibold block">Recommended Plan</span>
                                 <span className="text-sm font-bold text-foreground">{c.pricingDetails.recommendedPlan}</span>
                               </div>
-                              <div className="p-2 rounded-md bg-primary/5 border border-primary/20">
+                              <div className="p-2 rounded-md bg-primary/5 border border-pine/20">
                                 <span className="text-[10px] text-muted-foreground uppercase font-semibold block">Total Annual Price</span>
-                                <span className="text-sm font-bold text-primary">{c.pricingDetails.totalFormatted}</span>
+                                <span className="text-sm font-bold text-pine">{c.pricingDetails.totalFormatted}</span>
                               </div>
                               <div className="p-2 rounded-md bg-muted/40 border border-border/40">
                                 <span className="text-[10px] text-muted-foreground uppercase font-semibold block">Billing Cadence</span>
@@ -934,7 +934,7 @@ export default function BenchmarkPage() {
 
                             {/* Comparison Line */}
                             {c.pricingDetails.comparisonLine && (
-                              <div className="text-[11px] text-muted-foreground bg-muted/20 border-l-2 border-primary/50 pl-2.5 py-1 italic">
+                              <div className="text-[11px] text-muted-foreground bg-muted/20 border-l-2 border-pine/50 pl-2.5 py-1 italic">
                                 {c.pricingDetails.comparisonLine}
                               </div>
                             )}
@@ -976,7 +976,7 @@ export default function BenchmarkPage() {
                                       <TableCell colSpan={4} className="text-xs py-2 px-3 text-right">
                                         Grand Total (Billed Annually):
                                       </TableCell>
-                                      <TableCell className="text-xs py-2 px-3 text-right text-primary font-bold font-mono">
+                                      <TableCell className="text-xs py-2 px-3 text-right text-pine font-bold font-mono">
                                         {c.pricingDetails.totalFormatted}
                                       </TableCell>
                                     </TableRow>
@@ -1018,7 +1018,7 @@ export default function BenchmarkPage() {
                                     <Button
                                       variant={activePdfCaseId === c.id ? "default" : "outline"}
                                       size="sm"
-                                      className="h-7 text-xs flex items-center gap-1.5 border-primary/40 shadow-xs cursor-pointer"
+                                      className="h-7 text-xs flex items-center gap-1.5 border-pine/40 shadow-xs cursor-pointer"
                                       onClick={(e) => {
                                         e.stopPropagation();
                                         togglePdf(c.id);
@@ -1043,7 +1043,7 @@ export default function BenchmarkPage() {
                                   <a
                                     href={c.pricingDetails.pdfUrl}
                                     download={`Site24x7-Proposal-${c.id}.pdf`}
-                                    className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline h-7 px-2 font-medium"
+                                    className="inline-flex items-center gap-1.5 text-xs text-pine hover:underline h-7 px-2 font-medium"
                                     onClick={(e) => e.stopPropagation()}
                                   >
                                     <DownloadSimple size={13} weight="bold" />
@@ -1083,7 +1083,7 @@ export default function BenchmarkPage() {
                           </div>
                         ) : (
                           <div className="bg-muted/20 border border-border/50 rounded-lg p-3 text-xs text-muted-foreground flex items-center gap-2">
-                            <Info size={14} className="text-primary shrink-0" />
+                            <Info size={14} className="text-pine shrink-0" />
                             <span>{c.pricingDetails.comparisonLine}</span>
                           </div>
                         )}

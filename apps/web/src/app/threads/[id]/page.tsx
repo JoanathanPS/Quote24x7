@@ -283,10 +283,10 @@ export default function ThreadDetailPage() {
             animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
             exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -10, scale: 0.98 }}
             transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-            className="flex items-center justify-between rounded-lg border border-primary/30 bg-primary-soft/20 px-4 py-2.5 text-xs text-foreground shadow-xs"
+            className="flex items-center justify-between rounded-lg border border-pine/30 bg-primary-soft/20 px-4 py-2.5 text-xs text-foreground shadow-xs"
           >
             <div className="flex items-center gap-2">
-              <CheckCircle className="h-4 w-4 text-primary shrink-0" weight="fill" />
+              <CheckCircle className="h-4 w-4 text-pine shrink-0" weight="fill" />
               <span className="font-medium">{actionFeedback}</span>
             </div>
             <button
@@ -461,7 +461,7 @@ export default function ThreadDetailPage() {
                         "transition-all border shadow-xs overflow-hidden",
                         isInbound
                           ? "bg-surface-sunken/40 border-border/80"
-                          : "bg-primary-soft/10 border-primary/25"
+                          : "bg-primary-soft/10 border-pine/25"
                       )}
                     >
                       <CardHeader className="p-3.5 pb-2 space-y-1.5 border-b border-border/40">
@@ -544,7 +544,7 @@ export default function ThreadDetailPage() {
                             className="flex items-center justify-between w-full text-[10px] font-mono text-muted-foreground hover:text-foreground transition-colors"
                           >
                             <span className="flex items-center gap-1">
-                              <ShieldCheck className="h-3 w-3 text-primary" />
+                              <ShieldCheck className="h-3 w-3 text-pine" />
                               <span>RFC Headers &amp; Deduplication Lock</span>
                             </span>
                             {isRfcOpen ? <CaretUp className="h-3 w-3" /> : <CaretDown className="h-3 w-3" />}
@@ -726,13 +726,13 @@ export default function ThreadDetailPage() {
                             className={cn(
                               "rounded-lg border p-2.5 transition-colors flex flex-col justify-between min-h-[76px]",
                               hasVal
-                                ? "border-primary/30 bg-primary-soft/10"
+                                ? "border-pine/30 bg-primary-soft/10"
                                 : "border-border/60 bg-muted/20"
                             )}
                           >
                             <div className="flex items-center justify-between gap-1 mb-1">
                               <div className="flex items-center gap-1.5 text-xs text-muted-foreground truncate">
-                                <Icon className="h-3.5 w-3.5 shrink-0 text-primary" />
+                                <Icon className="h-3.5 w-3.5 shrink-0 text-pine" />
                                 <span className="font-medium truncate">{item.label}</span>
                               </div>
                               {isMissing ? (
@@ -785,7 +785,7 @@ export default function ThreadDetailPage() {
                       <ul className="space-y-1 text-xs text-muted-foreground">
                         {assumedList.slice(0, 3).map((a, i) => (
                           <li key={i} className="flex items-start gap-1.5">
-                            <span className="text-primary mt-0.5">•</span>
+                            <span className="text-pine mt-0.5">•</span>
                             <span>{a}</span>
                           </li>
                         ))}
@@ -861,7 +861,7 @@ export default function ThreadDetailPage() {
                       <div className="flex items-center justify-between">
                         <div>
                           <CardTitle className="text-sm font-semibold text-foreground flex items-center gap-2">
-                            <Receipt className="h-4 w-4 text-primary" />
+                            <Receipt className="h-4 w-4 text-pine" />
                             Quote #{quote.shortRef || formatShortRef(quote.id)} (v{quote.version ?? 1})
                           </CardTitle>
                           <CardDescription className="text-xs mt-0.5">
@@ -905,7 +905,7 @@ export default function ThreadDetailPage() {
                               <TableCell colSpan={2} className="text-xs text-foreground py-2">
                                 Total Annual Cost:
                               </TableCell>
-                              <TableCell numeric className="font-mono text-xs text-primary py-2 font-bold">
+                              <TableCell numeric className="font-mono text-xs text-pine py-2 font-bold">
                                 {formatMoney(bestValueOption.total, quote.currency)}
                               </TableCell>
                             </TableRow>
@@ -935,7 +935,7 @@ export default function ThreadDetailPage() {
                           variant="ghost"
                           size="sm"
                           asChild
-                          className="h-8 gap-1.5 text-xs text-primary hover:text-primary"
+                          className="h-8 gap-1.5 text-xs text-pine hover:text-pine"
                         >
                           <a
                             href={`/api/v1/quotes/${quote.id}/pdf`}
@@ -970,7 +970,7 @@ export default function ThreadDetailPage() {
                 <Card className="border-border/80 bg-surface shadow-xs">
                   <CardHeader className="p-4 pb-2 border-b border-border/50">
                     <CardTitle className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-                      <Cpu className="h-4 w-4 text-primary" />
+                      <Cpu className="h-4 w-4 text-pine" />
                       AI Decision Provenance
                     </CardTitle>
                     <CardDescription className="text-xs">

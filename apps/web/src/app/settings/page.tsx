@@ -161,7 +161,7 @@ export default function SettingsPage() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex items-center gap-2">
-            <GearSix className="h-6 w-6 text-primary" weight="duotone" />
+            <GearSix className="h-6 w-6 text-pine" weight="duotone" />
             <h1 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
               System Settings
             </h1>
@@ -196,7 +196,7 @@ export default function SettingsPage() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1.5 max-w-2xl">
               <div className="flex items-center gap-2.5 flex-wrap">
-                <SlidersHorizontal className="h-5 w-5 text-primary" weight="bold" />
+                <SlidersHorizontal className="h-5 w-5 text-pine" weight="bold" />
                 <h3 className="text-base font-semibold text-foreground">
                   Global Outbound Dispatch Kill Switch
                 </h3>
@@ -237,8 +237,8 @@ export default function SettingsPage() {
           </div>
 
           {switchFeedback && (
-            <div className="mt-4 flex items-center gap-2 p-3 rounded-lg border border-primary/30 bg-primary-soft text-xs text-primary-soft-foreground animate-fade-in">
-              <CheckCircle className="h-4 w-4 shrink-0 text-primary" weight="fill" />
+            <div className="mt-4 flex items-center gap-2 p-3 rounded-lg border border-pine/30 bg-primary-soft text-xs text-primary-soft-foreground animate-fade-in">
+              <CheckCircle className="h-4 w-4 shrink-0 text-pine" weight="fill" />
               <span>{switchFeedback}</span>
             </div>
           )}
@@ -250,7 +250,7 @@ export default function SettingsPage() {
         <CardHeader className="p-5 pb-3 border-b border-border/50">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <ShieldCheck className="h-5 w-5 text-primary" weight="duotone" />
+              <ShieldCheck className="h-5 w-5 text-pine" weight="duotone" />
               <CardTitle className="text-sm font-semibold">System Health & Infrastructure</CardTitle>
             </div>
             <Badge variant={health.overall === "ok" ? "success" : "warning"} className="text-xs font-mono">
@@ -274,7 +274,7 @@ export default function SettingsPage() {
                 >
                   <div className="flex items-center justify-between gap-1.5">
                     <span className="text-xs font-medium text-foreground flex items-center gap-1.5 truncate">
-                      <CompIcon className="h-3.5 w-3.5 text-primary shrink-0" />
+                      <CompIcon className="h-3.5 w-3.5 text-pine shrink-0" />
                       <span className="truncate">{comp.name}</span>
                     </span>
                     <Badge variant={comp.level === "ok" ? "success" : "warning"} className="text-[10px] px-1.5 py-0 h-4 shrink-0">
@@ -324,8 +324,8 @@ export default function SettingsPage() {
           </div>
 
           {resetFeedback && (
-            <div className="mt-4 flex items-center gap-2 p-3 rounded-lg border border-primary/30 bg-primary-soft text-xs text-primary-soft-foreground animate-fade-in">
-              <CheckCircle className="h-4 w-4 shrink-0 text-primary" weight="fill" />
+            <div className="mt-4 flex items-center gap-2 p-3 rounded-lg border border-pine/30 bg-primary-soft text-xs text-primary-soft-foreground animate-fade-in">
+              <CheckCircle className="h-4 w-4 shrink-0 text-pine" weight="fill" />
               <span>{resetFeedback}</span>
             </div>
           )}

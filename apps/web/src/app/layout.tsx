@@ -1,26 +1,32 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Hanken_Grotesk, Red_Hat_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 
 import { Shell } from "@/components/layout/shell";
 import { Providers } from "./providers";
 import "./globals.css";
 
-const inter = Inter({
+const hanken = Hanken_Grotesk({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-hanken",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  variable: "--font-mono-stack",
+  variable: "--font-bricolage",
+  display: "swap",
+});
+
+const redHatMono = Red_Hat_Mono({
+  subsets: ["latin"],
+  variable: "--font-redhat-mono",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   title: {
-    default: "Quote24x7 — Console",
+    default: "Quote24x7 Console",
     template: "%s | Quote24x7",
   },
   description:
@@ -29,8 +35,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
-    { media: "(prefers-color-scheme: dark)", color: "#1a1a1e" },
+    { media: "(prefers-color-scheme: light)", color: "#f1f4ef" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a1512" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -44,7 +50,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${inter.variable} ${jetbrainsMono.variable} font-sans antialiased`}
+        className={`${hanken.variable} ${bricolage.variable} ${redHatMono.variable} font-sans antialiased`}
       >
         <Providers>
           <Shell>{children}</Shell>

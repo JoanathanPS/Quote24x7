@@ -196,7 +196,7 @@ export default function DeliveriesPage() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex items-center gap-2">
-            <PaperPlaneTilt className="h-6 w-6 text-primary" weight="duotone" />
+            <PaperPlaneTilt className="h-6 w-6 text-pine" weight="duotone" />
             <h1 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
               Email Deliveries & Provider Logs
             </h1>
@@ -228,7 +228,7 @@ export default function DeliveriesPage() {
                 {summary.total}
               </span>
             </div>
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary-soft text-primary">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary-soft text-pine">
               <EnvelopeSimple className="h-5 w-5" weight="bold" />
             </div>
           </CardContent>
@@ -279,8 +279,8 @@ export default function DeliveriesPage() {
 
       {/* Feedback Toast Banner */}
       {retryFeedback && (
-        <div className="flex items-center gap-2 p-3 rounded-lg border border-primary/30 bg-primary-soft text-xs text-primary-soft-foreground animate-fade-in">
-          <CheckCircle className="h-4 w-4 shrink-0 text-primary" weight="fill" />
+        <div className="flex items-center gap-2 p-3 rounded-lg border border-pine/30 bg-primary-soft text-xs text-primary-soft-foreground animate-fade-in">
+          <CheckCircle className="h-4 w-4 shrink-0 text-pine" weight="fill" />
           <span>{retryFeedback}</span>
         </div>
       )}
@@ -396,7 +396,7 @@ export default function DeliveriesPage() {
                       <div className="flex flex-col gap-1 text-xs" onClick={(e) => e.stopPropagation()}>
                         <Link
                           href={`/?thread=${delivery.threadId}`}
-                          className="inline-flex items-center gap-1 text-primary hover:underline font-mono text-[11px]"
+                          className="inline-flex items-center gap-1 text-pine hover:underline font-mono text-[11px]"
                           title="View Email Thread"
                         >
                           <EnvelopeSimple className="h-3 w-3" />
@@ -405,7 +405,7 @@ export default function DeliveriesPage() {
                         {delivery.quoteId ? (
                           <Link
                             href={`/quotes/${delivery.quoteId}`}
-                            className="inline-flex items-center gap-1 text-primary hover:underline font-mono text-[11px]"
+                            className="inline-flex items-center gap-1 text-pine hover:underline font-mono text-[11px]"
                             title="View Quote Document"
                           >
                             <Receipt className="h-3 w-3" />
@@ -474,7 +474,7 @@ export default function DeliveriesPage() {
                             size="sm"
                             disabled={retryingId === delivery.id}
                             onClick={(e) => handleRetryNow(e, delivery)}
-                            className="h-7 text-xs px-2 text-primary hover:text-primary-hover"
+                            className="h-7 text-xs px-2 text-pine hover:text-primary-hover"
                           >
                             {retryingId === delivery.id ? (
                               <ArrowsClockwise className="h-3.5 w-3.5 animate-spin mr-1" />
@@ -524,7 +524,7 @@ export default function DeliveriesPage() {
             <DialogHeader>
               <div className="flex items-center justify-between pr-6">
                 <DialogTitle className="flex items-center gap-2 text-base font-semibold">
-                  <PaperPlaneTilt className="h-5 w-5 text-primary" weight="duotone" />
+                  <PaperPlaneTilt className="h-5 w-5 text-pine" weight="duotone" />
                   Delivery Events & Audit Trace
                 </DialogTitle>
                 {(() => {
@@ -640,7 +640,7 @@ export default function DeliveriesPage() {
                 <div className="flex items-center gap-3">
                   <Link
                     href={`/?thread=${selectedDelivery.threadId}`}
-                    className="inline-flex items-center gap-1 text-primary hover:underline font-medium"
+                    className="inline-flex items-center gap-1 text-pine hover:underline font-medium"
                   >
                     <span>Inspect Thread</span>
                     <ArrowSquareOut className="h-3.5 w-3.5" />
@@ -648,7 +648,7 @@ export default function DeliveriesPage() {
                   {selectedDelivery.quoteId && (
                     <Link
                       href={`/quotes/${selectedDelivery.quoteId}`}
-                      className="inline-flex items-center gap-1 text-primary hover:underline font-medium"
+                      className="inline-flex items-center gap-1 text-pine hover:underline font-medium"
                     >
                       <span>Inspect Quote (#{formatShortRef(selectedDelivery.quoteId)})</span>
                       <ArrowSquareOut className="h-3.5 w-3.5" />

@@ -141,7 +141,7 @@ function SidebarContent({ onItemClick, isMobile }: SidebarContentProps) {
                   className={cn(
                     "h-4 w-4 shrink-0 transition-colors",
                     active
-                      ? "text-primary"
+                      ? "text-pine"
                       : "text-subtle-foreground group-hover:text-foreground"
                   )}
                 />
