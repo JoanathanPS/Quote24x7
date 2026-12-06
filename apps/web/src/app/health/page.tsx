@@ -3,7 +3,6 @@
 import * as React from "react";
 import Link from "next/link";
 import {
-  Heartbeat,
   XCircle,
   ArrowsClockwise,
   Clock,
@@ -110,14 +109,9 @@ export default function HealthPage() {
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <div className="flex items-center gap-2">
-            <Heartbeat className="h-6 w-6 text-pine" weight="duotone" />
-            <h1 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-              System Health &amp; Measured Telemetry
-            </h1>
-          </div>
+          <h1 className="text-3xl font-semibold">Health</h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Measured runtime metrics: queue depths, stuck message monitors, thread states, and component latencies.
+            Queue depths, stuck messages, thread states and component response times, all measured live.
           </p>
         </div>
         <div className="flex items-center gap-2">

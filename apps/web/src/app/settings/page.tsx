@@ -160,14 +160,9 @@ export default function SettingsPage() {
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <div className="flex items-center gap-2">
-            <GearSix className="h-6 w-6 text-pine" weight="duotone" />
-            <h1 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-              System Settings
-            </h1>
-          </div>
+          <h1 className="text-3xl font-semibold">Settings</h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Operational controls, outbound email dispatch safety switches, and storage management.
+            Email sending switches and storage.
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -198,13 +193,13 @@ export default function SettingsPage() {
               <div className="flex items-center gap-2.5 flex-wrap">
                 <SlidersHorizontal className="h-5 w-5 text-pine" weight="bold" />
                 <h3 className="text-base font-semibold text-foreground">
-                  Global Outbound Dispatch Kill Switch
+                  Email sending
                 </h3>
                 <Badge
                   variant={dispatchActive ? "success" : "warning"}
                   className="text-[13px] font-bold font-mono"
                 >
-                  {dispatchActive ? "DISPATCH: ACTIVE (ON)" : "DISPATCH: PAUSED (KILL SWITCH)"}
+                  {dispatchActive ? "Sending is on" : "Sending is paused"}
                 </Badge>
               </div>
               <p className="text-[13px] text-muted-foreground leading-relaxed">
@@ -259,7 +254,7 @@ export default function SettingsPage() {
           </div>
         </CardHeader>
         <CardContent className="p-5">
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
             {health.components.map((comp) => {
               const compIcon =
                 comp.id.includes("ai") ? Cpu :
@@ -273,15 +268,15 @@ export default function SettingsPage() {
                   className="rounded-lg border border-border/70 bg-muted/20 p-3 space-y-1.5"
                 >
                   <div className="flex items-center justify-between gap-1.5">
-                    <span className="text-[13px] font-medium text-foreground flex items-center gap-1.5 truncate">
+                    <span className="text-[13px] font-medium text-foreground flex items-center gap-1.5">
                       <CompIcon className="h-3.5 w-3.5 text-pine shrink-0" />
-                      <span className="truncate">{comp.name}</span>
+                      <span className="break-words">{comp.name}</span>
                     </span>
                     <Badge variant={comp.level === "ok" ? "success" : "warning"} className="text-[13px] px-1.5 py-0 h-4 shrink-0">
                       {comp.level}
                     </Badge>
                   </div>
-                  <p className="text-[13px] text-muted-foreground line-clamp-2 leading-relaxed">
+                  <p className="text-[13px] text-muted-foreground leading-relaxed">
                     {comp.detail}
                   </p>
                 </div>

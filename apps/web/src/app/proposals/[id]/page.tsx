@@ -4,9 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import {
-  CheckCircle,
   EnvelopeSimple,
-  Sparkle,
   ArrowSquareOut,
   ShoppingCart,
   Printer,
@@ -133,12 +131,8 @@ export default function CustomerProposalPage() {
         <div className="rounded-xl border border-border bg-surface p-6 sm:p-8 shadow-xs space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
             <div>
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-pine/30 bg-primary-soft px-3 py-1 text-[13px] font-semibold text-primary-soft-foreground mb-3">
-                <Sparkle size={13} weight="bold" />
-                <span>Custom Monitoring Proposal</span>
-              </div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
-                Site24x7 Infrastructure Sizing
+              <h1 className="text-3xl font-semibold text-foreground">
+                Your monitoring quote
               </h1>
               <p className="mt-1 text-sm text-muted-foreground">
                 Prepared specifically for <strong className="text-foreground">{customerName}</strong> ({customerOrg})
@@ -174,7 +168,7 @@ export default function CustomerProposalPage() {
             <div>
               <span className="text-muted-foreground block">Status</span>
               <span className="font-semibold text-success flex items-center gap-1">
-                <CheckCircle size={14} weight="fill" /> Ready for Procurement
+                {quote.pricingStatus === "demo_unverified" ? "Demo prices" : "Ready"}
               </span>
             </div>
           </div>
@@ -187,7 +181,7 @@ export default function CustomerProposalPage() {
               Configuration Rationale
             </h2>
             <p className="text-sm text-foreground/90 leading-relaxed">
-              Based on your stated monitoring requirements, our AI configuration engine designed a custom setup centered on the{" "}
+              Based on your stated monitoring requirements, we sized a setup centered on the{" "}
               <strong className="text-foreground">{currentOption.planName}</strong> architecture.
             </p>
             <div className="p-3.5 rounded-lg bg-muted/40 border border-border/60 text-[13px] text-muted-foreground leading-relaxed">

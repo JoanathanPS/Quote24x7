@@ -185,16 +185,9 @@ export default function KnowledgePage() {
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-bold tracking-tight text-foreground">
-              Knowledge Library
-            </h1>
-            <Badge variant="neutral" className="font-mono text-[13px]">
-              Supabase Storage
-            </Badge>
-          </div>
+          <h1 className="text-3xl font-semibold">Knowledge</h1>
           <p className="text-sm text-muted-foreground mt-1">
-            Securely store and preview Site24x7 documentation, pricing sheets, and entitlement guides used to trace and verify automated proposals.
+            The documents every quote cites: pricing sheets and plan guides.
           </p>
         </div>
 
