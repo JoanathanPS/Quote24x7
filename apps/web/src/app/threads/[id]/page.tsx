@@ -59,8 +59,8 @@ function fieldMark(f: RequirementField | undefined): { word: string; variant: "s
   }
 }
 
-function shortValue(f: RequirementField | undefined): { main: string; note: string | null } {
-  if (!f || f.value == null) return { main: "None", note: null };
+function shortValue(f: RequirementField | undefined): { main: string; note: string | null; missing?: boolean } {
+  if (!f || f.value == null) return { main: "Unknown", note: null, missing: true };
   if (typeof f.value === "number") return { main: f.value.toLocaleString("en-IN"), note: null };
   const s = String(f.value).trim();
   const num = s.match(/^\d+/);
@@ -260,8 +260,8 @@ export default function ThreadDetailPage() {
                     return (
                       <li key={u.id} className="rounded-lg border border-border p-3">
                         <p className="text-[13px] text-muted-foreground">{u.label}</p>
-                        <p className="mt-1 font-display text-2xl font-semibold tabular-nums">{v.main}</p>
-                        <p className="text-[13px] text-muted-foreground">{f?.unit || u.unit}</p>
+                        <p className={cn("mt-1 font-display text-2xl font-semibold tabular-nums", v.missing && "text-muted-foreground")}>{v.main}</p>
+                        <p className="text-[13px] text-muted-foreground">{v.missing ? "Not in the email" : f?.unit || u.unit}</p>
                         <div className="mt-2">
                           <Badge variant={mark.variant}>{mark.word}</Badge>
                         </div>
