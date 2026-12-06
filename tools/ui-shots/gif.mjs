@@ -3,7 +3,7 @@ const { chromium } = await import("playwright").catch(() => import("playwright-c
 import sharp from "sharp";
 
 const W = 1100, H = 620;
-const QUOTE = process.env.QUOTE || "qt_1792566215239";
+const QUOTE = process.env.QUOTE || "qt_1796542438450";
 const b = await chromium.launch({ executablePath: process.env.CHROME || undefined, headless: true });
 const ctx = await b.newContext({ viewport: { width: W, height: H }, reducedMotion: "no-preference" });
 await ctx.addInitScript(() => {

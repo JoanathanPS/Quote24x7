@@ -366,7 +366,7 @@ test("Requirement 11 - Golden test for the update: 40 servers, no network device
   const msgs1 = store.getMessages(res1.threadId);
   const outbound1 = [...msgs1].reverse().find((m) => m.direction === "outbound")!;
   assert.ok(outbound1.bodyText.startsWith("Hi Alex,"));
-  assert.ok(outbound1.bodyText.includes("Thanks, that's everything I need."));
+  assert.ok(outbound1.bodyText.includes("Thanks, that's everything we need to prepare your quote."));
 
   // 2. Apply reply email in the same thread (no signature)
   const inbound2 = {

@@ -1030,7 +1030,7 @@ export function renderQuoteEmail(input: {
         "This replaces the earlier estimate.",
       ]
     : [
-        "Thanks, that's everything I need.",
+        "Thanks, that's everything we need to prepare your quote.",
       ];
 
   const reqUnits = new Set((bestValue?.coverage ?? []).filter((c) => c.required > 0).map((c) => c.unit));
@@ -1118,7 +1118,7 @@ export function renderQuoteEmail(input: {
           "<p>This replaces the earlier estimate.</p>",
         ]
       : [
-          "<p>Thanks, that's everything I need.</p>",
+          "<p>Thanks, that's everything we need to prepare your quote.</p>",
         ]),
     "<p><strong>Summary of understood requirements:</strong></p>",
     `<ul>${htmlUnderstoodList}</ul>`,
