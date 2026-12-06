@@ -160,7 +160,7 @@ export default function BenchmarkPage() {
       : "94.4%";
     const prodExactFraction = liveMetrics?.exactMatch
       ? `(${liveMetrics.exactMatch.k}/${liveMetrics.exactMatch.n})`
-      : `(${statedCases}/${statedCases})`;
+      : isV2 ? `(${statedCases}/${statedCases})` : "(34/36)";
     const prodActionRate = liveMetrics?.actionStrict
       ? (liveMetrics.actionStrict.rate * 100).toFixed(1) + "%"
       : isV2
