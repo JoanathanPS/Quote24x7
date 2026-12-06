@@ -125,6 +125,10 @@ export default function ThreadDetailPage() {
   const ref = quote ? quote.shortRef || formatShortRef(quote.id) : null;
   const missing = requirements?.fields.filter((f) => f.state === "missing" || f.value == null) ?? [];
   const pending = requirements?.pendingQuestions ?? [];
+  const unstated = UNITS.filter((u) => {
+    const f = requirements?.fields.find((x) => u.keys.some((k) => x.key.toLowerCase().includes(k)));
+    return !f || f.value == null;
+  });
 
   return (
     <div className="mx-auto w-full max-w-6xl space-y-6 pb-8">
@@ -275,7 +279,13 @@ export default function ThreadDetailPage() {
                   {missing.length > 0 ? (
                     <p className="mt-1 text-[15px] text-muted-foreground">{missing.map((f) => f.label).join(", ")}.</p>
                   ) : (
-                    <p className="mt-1 text-[15px] text-muted-foreground">Nothing. Every sizing detail is accounted for.</p>
+                    <p className="mt-1 text-[15px] text-muted-foreground">
+                      {unstated.length === UNITS.length
+                        ? "No sizing details yet. The customer has not given any counts."
+                        : unstated.length > 0
+                          ? `Not stated: ${unstated.map((u) => u.label).join(", ")}.`
+                          : "Nothing. Every sizing detail is accounted for."}
+                    </p>
                   )}
                 </div>
 

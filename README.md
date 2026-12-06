@@ -4,6 +4,12 @@
 
 Quote24x7 answers customer inquiries, asks for missing requirements, and when requirements are sufficient, replies with a priced breakdown plus a PDF quotation.
 
+**Live:** [quotes.joanathan.in](https://quotes.joanathan.in)
+
+![Trace: the customer phrase, the priced line, and the total](docs/trace.gif)
+
+*Trace: every line on a quote points back to the words the customer wrote. Nothing is priced that was not asked for.*
+
 All prices are integer paise sourced directly from Site24x7 India pricing and Zoho Store rate cards. The system does not invent, estimate, interpolate, or divide prices. Code decides when to ask questions and when to quote; the language model never computes prices or decides workflow state.
 
 ---
@@ -15,7 +21,32 @@ All prices are integer paise sourced directly from Site24x7 India pricing and Zo
 - **Requirement Extraction & Clarification**: Tracks 6 monitoring units (hosts, basic monitors, advanced monitors, network components, RUM pageviews, AppLogs). When details are missing, asks at most 3 targeted questions per round (capped at 3 rounds).
 - **Deterministic Pricing Engine**: Knapsack calculation across candidate plans (Lite, Starter, Web Performance, Professional, Classic, Enterprise, MSP). Line items compute as base plan list rate plus plan-specific add-on packs from Zoho Store.
 - **PDF Generation**: Generates vector A4 estimate documents using `pdf-lib` with itemized line items, included allowances, transparent Zoho Store add-on references, and official Zoho quote terms.
-- **Console**: Split-pane interface providing thread views with inbound/outbound message histories, delivery statuses, what was understood (stated/assumed/missing), open questions, quote versions, and operator Send/Edit/Hold controls.
+- **Console**: Inbox with status filters, thread view (Needs, Quote, Reasoning), quote detail with Trace, catalogue browser, and a Proof page with benchmark cases.
+
+---
+
+## Screens
+
+| Quote with Trace | Proof |
+|---|---|
+| ![Quote with Trace, light](docs/screenshots/quote-desktop-light.png) | ![Proof, dark](docs/screenshots/proof-desktop-dark.png) |
+
+| Quotes | Catalogue |
+|---|---|
+| ![Quotes list, dark](docs/screenshots/quotes-desktop-dark.png) | ![Catalogue, light](docs/screenshots/catalogue-desktop-light.png) |
+
+| Quotes on a phone | Quote on a phone |
+|---|---|
+| ![Quotes list, phone](docs/screenshots/quotes-phone-light.png) | ![Quote, phone, dark](docs/screenshots/quote-phone-dark.png) |
+
+### Design
+
+- **Palette:** Pine and Lime. Paper `#F1F4EF`, ink `#10231D`, pine `#0E4B3C`, lime `#B8E62E` (fill only).
+- **Type:** Fraunces for headings and totals, Source Sans 3 for body, Courier Prime for reference numbers, Caveat for the wordmark.
+- **One signature moment:** Trace. Everything else stays plain.
+- **Accessibility:** WCAG 2.1 AA contrast in both themes, 44px targets, keyboard support for tabs and the option picker, reduced motion respected.
+
+Full system in [DESIGN.md](DESIGN.md).
 
 ---
 
