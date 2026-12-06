@@ -5,6 +5,7 @@ import { ADMIN_DENIED, isAdminRequest } from "@/server/auth/admin";
 export async function GET() {
   await store.ensureInitializedAsync();
   store.flagAndRetryQueuedDeliveries();
+  await store.refreshOutboundSendingPaused();
   const health = store.getHealth();
   return NextResponse.json(health);
 }
@@ -16,11 +17,13 @@ export async function POST(request: NextRequest) {
   try {
     await store.ensureInitializedAsync();
     const body = await request.json();
-    if (typeof body.outboundSendingPaused === "boolean") {
-      store.setOutboundSendingPaused(body.outboundSendingPaused);
-    } else if (typeof body.paused === "boolean") {
-      store.setOutboundSendingPaused(body.paused);
-    }
+    const paused =
+      typeof body.outboundSendingPaused === "boolean"
+        ? body.outboundSendingPaused
+        : typeof body.paused === "boolean"
+          ? body.paused
+          : undefined;
+    if (paused !== undefined) await store.persistOutboundSendingPaused(paused);
     const health = store.getHealth();
     return NextResponse.json(health);
   } catch (err) {

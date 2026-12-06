@@ -1,8 +1,9 @@
-import { type NextRequest, NextResponse } from "next/server";
+import type { NextRequest } from "next/server";
+import { publicJson } from "@/server/privacy/public-json";
 import { store } from "@/server/store/session-store";
 
 export async function GET(
-  _request: NextRequest,
+  request: NextRequest,
   { params }: { params: Promise<{ id: string }> },
 ) {
   const { id } = await params;
@@ -10,11 +11,11 @@ export async function GET(
   const thread = store.getThread(id);
 
   if (!thread) {
-    return NextResponse.json(
+    return publicJson(request, 
       { error: `Thread not found: ${id}` },
       { status: 404 },
     );
   }
 
-  return NextResponse.json(thread);
+  return publicJson(request, thread);
 }

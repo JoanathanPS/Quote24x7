@@ -6,6 +6,8 @@
  * origin and this client works unchanged — the route signatures are identical.
  */
 
+import { adminHeaders } from "./admin-token";
+
 const API_BASE = typeof window !== "undefined"
   ? (process.env.NEXT_PUBLIC_API_BASE_URL ?? "")
   : "";
@@ -39,7 +41,8 @@ export async function apiGet<T>(
     }
   }
 
-  const res = await fetch(url.toString());
+  // With an admin token saved in Settings, reads return full customer emails.
+  const res = await fetch(url.toString(), { headers: adminHeaders() });
   if (!res.ok) {
     const body = await res.text().catch(() => "Unknown error");
     throw new ApiError(res.status, body);

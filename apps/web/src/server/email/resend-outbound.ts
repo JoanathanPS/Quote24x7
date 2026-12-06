@@ -97,7 +97,11 @@ export function extractPdfText(buffer: Buffer): string {
       const slice = buffer.subarray(start, realEnd);
       let streamContent = "";
       try {
-        streamContent = zlib.inflateSync(slice).toString("latin1");
+        streamContent = zlib.inflateSync(slice, {
+          // The EOL trim above can eat the last byte of the Adler-32 checksum when that
+          // byte is \n or \r; sync flush still returns the full text without it.
+          finishFlush: zlib.constants.Z_SYNC_FLUSH,
+        }).toString("latin1");
       } catch {
         try {
           streamContent = zlib.unzipSync(slice).toString("latin1");
@@ -499,7 +503,7 @@ async function dispatchEmail(input: DispatchInput): Promise<OutboundDispatchResu
   const deliveryId = `del_${Date.now()}`;
   const now = new Date().toISOString();
 
-  const isSendingPaused = store.getOutboundSendingPaused();
+  const isSendingPaused = await store.refreshOutboundSendingPaused();
   const policy = validateOutboundPolicy(config, input.threadId, input.recipientEmail);
   const targetRecipient = policy.targetRecipient;
 

@@ -15,6 +15,7 @@ import type {
 } from "@/types/domain";
 import { getAppConfig } from "../config.ts";
 import { dryRunStore } from "./dryrun-store.ts";
+import { OUTBOUND_PAUSED_KEY, readAppSetting, writeAppSetting } from "../db/app-settings.ts";
 import {
   fetchFullStateFromSupabase,
   upsertThreadToSupabase,
@@ -104,6 +105,25 @@ class SessionStore {
       }
     }
     return this.outboundSendingPaused;
+  }
+
+  /**
+   * Loads the pause flag from Supabase (shared by every instance). Call before reading
+   * it on a request path. Keeps the local value when Supabase has no answer.
+   */
+  public async refreshOutboundSendingPaused(): Promise<boolean> {
+    const shared = await readAppSetting<boolean>(OUTBOUND_PAUSED_KEY);
+    if (typeof shared === "boolean") {
+      this.outboundSendingPaused = shared;
+      return shared;
+    }
+    return this.getOutboundSendingPaused();
+  }
+
+  /** Sets the pause flag locally and in Supabase. Returns false if Supabase did not store it. */
+  public async persistOutboundSendingPaused(paused: boolean): Promise<boolean> {
+    this.setOutboundSendingPaused(paused);
+    return writeAppSetting(OUTBOUND_PAUSED_KEY, paused);
   }
 
   public setOutboundSendingPaused(paused: boolean): void {

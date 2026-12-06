@@ -33,7 +33,11 @@ function extractPdfText(buffer: Buffer): string {
       const slice = buffer.subarray(start, realEnd);
       let inflated = "";
       try {
-        inflated = zlib.inflateSync(slice).toString("latin1");
+        inflated = zlib.inflateSync(slice, {
+          // The EOL trim above can eat the last byte of the Adler-32 checksum when that
+          // byte is \n or \r; sync flush still returns the full text without it.
+          finishFlush: zlib.constants.Z_SYNC_FLUSH,
+        }).toString("latin1");
       } catch {
         try {
           inflated = zlib.unzipSync(slice).toString("latin1");

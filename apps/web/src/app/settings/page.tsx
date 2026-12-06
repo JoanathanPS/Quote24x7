@@ -72,6 +72,8 @@ export default function SettingsPage() {
   const setAdminToken = (value: string) => {
     setAdminTokenState(value);
     setStoredAdminToken(value);
+    // Cached reads were masked or unmasked for the old token; refetch them on next view.
+    void queryClient.invalidateQueries({ refetchType: "none" });
   };
 
   const handleToggleDispatch = async (checked: boolean) => {

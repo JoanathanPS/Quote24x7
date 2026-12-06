@@ -1,8 +1,9 @@
-import { type NextRequest, NextResponse } from "next/server";
+import type { NextRequest } from "next/server";
+import { publicJson } from "@/server/privacy/public-json";
 import { store } from "@/server/store/session-store";
 
-export async function GET(_request: NextRequest) {
+export async function GET(request: NextRequest) {
   await store.ensureInitializedAsync();
   const quotes = store.getQuotes();
-  return NextResponse.json(quotes);
+  return publicJson(request, quotes);
 }

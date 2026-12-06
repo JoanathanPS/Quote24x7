@@ -1,4 +1,5 @@
-import { type NextRequest, NextResponse } from "next/server";
+import type { NextRequest } from "next/server";
+import { publicJson } from "@/server/privacy/public-json";
 import { store } from "@/server/store/session-store";
 import { renderQuoteEmail, renderClarificationEmail, runPreSendChecks } from "@/server/email/resend-outbound";
 
@@ -8,13 +9,13 @@ export async function GET(request: NextRequest) {
   const type = searchParams.get("type") || "quote";
 
   if (!threadId) {
-    return NextResponse.json({ error: "threadId is required" }, { status: 400 });
+    return publicJson(request, { error: "threadId is required" }, { status: 400 });
   }
 
   await store.ensureInitializedAsync();
   const thread = store.getThread(threadId);
   if (!thread) {
-    return NextResponse.json({ error: "Thread not found" }, { status: 404 });
+    return publicJson(request, { error: "Thread not found" }, { status: 404 });
   }
 
   if (type === "clarification") {
@@ -25,7 +26,7 @@ export async function GET(request: NextRequest) {
       threadId: thread.id,
     });
     const check = runPreSendChecks(rendered.textContent + "\n" + rendered.htmlContent);
-    return NextResponse.json({
+    return publicJson(request, {
       type: "clarification",
       threadId,
       wordCount: rendered.wordCount,
@@ -37,12 +38,12 @@ export async function GET(request: NextRequest) {
 
   const quoteId = thread.quoteId;
   if (!quoteId) {
-    return NextResponse.json({ error: "No quote associated with this thread" }, { status: 404 });
+    return publicJson(request, { error: "No quote associated with this thread" }, { status: 404 });
   }
 
   const quote = store.getQuote(quoteId);
   if (!quote) {
-    return NextResponse.json({ error: "Quote not found" }, { status: 404 });
+    return publicJson(request, { error: "Quote not found" }, { status: 404 });
   }
 
   const rendered = renderQuoteEmail({
@@ -51,7 +52,7 @@ export async function GET(request: NextRequest) {
     threadId: thread.id,
   });
   const check = runPreSendChecks(rendered.textContent + "\n" + rendered.htmlContent, { isQuoteEmail: true });
-  return NextResponse.json({
+  return publicJson(request, {
     type: "quote",
     threadId,
     quoteId,

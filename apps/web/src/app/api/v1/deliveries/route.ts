@@ -1,4 +1,5 @@
-import { type NextRequest, NextResponse } from "next/server";
+import type { NextRequest } from "next/server";
+import { publicJson } from "@/server/privacy/public-json";
 import { store } from "@/server/store/session-store";
 
 export async function GET(request: NextRequest) {
@@ -16,5 +17,5 @@ export async function GET(request: NextRequest) {
     deliveries = deliveries.filter((d) => d.threadId === threadId);
   }
 
-  return NextResponse.json(deliveries);
+  return publicJson(request, deliveries);
 }
