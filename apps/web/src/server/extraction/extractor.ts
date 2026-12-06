@@ -1751,12 +1751,20 @@ export function extractRequirements(input: ExtractionInput): ExtractionResult {
 
   // 8. Commercial Metadata: Currency
   let currency: CurrencyCode = "INR";
-  if (lower.includes("usd") || lower.includes("dollar") || lower.includes("$")) {
-    currency = "USD";
-  } else if (lower.includes("eur") || lower.includes("euro") || lower.includes("€")) {
-    currency = "EUR";
-  } else if (lower.includes("gbp") || lower.includes("pound") || lower.includes("£")) {
-    currency = "GBP";
+  let currencyEvidence: string | null = null;
+  const currencyTokens: Array<[CurrencyCode, string[]]> = [
+    ["USD", ["usd", "dollar", "$"]],
+    ["EUR", ["eur", "euro", "€"]],
+    ["GBP", ["gbp", "pound", "£"]],
+    ["INR", ["inr", "rupee", "₹"]],
+  ];
+  for (const [code, tokens] of currencyTokens) {
+    const token = tokens.find((t) => lower.includes(t));
+    if (token) {
+      currency = code;
+      currencyEvidence = token;
+      break;
+    }
   }
 
   fields.push({
@@ -1765,9 +1773,9 @@ export function extractRequirements(input: ExtractionInput): ExtractionResult {
     group: "commercial",
     value: currency,
     unit: null,
-    state: "inferred",
+    state: currencyEvidence ? "provided" : "inferred",
     confidence: 0.85,
-    evidence: "Market default or detected currency token",
+    evidence: currencyEvidence ?? "No currency named; India market default",
     conflictWith: null,
     previousValue: null,
     materialToPricing: false,

@@ -1,5 +1,6 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { getAppConfig } from "@/server/config";
+import { ADMIN_DENIED, isAdminRequest } from "@/server/auth/admin";
 import { processInboundEmail } from "@/server/email/inbound-processor";
 
 /**
@@ -14,14 +15,16 @@ import { processInboundEmail } from "@/server/email/inbound-processor";
  * calculates the Site24x7 pricing, generates the PDF attachment,
  * and calls the Resend API (or safe dry-run if live dispatch is disabled).
  */
-export async function GET() {
+export async function GET(request: NextRequest) {
+  if (!isAdminRequest(request)) {
+    return NextResponse.json(ADMIN_DENIED, { status: 401 });
+  }
   const config = getAppConfig();
 
   return NextResponse.json({
     status: "ok",
     configuration: {
       resendApiKeyConfigured: Boolean(config.resendApiKey),
-      resendApiKeyPrefix: config.resendApiKey ? `${config.resendApiKey.substring(0, 7)}...` : null,
       isLiveDispatchEnabled: config.isLiveDispatchEnabled,
       outboundFromEmail: config.outboundFromEmail,
       resendWebhookSecretConfigured: Boolean(config.resendWebhookSecret),
@@ -42,6 +45,9 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
+  if (!isAdminRequest(request)) {
+    return NextResponse.json(ADMIN_DENIED, { status: 401 });
+  }
   try {
     const config = getAppConfig();
     let body: Record<string, unknown> = {};

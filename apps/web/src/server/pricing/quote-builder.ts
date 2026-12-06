@@ -180,7 +180,21 @@ function buildAssumptions(
     }.`,
   );
 
-  const inferred = (profile?.fields ?? []).filter((field) => field.state === "inferred");
+  // Prices exist only in the catalogue's currency. Say so when the customer asked for another
+  // one, rather than converting (a converted figure would not be a published price).
+  const requestedCurrency = (profile?.fields ?? []).find((f) => f.key === "currency");
+  if (
+    requestedCurrency?.state === "provided" &&
+    typeof requestedCurrency.value === "string" &&
+    requestedCurrency.value !== catalogue.currency
+  ) {
+    assumptions.push(
+      `You asked for prices in ${requestedCurrency.value}. Published ${catalogue.market === "IN" ? "India" : catalogue.market} prices exist only in ${catalogue.currency}, so this quote is in ${catalogue.currency} and has not been converted.`,
+    );
+  }
+
+  // Currency is handled above: it never changes the calculation, so it is not an inferred input.
+  const inferred = (profile?.fields ?? []).filter((field) => field.state === "inferred" && field.key !== "currency");
   for (const field of inferred) {
     assumptions.push(
       `${field.label} was not stated explicitly; ${String(field.value)}${field.unit ? ` ${field.unit}` : ""} was inferred from the request and used in the calculation.`,

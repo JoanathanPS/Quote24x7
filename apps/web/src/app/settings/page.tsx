@@ -66,6 +66,7 @@ export default function SettingsPage() {
   const [resetDialogOpen, setResetDialogOpen] = React.useState<boolean>(false);
   const [isResetting, setIsResetting] = React.useState<boolean>(false);
   const [resetFeedback, setResetFeedback] = React.useState<string | null>(null);
+  const [adminToken, setAdminToken] = React.useState<string>("");
 
   const handleToggleDispatch = async (checked: boolean) => {
     const shouldPause = !checked;
@@ -99,6 +100,7 @@ export default function SettingsPage() {
     try {
       const res = await fetch("/api/v1/reset", {
         method: "POST",
+        headers: adminToken ? { Authorization: `Bearer ${adminToken}` } : undefined,
       });
       const data = await res.json();
       if (res.ok) {
@@ -106,13 +108,14 @@ export default function SettingsPage() {
         await queryClient.invalidateQueries();
         refetchHealth();
       } else {
-        setResetFeedback(`Reset failed: ${data.detail || data.error || "Unknown error"}`);
+        setResetFeedback(res.status === 401 ? "Reset refused: the admin token is wrong." : `Reset failed: ${data.detail || data.error || "Unknown error"}`);
       }
     } catch (err) {
       setResetFeedback(`Could not reach the reset service: ${err instanceof Error ? err.message : String(err)}`);
     } finally {
       setIsResetting(false);
       setResetDialogOpen(false);
+      setAdminToken("");
       setTimeout(() => setResetFeedback(null), 6000);
     }
   };
@@ -344,6 +347,21 @@ export default function SettingsPage() {
 
           <div className="p-3 my-2 rounded-lg bg-danger-soft/40 border border-danger/30 text-danger-soft-foreground text-[13px] leading-relaxed">
             <strong>Warning:</strong> This cannot be undone. All incoming emails, active quotes, and conversation history will be wiped so you can start with a completely empty inbox.
+          </div>
+
+          <div className="space-y-1.5">
+            <label htmlFor="admin-token" className="text-[13px] font-medium text-foreground">
+              Admin token
+            </label>
+            <input
+              id="admin-token"
+              type="password"
+              autoComplete="off"
+              value={adminToken}
+              onChange={(e) => setAdminToken(e.target.value)}
+              className="h-11 w-full rounded-md border border-control bg-surface px-3 text-[15px] text-foreground focus-visible:outline-2 focus-visible:outline-offset-0"
+            />
+            <p className="text-[13px] text-muted-foreground">The ADMIN_TOKEN value set on the server.</p>
           </div>
 
           <DialogFooter className="gap-2 sm:gap-0">

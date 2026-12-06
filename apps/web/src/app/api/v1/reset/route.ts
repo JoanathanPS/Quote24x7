@@ -1,10 +1,14 @@
-import { NextResponse } from "next/server";
+import { type NextRequest, NextResponse } from "next/server";
+import { ADMIN_DENIED, isAdminRequest } from "@/server/auth/admin";
 import { store } from "@/server/store/session-store";
 import { dryRunStore } from "@/server/store/dryrun-store";
 
 export const dynamic = "force-dynamic";
 
-export async function POST() {
+export async function POST(request: NextRequest) {
+  if (!isAdminRequest(request)) {
+    return NextResponse.json(ADMIN_DENIED, { status: 401 });
+  }
   try {
     await store.clearAll();
     dryRunStore.clearAll();

@@ -1,4 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
+import { isAdminRequest } from "@/server/auth/admin";
 import { store } from "@/server/store/session-store";
 import { getAppConfig } from "@/server/config";
 import { verifyWebhookSignature, fetchInboundEmailContent } from "@/server/email/resend-inbound";
@@ -26,7 +27,8 @@ export async function POST(request: NextRequest) {
     const svixId = request.headers.get("svix-id") || request.headers.get("webhook-id");
     const svixTimestamp = request.headers.get("svix-timestamp") || request.headers.get("webhook-timestamp");
     const svixSignature = request.headers.get("svix-signature") || request.headers.get("webhook-signature");
-    const isSimulated = request.headers.get("x-quote24x7-simulated") === "true";
+    // The simulated header skips signature checks, so only an admin caller may use it.
+    const isSimulated = request.headers.get("x-quote24x7-simulated") === "true" && isAdminRequest(request);
 
     // Strict Svix signature verification if secret configured
     if (config.resendWebhookSecret && !isSimulated) {
