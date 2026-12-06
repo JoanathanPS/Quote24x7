@@ -268,9 +268,9 @@ export function DocumentUploader({ isOpen, onClose, onSuccess }: DocumentUploade
           /* SUCCESS VIEW */
           <div className="py-8 text-center space-y-2">
             <CheckCircle className="h-10 w-10 text-success mx-auto" />
-            <h4 className="text-sm font-semibold text-foreground">Document Successfully Indexed!</h4>
+            <h4 className="text-sm font-semibold text-foreground">Document indexed</h4>
             <p className="text-[13px] text-muted-foreground">
-              Extracted content is now available for proposal verification and retrieval.
+              Its text can now be used to check quotes.
             </p>
           </div>
         ) : (

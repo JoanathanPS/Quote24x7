@@ -85,12 +85,12 @@ export default function HealthPage() {
     return (
       <EmptyState
         icon={XCircle}
-        title="Failed to load system health"
-        description="Could not query system readiness checks and measured metrics."
+        title="Could not load health checks"
+        description="The health service did not respond. Try again."
         action={
           <Button variant="outline" size="sm" onClick={() => void refetch()}>
             <ArrowsClockwise className="h-4 w-4 mr-1.5" />
-            Retry
+            Try again
           </Button>
         }
       />

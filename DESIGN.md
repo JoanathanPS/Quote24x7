@@ -1,72 +1,66 @@
-# Design System & Visual Language: Quote24x7
+# Quote24x7 design system
 
-## 1. Aesthetic Archetype: Modern High-Density Operations Console
-- **Tone & Mood**: Precise, calm, authoritative, high-throughput. Dark-mode first operations cockpit designed for pricing engineers, sales desk managers, and revenue operations analysts.
-- **Craft Floor Rules**: Zero decorative gradient text, zero novelty icons, zero cartoonish badge colors. Monospace is strictly reserved for data (currency, IDs, packet counts, timestamps, RFC tokens). Clean single-layer elevation with subtle hairline borders (`border-border/80`).
+An invoice desk, not a cockpit. Paper-toned surfaces, serif totals, typewriter reference numbers, and one green accent that marks the moment a price is earned.
 
-## 2. Color Palette & Semantic Tokens
-- **Background**:
-  - `bg-background`: Main container (`hsl(var(--background))`)
-  - `bg-surface`: Card and surface elevation (`hsl(var(--surface))`)
-  - `bg-surface-sunken`: Secondary recess and header strips (`hsl(var(--surface-sunken))`)
-- **Borders**:
-  - Hairline borders: `border-border/80` and `border-border/60`
-  - Subtle divider rules: `divide-border/60`
-- **Text & Hierarchy**:
-  - Primary text: `text-foreground` (crisp, high-contrast)
-  - Secondary metadata: `text-muted-foreground`
-  - Data / Numerical: `font-mono` with `tabular-nums`
-- **Status Accents**:
-  - Quoted / Delivered: Emerald (`text-emerald-400`, `bg-emerald-500/10`, `border-emerald-500/30`)
-  - In Clarification / In Flight: Amber (`text-amber-400`, `bg-amber-500/10`, `border-amber-500/30`)
-  - Needs Review: Rose (`text-rose-400`, `bg-rose-500/10`, `border-rose-500/30`)
-  - Processing: Sky (`text-sky-400`, `bg-sky-500/10`, `border-sky-500/30`)
-  - Discarded / Parked: Zinc/Slate (`text-muted-foreground`, `bg-muted/40`)
+Tokens live in `apps/web/src/app/globals.css`. Decisions and their dates live in `CLAUDE.md`.
 
-## 3. Typography
-- **Primary Typeface**: Inter / Geist Sans (`font-sans`)
-- **Code / Data Typeface**: JetBrains Mono / Geist Mono (`font-mono`)
-- **Scale**:
-  - Micro / Labels: `text-[10px]` - `text-[11px]` (uppercase tracking-wider or pill badges)
-  - Regular Body: `text-xs` - `text-sm`
-  - Section Headings: `text-base` - `text-lg` font-semibold / font-bold
-  - Numerical Values: `text-lg` - `text-xl` font-bold font-mono tracking-tight
+## Principles
 
-## 4. Redesigned Primary Surfaces
-1. **Quotation Inbox (`/`)**:
-   - **Real-Time KPI HUD**: 4 core operational metrics across the top (Active Proposals, In-Flight Clarifications, Human Review Needed, Turnaround Latency).
-   - **Status Filter Ribbon**: Compact buttons with real-time counters and keyboard shortcuts (`1` to `5`).
-   - **High-Density Thread Master View**: Tinted initials avatars, inline requirement chips (Hosts, URLs, RUM, Logs), turn indicators (`Turn X/3`), and formatted INR quote badges.
-   - **Integrated Inspector Pane**: 6-unit sizing matrix, verified RFC header tokens (`Message-ID`, `In-Reply-To`, `References`), and quick action buttons.
+- **Never invents a price.** The UI shows where every number came from. Trace is the proof.
+- **One signature moment.** Trace on the quote page. Everything else stays plain.
+- **Status is a mark plus a word.** Never colour alone, never a pill.
+- **Borders do the work.** Shadows only lift overlays (dialogs, menus, tooltips).
+- **Plain labels.** Nav and tabs use 1 to 2 words. No eyebrow labels, no em dashes, no decorative illustrations.
 
-2. **Thread Detail Workspace (`/threads/[id]`)**:
-   - **Dual-Pane Layout**: Chronological message timeline on the left; structured inspector on the right.
-   - **Message Cards**: Directional indicator chips (`Inbound` vs `Automated Dispatch`), RFC header viewer, delivery status pill (`delivered`, `queued`, `failed`), and attachment badges.
-   - **Tabbed Inspector**:
-     - *Tab 1: Sizing Matrix*: 6-unit requirement audit displaying extracted quantities, units, and status.
-     - *Tab 2: Plan Breakdown*: Itemized line items, annual pricing, add-on quantities, and candidate comparison.
-     - *Tab 3: AI Provenance*: AI decision log with rule citations, confidence scores, rationale, and model provenance.
+## Colour: Pine and Lime
 
-## 5. Motion Architecture & Choreography (`motion/react`)
-- **Philosophy**: Motion serves feedback, state, spatial continuity, and tactile velocity. Decoration without purpose is rejected. Routine state changes are snappy (150–220ms).
-- **Primitives Used**:
-  - `motion.div`, `motion.span`, `motion.button`
-  - `AnimatePresence` with `mode="popLayout"` and `mode="wait"`
-  - `LayoutGroup` for shared list layout context
-  - `useReducedMotion` for immediate accessibility compliance
-- **Key Choreographed Moments**:
-  1. **Sliding Indicator Glides (`layoutId`)**:
-     - Status Filter Ribbon: `layoutId="activeFilterPill"` gliding with spring physics `{ type: "spring", stiffness: 450, damping: 35 }`.
-     - Thread Inspector Tabs: `layoutId="threadInspectorActiveTab"` smoothly transitioning between Sizing Matrix, Plan Breakdown, and AI Provenance.
-     - Selected Thread Ring: `layoutId="selectedThreadRing"` wrapping active conversation card.
-  2. **List Item Fluid Layouts**:
-     - Thread items animate dynamically using FLIP-style layout repositioning when filtering or searching (`layout`, `initial={{ opacity: 0, y: 8 }}`, `exit={{ opacity: 0, scale: 0.97 }}`).
-  3. **Collapsible Disclosures**:
-     - RFC Threading Identifiers & header trays animate height (`0` to `auto`) and opacity with exit animations for zero-jarring toggling.
-     - Quote line item breakdown expands smoothly.
-  4. **Action Feedback & Notifications**:
-     - Toast notifications enter with `y: -10, scale: 0.98` to `y: 0, scale: 1` with clean spring dismiss.
-- **Accessibility (`prefers-reduced-motion`)**:
-  - Automatically queries `useReducedMotion()`.
-  - When reduced motion is requested, spatial movement and spring physics fall back to instant or opacity-only state indicators.
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| `--background` | `#F1F4EF` | `#0A1512` | Page paper |
+| `--surface` | `#FFFFFF` | `#101E19` | Cards, lists, inputs |
+| `--foreground` | `#10231D` | `#E9F0EA` | Body text (14.8:1, 16:1) |
+| `--muted-foreground` | `#4F6258` | `#9DB0A4` | Secondary text |
+| `--subtle-foreground` | `#5B6F64` | `#86998D` | Meta text, placeholders (min 4.58:1) |
+| `--pine` | `#0E4B3C` | `#5FB89F` | Text-safe brand colour, links, selected state |
+| `--primary` (lime) | `#B8E62E` | `#B8E62E` | Fill only: primary buttons, Trace highlight. Ink text on lime is 11.3:1 |
+| `--border` | `#D5DDD6` | `#1F332B` | Card edges, dividers |
+| `--control-border` | `#788B7E` | `#5E7B6D` | Inputs, selects, outline buttons (3:1 or more) |
+| `--ring` | `#0E4B3C` | `#5FB89F` | Focus ring |
 
+Status colours (`--success`, `--warning`, `--danger`, `--info`) each ship a soft background and a text-safe foreground. Lime is never used for text.
+
+## Type: invoice theme
+
+| Role | Face | Token |
+|---|---|---|
+| Body, UI | Source Sans 3 | `font-sans` |
+| Headings, totals | Fraunces (optical size axis) | `font-display` |
+| Reference numbers, IDs | Courier Prime | `font-mono` |
+| Wordmark only | Caveat | `components/ui/logo.tsx` |
+
+- Minimum size is 13px. Body text is 15px.
+- Totals use `tabular-nums`.
+- No uppercase tracking labels.
+
+## Layout and controls
+
+- Mobile first. On phones the sidebar becomes a bottom tab bar.
+- Every target is at least 44px: buttons `h-11`, tabs `min-h-11`, a switch hit area padded with `after:-inset-3`.
+- Radius: `rounded-md` for controls, `rounded-xl` for cards.
+- Nav: Inbox, Quotes, Catalogue, Proof, Tools.
+
+## Motion
+
+- **Trace** (`components/quotes/quote-trace.tsx`):
+  - The customer's phrase is highlighted in lime.
+  - Each priced line settles in, one after another.
+  - The total counts up.
+- Routine state changes are short fades of 150 to 220ms.
+- `useReducedMotion` makes Trace instant and removes movement everywhere.
+
+## Accessibility
+
+- WCAG 2.1 AA contrast in both themes.
+- Custom tab groups and the quote option radiogroup support Arrow, Home and End keys (`lib/roving.ts`).
+- Search fields have visually hidden labels.
+- Summaries use `aria-live="polite"`.

@@ -102,14 +102,14 @@ export default function SettingsPage() {
       });
       const data = await res.json();
       if (res.ok) {
-        setResetFeedback(data.message || "All email records and threads have been purged successfully.");
+        setResetFeedback(data.message || "All threads and email records are deleted.");
         await queryClient.invalidateQueries();
         refetchHealth();
       } else {
         setResetFeedback(`Reset failed: ${data.detail || data.error || "Unknown error"}`);
       }
     } catch (err) {
-      setResetFeedback(`Failed to connect to reset endpoint: ${err instanceof Error ? err.message : String(err)}`);
+      setResetFeedback(`Could not reach the reset service: ${err instanceof Error ? err.message : String(err)}`);
     } finally {
       setIsResetting(false);
       setResetDialogOpen(false);
@@ -137,8 +137,8 @@ export default function SettingsPage() {
     return (
       <EmptyState
         icon={XCircle}
-        title="Failed to load settings"
-        description="Could not load system configuration and health status."
+        title="Could not load settings"
+        description="The settings service did not respond. Try again."
         action={
           <Button
             variant="outline"
@@ -148,7 +148,7 @@ export default function SettingsPage() {
             }}
           >
             <ArrowsClockwise className="h-4 w-4 mr-1.5" />
-            Retry
+            Try again
           </Button>
         }
       />

@@ -166,12 +166,12 @@ export default function DeliveriesPage() {
     return (
       <EmptyState
         icon={XCircle}
-        title="Failed to load deliveries"
-        description="Could not retrieve email delivery logs and provider events."
+        title="Could not load deliveries"
+        description="The delivery log did not respond. Try again."
         action={
           <Button variant="outline" size="sm" onClick={() => refetch()}>
             <ArrowsClockwise className="h-4 w-4 mr-1.5" />
-            Retry
+            Try again
           </Button>
         }
       />
