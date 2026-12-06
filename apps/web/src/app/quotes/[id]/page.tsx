@@ -86,8 +86,14 @@ export default function QuoteDetailPage() {
   const quoteId = params?.id ?? "";
 
   const { data: quote, isLoading } = useQuote(quoteId);
-  const { data: thread } = useThread(quote?.threadId ?? "");
-  const { data: profile } = useThreadRequirements(quote?.threadId ?? "");
+  const threadQuery = useThread(quote?.threadId ?? "");
+  const profileQuery = useThreadRequirements(quote?.threadId ?? "");
+  const thread = threadQuery.data;
+  const profile = profileQuery.data;
+  // Trace plays once, so wait until the customer's words have arrived (or failed to).
+  const traceReady =
+    !quote?.threadId ||
+    ((threadQuery.isFetched || threadQuery.isError) && (profileQuery.isFetched || profileQuery.isError));
 
   const [selectedId, setSelectedId] = React.useState<string | null>(null);
 
@@ -210,6 +216,14 @@ export default function QuoteDetailPage() {
 
       {active && (
         <>
+          {!traceReady ? (
+            <section aria-labelledby="trace-h" aria-busy="true" className="rounded-xl border border-border bg-surface px-6 py-4">
+              <h2 id="trace-h" className="text-xl font-semibold">
+                How this price was built
+              </h2>
+              <p className="mt-1 text-[15px] text-muted-foreground">Loading what the customer wrote.</p>
+            </section>
+          ) : (
           <QuoteTrace
             playKey={`${quote.id}:${active.id}`}
             coverage={active.coverage}
@@ -219,6 +233,7 @@ export default function QuoteDetailPage() {
             currency={quote.currency}
             billingPeriod={quote.billingPeriod}
           />
+          )}
 
           <Section id="lines-h" title="Line items" hint={`${active.lineItems.length} lines for ${active.planName}.`}>
             <div className="-m-6 overflow-x-auto">

@@ -243,9 +243,10 @@ function AttachmentCard({
               type="button"
               onClick={handleDownload}
               title="Download attachment"
-              className="p-1 rounded text-muted-foreground hover:text-foreground hover:bg-surface-sunken"
+              aria-label={`Download ${att.name}`}
+              className="inline-flex size-11 items-center justify-center rounded-md text-muted-foreground hover:bg-surface-sunken hover:text-foreground"
             >
-              <DownloadSimple className="h-3.5 w-3.5" />
+              <DownloadSimple className="h-4 w-4" aria-hidden="true" />
             </button>
           )}
 
@@ -253,17 +254,18 @@ function AttachmentCard({
             <button
               type="button"
               onClick={() => setExpanded(!expanded)}
-              className="flex items-center gap-1 text-[13px] font-medium text-pine hover:underline px-1.5 py-0.5 rounded select-none"
+              aria-expanded={expanded}
+              className="flex min-h-11 items-center gap-1 rounded-md px-3 text-[13px] font-medium text-pine hover:underline select-none"
             >
               {expanded ? (
                 <>
                   <CaretUp className="h-3 w-3" />
-                  Hide Extracted
+                  Hide text
                 </>
               ) : (
                 <>
                   <CaretDown className="h-3 w-3" />
-                  View Text
+                  Show text
                 </>
               )}
             </button>
@@ -280,7 +282,7 @@ function AttachmentCard({
             <button
               type="button"
               onClick={handleCopy}
-              className="flex items-center gap-1 text-[13px] text-muted-foreground hover:text-foreground"
+              className="flex min-h-11 items-center gap-1 px-2 text-[13px] text-muted-foreground hover:text-foreground"
             >
               {copied ? (
                 <>

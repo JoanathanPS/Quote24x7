@@ -3,7 +3,7 @@ import fs from "node:fs";
 const OUT = process.argv[2];
 fs.mkdirSync(OUT, { recursive: true });
 const routes = {
-  inbox: "/", quotes: "/quotes", quote: "/quotes/qt_1792566215239", thread: "/threads/th_1793276009009",
+  inbox: "/", quotes: "/quotes", quote: "/quotes/qt_1792566215239", thread: "/threads/th_1792487548612",
   catalogue: "/catalogue", proof: "/benchmark", deliveries: "/deliveries", health: "/health",
   knowledge: "/knowledge", settings: "/settings", proposal: "/proposals/qt_1792566215239",
 };

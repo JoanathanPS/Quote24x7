@@ -113,7 +113,8 @@ export function EmailBody({ text, className }: EmailBodyProps) {
           <button
             type="button"
             onClick={() => setShowQuoted((v) => !v)}
-            className="text-[13px] font-medium text-muted-foreground hover:text-foreground"
+            aria-expanded={showQuoted}
+            className="-mx-2 min-h-11 px-2 text-[13px] font-medium text-muted-foreground hover:text-foreground"
           >
             {showQuoted ? "Hide quoted text" : "Show quoted text"}
           </button>
