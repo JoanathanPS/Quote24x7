@@ -1,0 +1,48 @@
+[
+ {
+  "page": "inbox",
+  "vp": "desktop",
+  "theme": "light",
+  "overflow": 0,
+  "small": [
+   "inline:mrmousingh1@gmail.co"
+  ],
+  "tiny": [],
+  "emdash": 0,
+  "errs": [
+   "Failed to load resource: the server responded with a status of 404 ()"
+  ]
+ },
+ {
+  "page": "inbox",
+  "vp": "phone",
+  "theme": "light",
+  "overflow": 0,
+  "small": [],
+  "tiny": [],
+  "emdash": 0,
+  "errs": []
+ },
+ {
+  "page": "inbox",
+  "vp": "desktop",
+  "theme": "dark",
+  "overflow": 0,
+  "small": [
+   "inline:mrmousingh1@gmail.co"
+  ],
+  "tiny": [],
+  "emdash": 0,
+  "errs": []
+ },
+ {
+  "page": "inbox",
+  "vp": "phone",
+  "theme": "dark",
+  "overflow": 0,
+  "small": [],
+  "tiny": [],
+  "emdash": 0,
+  "errs": []
+ }
+]
