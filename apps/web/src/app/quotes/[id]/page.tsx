@@ -467,8 +467,8 @@ export default function QuoteDetailPage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {quote.calculationTrace.map((s) => (
-                <TableRow key={s.step}>
+              {quote.calculationTrace.map((s, i) => (
+                <TableRow key={`${i}-${s.step}`}>
                   <TableCell className="text-muted-foreground">{s.step}</TableCell>
                   <TableCell className="font-mono text-[13px] text-pine">{s.ruleId}</TableCell>
                   <TableCell>{plainText(s.description)}</TableCell>
