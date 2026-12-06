@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { rovingKeyDown } from "@/lib/roving";
 import { MagnifyingGlass, Books } from "@phosphor-icons/react";
 
 import { useCatalogues } from "@/hooks/use-api";
@@ -40,7 +41,7 @@ function SearchBox({ id, label, value, onChange }: { id: string; label: string; 
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={label}
-        className="h-11 w-full rounded-md border border-border-strong bg-surface pl-9 pr-3 text-[15px] placeholder:text-subtle-foreground"
+        className="h-11 w-full rounded-md border border-control bg-surface pl-9 pr-3 text-[15px] placeholder:text-subtle-foreground"
       />
     </div>
   );
@@ -107,7 +108,7 @@ export default function CataloguePage() {
       </header>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div role="tablist" aria-label="Catalogue sections" className="flex gap-1">
+        <div role="tablist" onKeyDown={(e) => rovingKeyDown(e, "tab")} aria-label="Catalogue sections" className="flex gap-1">
           {(
             [
               ["plans", `Plans ${catalogue.plans.length}`],

@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { rovingKeyDown } from "@/lib/roving";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { ArrowLeft, WarningCircle } from "@phosphor-icons/react";
@@ -223,7 +224,7 @@ export default function ThreadDetailPage() {
 
         {/* Inspector */}
         <section aria-label="Thread details" className="min-w-0 space-y-4 lg:sticky lg:top-4">
-          <div role="tablist" aria-label="Thread details" className="flex gap-1">
+          <div role="tablist" onKeyDown={(e) => rovingKeyDown(e, "tab")} aria-label="Thread details" className="flex gap-1">
             {TABS.map((t) => (
               <button
                 key={t.id}

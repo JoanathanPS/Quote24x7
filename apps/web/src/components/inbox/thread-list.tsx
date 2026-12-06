@@ -62,7 +62,7 @@ export function ThreadList({ threads, loading, error, filtered, selectedId, onSe
           <button
             type="button"
             onClick={onRetry}
-            className="min-h-11 rounded-md border border-border-strong px-4 text-sm font-medium hover:bg-muted"
+            className="min-h-11 rounded-md border border-control px-4 text-sm font-medium hover:bg-muted"
           >
             Try again
           </button>

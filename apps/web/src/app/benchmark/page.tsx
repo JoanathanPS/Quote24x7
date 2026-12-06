@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { rovingKeyDown } from "@/lib/roving";
 import { MagnifyingGlass } from "@phosphor-icons/react";
 
 import { cn } from "@/lib/utils";
@@ -307,7 +308,7 @@ export default function BenchmarkPage() {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <div role="tablist" aria-label="Benchmark dataset" className="flex gap-1">
+          <div role="tablist" onKeyDown={(e) => rovingKeyDown(e, "tab")} aria-label="Benchmark dataset" className="flex gap-1">
             {(["v1", "v2"] as const).map((version) => (
               <button key={version} type="button" role="tab" aria-selected={dataset === version} onClick={() => handleDatasetChange(version)} className={chip(dataset === version)}>
                 {version.toUpperCase()}
@@ -400,7 +401,7 @@ export default function BenchmarkPage() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search cases"
-                className="h-11 w-full rounded-md border border-border-strong bg-surface pl-9 pr-3 text-[15px] placeholder:text-subtle-foreground"
+                className="h-11 w-full rounded-md border border-control bg-surface pl-9 pr-3 text-[15px] placeholder:text-subtle-foreground"
               />
             </div>
             <Button variant="outline" onClick={handleExpandAll}>
@@ -412,7 +413,7 @@ export default function BenchmarkPage() {
           </div>
         </div>
 
-        <div role="tablist" aria-label="Case category" className="-mx-1 flex gap-1 overflow-x-auto px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div role="tablist" onKeyDown={(e) => rovingKeyDown(e, "tab")} aria-label="Case category" className="-mx-1 flex gap-1 overflow-x-auto px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <button type="button" role="tab" aria-selected={activeCategory === "all"} onClick={() => setActiveCategory("all")} className={chip(activeCategory === "all")}>
             All {total}
           </button>

@@ -115,7 +115,7 @@ export function CaseRow({ c, open, onToggle }: { c: BenchmarkCaseItem; open: boo
                         href={a.url}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex min-h-11 items-center rounded-md border border-border-strong px-3 text-[15px] text-pine hover:bg-muted"
+                        className="inline-flex min-h-11 items-center rounded-md border border-control px-3 text-[15px] text-pine hover:bg-muted"
                       >
                         {a.filename}
                       </a>

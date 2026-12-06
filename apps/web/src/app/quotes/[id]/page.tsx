@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { rovingKeyDown } from "@/lib/roving";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { ArrowLeft, WarningCircle } from "@phosphor-icons/react";
@@ -176,7 +177,7 @@ export default function QuoteDetailPage() {
       </header>
 
       {/* Option chooser */}
-      <div role="radiogroup" aria-label="Quote option" className="grid gap-3 md:grid-cols-3">
+      <div role="radiogroup" aria-label="Quote option" onKeyDown={(e) => rovingKeyDown(e, "radio")} className="grid gap-3 md:grid-cols-3">
         {quote.options.map((option) => {
           const selected = active?.id === option.id;
           return (
@@ -185,6 +186,7 @@ export default function QuoteDetailPage() {
               type="button"
               role="radio"
               aria-checked={selected}
+              tabIndex={selected ? 0 : -1}
               onClick={() => setSelectedId(option.id)}
               className={cn(
                 "flex min-h-11 flex-col gap-2 rounded-xl border p-5 text-left transition-colors",

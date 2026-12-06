@@ -81,7 +81,7 @@ export default function QuotesPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search reference, thread, plan"
-            className="h-11 w-full rounded-md border border-border-strong bg-surface pl-9 pr-3 text-[15px] placeholder:text-subtle-foreground focus-visible:outline-2 focus-visible:outline-offset-0"
+            className="h-11 w-full rounded-md border border-control bg-surface pl-9 pr-3 text-[15px] placeholder:text-subtle-foreground focus-visible:outline-2 focus-visible:outline-offset-0"
           />
         </div>
       </header>

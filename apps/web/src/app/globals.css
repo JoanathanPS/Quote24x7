@@ -30,6 +30,7 @@
   /* Lines */
   --border: #d5ddd6;
   --border-strong: #b9c6bd;
+  --control-border: #788b7e;
   --ring: #0e4b3c;
 
   /* Core 2: pine (text-safe) */
@@ -85,6 +86,7 @@
 
   --border: #1f332b;
   --border-strong: #2c463b;
+  --control-border: #5e7b6d;
   --ring: #5fb89f;
 
   --pine: #5fb89f;
@@ -133,6 +135,7 @@
 
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
+  --color-control: var(--control-border);
   --color-ring: var(--ring);
 
   --color-pine: var(--pine);
