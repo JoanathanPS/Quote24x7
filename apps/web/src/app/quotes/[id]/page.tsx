@@ -235,7 +235,7 @@ export default function QuoteDetailPage() {
                   {active.lineItems.map((item) => (
                     <TableRow key={item.id}>
                       <TableCell>
-                        <span className="font-medium">{item.description}</span>
+                        <span className="font-medium">{item.description.replace(" — ", ", ")}</span>
                         {item.includedQuantity != null && (
                           <span className="block text-[13px] text-muted-foreground">
                             Base includes {item.includedQuantity} {item.unit}
@@ -455,7 +455,7 @@ export default function QuoteDetailPage() {
                 <TableRow key={s.step}>
                   <TableCell className="text-muted-foreground">{s.step}</TableCell>
                   <TableCell className="font-mono text-[13px] text-pine">{s.ruleId}</TableCell>
-                  <TableCell>{s.description}</TableCell>
+                  <TableCell>{s.description.replace(" — ", ", ")}</TableCell>
                   <TableCell className="font-mono text-[13px] text-muted-foreground">{s.computation}</TableCell>
                   <TableCell numeric>{s.resultMinor != null ? formatMoney(s.resultMinor, quote.currency) : "n/a"}</TableCell>
                 </TableRow>

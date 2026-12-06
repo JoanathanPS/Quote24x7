@@ -16,7 +16,7 @@ const buttonVariants = cva(
         outline: "border border-border-strong bg-transparent text-foreground hover:bg-muted",
       },
       size: {
-        sm: "h-9 px-3 text-sm gap-1.5 rounded-md pointer-coarse:h-11",
+        sm: "h-11 px-3 text-sm gap-1.5 rounded-md",
         md: "h-11 px-4 text-sm gap-2 rounded-md",
         lg: "h-12 px-5 text-base gap-2.5 rounded-md",
         icon: "size-11 p-0 rounded-md",

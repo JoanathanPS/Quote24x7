@@ -269,12 +269,12 @@ export default function KnowledgePage() {
           className="w-full"
         >
           <div className="overflow-x-auto pb-1">
-            <TabsList className="bg-surface border border-border h-9 p-1 gap-1">
+            <TabsList className="bg-surface border border-border h-12 p-1 gap-1">
               {CATEGORY_TABS.map((tab) => (
                 <TabsTrigger
                   key={tab.value}
                   value={tab.value}
-                  className="text-[13px] px-3 h-7 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground font-medium"
+                  className="text-[13px] px-3 h-10 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground font-medium"
                 >
                   {tab.label}
                 </TabsTrigger>

@@ -147,7 +147,7 @@ export default function HealthPage() {
             </div>
 
             <div className="flex items-center gap-2 text-[13px]">
-              <Link href="/settings" className="text-pine hover:underline font-medium">
+              <Link href="/settings" className="inline-flex min-h-11 items-center text-pine hover:underline font-medium">
                 Change in Settings →
               </Link>
             </div>

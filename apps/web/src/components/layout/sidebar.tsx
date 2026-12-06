@@ -16,7 +16,7 @@ export function Sidebar() {
     <aside className="hidden md:flex md:w-56 md:shrink-0 flex-col justify-between border-r border-border bg-surface print-hidden">
       <div>
         <div className="flex h-16 items-center px-5">
-          <Link href="/" aria-label="Quote24x7 home" className="rounded-sm">
+          <Link href="/" aria-label="Quote24x7 home" className="inline-flex min-h-11 items-center rounded-sm">
             <Quote24x7Logo size="md" />
           </Link>
         </div>

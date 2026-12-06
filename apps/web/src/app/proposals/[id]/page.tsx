@@ -104,7 +104,7 @@ export default function CustomerProposalPage() {
             <button
               type="button"
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-              className="rounded-md p-2 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
+              className="inline-flex size-11 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
               aria-label="Toggle visual theme"
             >
               {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
