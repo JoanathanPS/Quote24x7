@@ -31,19 +31,25 @@ All prices are integer paise sourced directly from Site24x7 India pricing and Zo
 
 | Inbox | Thread |
 |---|---|
-| ![Inbox, light](docs/screenshots/inbox-desktop-light.png) | ![Thread, dark](docs/screenshots/thread-desktop-dark.png) |
+| ![Inbox with the demo thread selected, light](docs/screenshots/inbox-desktop-light.png) | ![Thread with the customer email and stated needs, dark](docs/screenshots/thread-desktop-dark.png) |
 
-| Quote with Trace | Proof |
+| Quote with Trace | Customer proposal |
 |---|---|
-| ![Quote with Trace, light](docs/screenshots/quote-desktop-light.png) | ![Proof, dark](docs/screenshots/proof-desktop-dark.png) |
+| ![Quote with both priced options and the Trace, light](docs/screenshots/quote-desktop-light.png) | ![Customer-facing proposal, light](docs/screenshots/proposal-desktop-light.png) |
 
 | Quotes | Catalogue |
 |---|---|
 | ![Quotes list, dark](docs/screenshots/quotes-desktop-dark.png) | ![Catalogue, light](docs/screenshots/catalogue-desktop-light.png) |
 
-| Quotes on a phone | Quote on a phone |
+| Proof | Health |
 |---|---|
-| ![Quotes list, phone](docs/screenshots/quotes-phone-light.png) | ![Quote, phone, dark](docs/screenshots/quote-phone-dark.png) |
+| ![Proof benchmark, dark](docs/screenshots/proof-desktop-dark.png) | ![Health checks, dark](docs/screenshots/health-desktop-dark.png) |
+
+| Inbox on a phone | Thread on a phone | Quotes on a phone | Quote on a phone |
+|---|---|---|---|
+| ![Inbox, phone, dark](docs/screenshots/inbox-phone-dark.png) | ![Thread, phone, light](docs/screenshots/thread-phone-light.png) | ![Quotes list, phone, light](docs/screenshots/quotes-phone-light.png) | ![Quote, phone, dark](docs/screenshots/quote-phone-dark.png) |
+
+Customer emails are masked for public visitors. The demo thread (Northwind Logistics) is fictional.
 
 ### Design
 
