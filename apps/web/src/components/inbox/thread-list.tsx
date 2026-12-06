@@ -16,7 +16,7 @@ import { getHumanStatus } from "@/components/inbox/thread-status";
 function useSplitView() {
   const [split, setSplit] = React.useState(false);
   React.useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1024px)");
+    const mq = window.matchMedia("(min-width: 1280px)");
     const update = () => setSplit(mq.matches);
     update();
     mq.addEventListener("change", update);

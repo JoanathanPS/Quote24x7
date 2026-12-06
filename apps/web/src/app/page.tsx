@@ -65,7 +65,7 @@ export default function InboxPage() {
         </Button>
       </header>
 
-      <div className="flex shrink-0 flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex shrink-0 flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
         <div role="tablist" aria-label="Filter threads" className="-mx-1 flex gap-1 overflow-x-auto px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {INBOX_FILTERS.map((f) => {
             const active = filter === f.value;
@@ -92,7 +92,7 @@ export default function InboxPage() {
           })}
         </div>
 
-        <div className="relative lg:w-80">
+        <div className="relative xl:w-80">
           <label htmlFor="inbox-search" className="sr-only">
             Search threads
           </label>
@@ -111,7 +111,7 @@ export default function InboxPage() {
         </div>
       </div>
 
-      <div className="grid min-h-0 flex-1 grid-cols-1 gap-5 lg:grid-cols-[minmax(22rem,2fr)_3fr]">
+      <div className="grid min-h-0 flex-1 grid-cols-1 gap-5 xl:grid-cols-[minmax(22rem,2fr)_minmax(0,3fr)]">
         <div className="min-h-0 overflow-y-auto rounded-xl border border-border bg-surface">
           <ThreadList
             threads={visible}
@@ -124,7 +124,7 @@ export default function InboxPage() {
           />
         </div>
 
-        <div className="hidden min-h-0 lg:block">
+        <div className="hidden min-h-0 min-w-0 xl:block">
           {selected ? (
             <ThreadDetail thread={selected} />
           ) : (
