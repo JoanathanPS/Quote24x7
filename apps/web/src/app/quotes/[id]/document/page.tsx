@@ -172,7 +172,7 @@ export default function QuoteDocumentPage() {
                 value={currentOption?.optionType ?? "best_value"}
                 onValueChange={(val) => setSelectedOptionType(val as OptionType)}
               >
-                <TabsList className="h-8 p-0.5">
+                <TabsList className="h-11 p-0.5">
                   {quote.options.map((opt) => (
                     <TabsTrigger
                       key={opt.id}

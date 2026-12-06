@@ -172,7 +172,7 @@ export default function SettingsPage() {
             onClick={() => {
               refetchHealth();
             }}
-            className="h-9"
+            className="h-11"
           >
             <ArrowsClockwise className="h-4 w-4 mr-1.5" />
             Refresh
@@ -310,7 +310,7 @@ export default function SettingsPage() {
                 variant="danger"
                 size="sm"
                 onClick={() => setResetDialogOpen(true)}
-                className="h-9 px-3.5 text-[13px] font-semibold gap-1.5"
+                className="h-11 px-3.5 text-[13px] font-semibold gap-1.5"
               >
                 <Trash className="h-4 w-4" weight="bold" />
                 Clear All Emails & Start Afresh

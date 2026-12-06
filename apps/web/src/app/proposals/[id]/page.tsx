@@ -114,7 +114,7 @@ export default function CustomerProposalPage() {
               variant="outline"
               size="sm"
               asChild
-              className="h-8 text-[13px] gap-1.5"
+              className="h-11 text-[13px] gap-1.5"
             >
               <Link href={`/quotes/${quote.id}/document`} target="_blank">
                 <Printer size={14} />

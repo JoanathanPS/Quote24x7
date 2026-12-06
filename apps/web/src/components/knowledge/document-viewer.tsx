@@ -245,7 +245,7 @@ export function DocumentViewer({
                 size="sm"
                 onClick={handleReprocess}
                 disabled={isReprocessing}
-                className="h-8 gap-1.5 text-[13px]"
+                className="h-11 gap-1.5 text-[13px]"
                 title="Reprocess and re-extract document text"
               >
                 <ArrowClockwise className={cn("h-3.5 w-3.5", isReprocessing && "animate-spin")} />
@@ -257,7 +257,7 @@ export function DocumentViewer({
               variant="outline"
               size="sm"
               asChild
-              className="h-8 gap-1.5 text-[13px]"
+              className="h-11 gap-1.5 text-[13px]"
             >
               <a
                 href={`/api/v1/knowledge/${document.id}/raw?download=true`}
@@ -272,7 +272,7 @@ export function DocumentViewer({
               variant="outline"
               size="sm"
               asChild
-              className="h-8 gap-1.5 text-[13px]"
+              className="h-11 gap-1.5 text-[13px]"
               title="Open raw file in a new tab"
             >
               <a
@@ -289,7 +289,7 @@ export function DocumentViewer({
               variant="ghost"
               size="sm"
               onClick={() => setIsFullscreen(!isFullscreen)}
-              className="h-8 w-8 p-0 text-muted-foreground hover:text-foreground"
+              className="h-11 w-11 p-0 text-muted-foreground hover:text-foreground"
               title={isFullscreen ? "Exit Fullscreen" : "Fullscreen"}
             >
               {isFullscreen ? <ArrowsIn className="h-4 w-4" /> : <ArrowsOut className="h-4 w-4" />}
@@ -299,7 +299,7 @@ export function DocumentViewer({
               variant="ghost"
               size="sm"
               onClick={onClose}
-              className="h-8 w-8 p-0 text-muted-foreground hover:text-foreground"
+              className="h-11 w-11 p-0 text-muted-foreground hover:text-foreground"
             >
               <X className="h-4 w-4" />
             </Button>
@@ -479,7 +479,7 @@ export function DocumentViewer({
                             setTableSearch(e.target.value);
                             setTablePage(1);
                           }}
-                          className="h-7 text-[13px] pl-8 pr-2"
+                          className="h-11 text-[13px] pl-8 pr-2"
                         />
                       </div>
                       <span className="text-[13px] text-muted-foreground shrink-0 font-mono">
@@ -594,7 +594,7 @@ export function DocumentViewer({
                     placeholder="Search extracted text chunks..."
                     value={chunkSearch}
                     onChange={(e) => setChunkSearch(e.target.value)}
-                    className="h-7 text-[13px] pl-8 pr-2"
+                    className="h-11 text-[13px] pl-8 pr-2"
                   />
                 </div>
                 <div className="text-[13px] text-muted-foreground">

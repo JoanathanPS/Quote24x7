@@ -119,7 +119,7 @@ export default function HealthPage() {
             variant="outline"
             size="sm"
             onClick={() => void refetch()}
-            className="h-9 gap-1.5"
+            className="h-11 gap-1.5"
           >
             <ArrowsClockwise className="h-4 w-4" />
             Refresh

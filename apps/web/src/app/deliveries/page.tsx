@@ -206,7 +206,7 @@ export default function DeliveriesPage() {
                 size="sm"
                 onClick={() => setStatusFilter(filter.value)}
                 className={cn(
-                  "h-8 px-3 text-[13px] whitespace-nowrap rounded-md font-medium",
+                  "h-11 px-3 text-[13px] whitespace-nowrap rounded-md font-medium",
                   isActive
                     ? "bg-surface text-foreground shadow-xs border border-border"
                     : "text-muted-foreground hover:text-foreground"
@@ -225,7 +225,7 @@ export default function DeliveriesPage() {
             placeholder="Search by recipient, subject, thread..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="pl-9 h-9 text-[13px]"
+            className="pl-9 h-11 text-[13px]"
           />
         </div>
       </div>
@@ -380,7 +380,7 @@ export default function DeliveriesPage() {
                           variant="ghost"
                           size="sm"
                           onClick={() => setSelectedDelivery(delivery)}
-                          className="h-7 text-[13px] px-2 text-muted-foreground hover:text-foreground"
+                          className="h-11 text-[13px] px-2 text-muted-foreground hover:text-foreground"
                           title="View Delivery Timeline"
                         >
                           <Eye className="h-3.5 w-3.5 mr-1" />

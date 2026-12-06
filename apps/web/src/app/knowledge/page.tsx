@@ -196,7 +196,7 @@ export default function KnowledgePage() {
             variant="outline"
             size="sm"
             onClick={() => refetch()}
-            className="gap-1.5 text-[13px] h-9"
+            className="gap-1.5 text-[13px] h-11"
           >
             <ArrowClockwise className="h-3.5 w-3.5" />
             Refresh
@@ -206,7 +206,7 @@ export default function KnowledgePage() {
             size="sm"
             variant="default"
             onClick={() => setIsUploaderOpen(true)}
-            className="gap-1.5 text-[13px] h-9"
+            className="gap-1.5 text-[13px] h-11"
           >
             <UploadSimple className="h-4 w-4" />
             Upload Document
@@ -269,12 +269,12 @@ export default function KnowledgePage() {
           className="w-full"
         >
           <div className="overflow-x-auto pb-1">
-            <TabsList className="bg-surface border border-border h-12 p-1 gap-1">
+            <TabsList className="bg-surface border border-border h-14 p-1 gap-1">
               {CATEGORY_TABS.map((tab) => (
                 <TabsTrigger
                   key={tab.value}
                   value={tab.value}
-                  className="text-[13px] px-3 h-10 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground font-medium"
+                  className="text-[13px] px-3 h-11 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground font-medium"
                 >
                   {tab.label}
                 </TabsTrigger>
@@ -291,14 +291,14 @@ export default function KnowledgePage() {
               placeholder="Search documents by name..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="h-8 text-[13px] pl-9 pr-3"
+              className="h-11 text-[13px] pl-9 pr-3"
             />
           </div>
 
           <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
             <span className="text-[13px] text-muted-foreground shrink-0">Status:</span>
             <Select value={selectedStatus} onValueChange={setSelectedStatus}>
-              <SelectTrigger className="h-8 text-[13px] w-36">
+              <SelectTrigger className="h-11 text-[13px] w-36">
                 <SelectValue placeholder="All Statuses" />
               </SelectTrigger>
               <SelectContent>
@@ -434,7 +434,7 @@ export default function KnowledgePage() {
                             variant="outline"
                             size="sm"
                             onClick={() => setPreviewDocument(doc)}
-                            className="h-7 px-2 text-[13px] gap-1"
+                            className="h-11 px-2 text-[13px] gap-1"
                             title="Preview document inline"
                           >
                             <Eye className="h-3.5 w-3.5" />
@@ -445,7 +445,7 @@ export default function KnowledgePage() {
                             variant="ghost"
                             size="sm"
                             asChild
-                            className="h-7 w-7 p-0 text-muted-foreground hover:text-foreground"
+                            className="h-11 w-11 p-0 text-muted-foreground hover:text-foreground"
                             title="Download original file"
                           >
                             <a
@@ -460,7 +460,7 @@ export default function KnowledgePage() {
                             variant="ghost"
                             size="sm"
                             onClick={() => handleReprocess(doc.id)}
-                            className="h-7 w-7 p-0 text-muted-foreground hover:text-foreground"
+                            className="h-11 w-11 p-0 text-muted-foreground hover:text-foreground"
                             title="Reprocess and re-extract text"
                           >
                             <ArrowClockwise className="h-3.5 w-3.5" />
@@ -470,7 +470,7 @@ export default function KnowledgePage() {
                             variant="ghost"
                             size="sm"
                             onClick={() => handleToggleArchive(doc)}
-                            className="h-7 w-7 p-0 text-muted-foreground hover:text-foreground"
+                            className="h-11 w-11 p-0 text-muted-foreground hover:text-foreground"
                             title={doc.status === "archived" ? "Unarchive" : "Archive"}
                           >
                             <Archive className="h-3.5 w-3.5" />
@@ -480,7 +480,7 @@ export default function KnowledgePage() {
                             variant="ghost"
                             size="sm"
                             onClick={() => handleDelete(doc.id, doc.name)}
-                            className="h-7 w-7 p-0 text-danger/80 hover:text-danger hover:bg-danger-soft/20"
+                            className="h-11 w-11 p-0 text-danger/80 hover:text-danger hover:bg-danger-soft/20"
                             title="Delete permanently"
                           >
                             <Trash className="h-3.5 w-3.5" />

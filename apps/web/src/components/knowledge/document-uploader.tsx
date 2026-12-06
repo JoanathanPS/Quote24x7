@@ -360,7 +360,7 @@ export function DocumentUploader({ isOpen, onClose, onSuccess }: DocumentUploade
                   value={category}
                   onValueChange={(val) => setCategory(val as KnowledgeCategory)}
                 >
-                  <SelectTrigger id="category" className="h-8 text-[13px]">
+                  <SelectTrigger id="category" className="h-11 text-[13px]">
                     <SelectValue placeholder="Select category" />
                   </SelectTrigger>
                   <SelectContent>
@@ -383,7 +383,7 @@ export function DocumentUploader({ isOpen, onClose, onSuccess }: DocumentUploade
                   min={1}
                   value={version}
                   onChange={(e) => setVersion(parseInt(e.target.value, 10) || 1)}
-                  className="h-8 text-[13px] font-mono"
+                  className="h-11 text-[13px] font-mono"
                 />
               </div>
             </div>
