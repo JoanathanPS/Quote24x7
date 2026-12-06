@@ -9,10 +9,22 @@ const ctx = await b.newContext({ viewport: { width: W, height: H }, reducedMotio
 await ctx.addInitScript(() => {
   localStorage.setItem("theme", "light");
   // The app scrolls an inner container, not the window, so scroll the section itself
-  // into view the instant it mounts, before its animation has started.
+  // into view the instant it mounts, before its animation has started. Skip the
+  // aria-busy placeholder that holds its place while the evidence loads.
   new MutationObserver((_, obs) => {
-    const el = document.querySelector('section[aria-labelledby="trace-h"]');
+    const el = document.querySelector('section[aria-labelledby="trace-h"]:not([aria-busy])');
     if (el) {
+      // Blur personal mailbox addresses in the section before the first frame.
+      const re = /[\w.+-]+@(?!quotes\.joanathan\.in)[\w-]+\.[\w.]+/g;
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      const hits = []; let n;
+      while ((n = walker.nextNode())) if (new RegExp(re.source).test(n.textContent)) hits.push(n);
+      for (const node of hits) {
+        const span = document.createElement("span");
+        span.innerHTML = node.textContent.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c])
+          .replace(re, (m) => `<span style="filter:blur(6px)">${m}</span>`);
+        node.replaceWith(span);
+      }
       el.scrollIntoView({ block: "start" });
       obs.disconnect();
     }
@@ -20,7 +32,7 @@ await ctx.addInitScript(() => {
 });
 const p = await ctx.newPage();
 await p.goto((process.env.BASE || "http://localhost:3100") + `/quotes/${QUOTE}`, { waitUntil: "commit" });
-await p.waitForSelector("#trace-h", { timeout: 30000 });
+await p.waitForSelector('section[aria-labelledby="trace-h"]:not([aria-busy])', { timeout: 30000 });
 
 const frames = [];
 const t0 = Date.now();
