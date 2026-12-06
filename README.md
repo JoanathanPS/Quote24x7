@@ -6,6 +6,8 @@ Quote24x7 answers customer inquiries, asks for missing requirements, and when re
 
 **Live:** [quotes.joanathan.in](https://quotes.joanathan.in)
 
+Built as my first task as an intern at Zoho.
+
 ![Trace: the customer phrase, the priced line, and the total](docs/trace.gif)
 
 *Trace: every line on a quote points back to the words the customer wrote. Nothing is priced that was not asked for.*
@@ -88,6 +90,8 @@ SUPABASE_URL=https://your-project.supabase.co
 SUPABASE_SERVICE_ROLE_KEY=ey...
 RESEND_API_KEY=re_...
 RESEND_WEBHOOK_SECRET=whsec_...
+# Protects reset, test dispatch and simulated inbound. Required in production.
+ADMIN_TOKEN=a-long-random-string
 OUTBOUND_FROM_EMAIL="Quote24x7 <quotes@quotes.yourdomain.com>"
 ALLOW_EXTERNAL_DISPATCH=false
 GEMINI_API_KEY=...
@@ -135,4 +139,4 @@ npm test
 
 ## License
 
-MIT License. Quote24x7 is an independent assistant based on Site24x7 public pricing and is not affiliated with Zoho Corporation.
+MIT License. Quote24x7 was built as my first task as an intern at Zoho. It uses Site24x7 public pricing and is not an official Zoho or Site24x7 product.

@@ -47,7 +47,7 @@ export function Sidebar() {
       <div className="flex flex-col gap-1 border-t border-border p-3">
         <ThemeToggle withLabel className="justify-start" />
         <p className="px-3 pt-2 pb-1 text-[13px] leading-snug text-subtle-foreground">
-          Independent project. Not a Zoho or Site24x7 product.
+          My first task as a Zoho intern. Not an official Zoho or Site24x7 product.
         </p>
       </div>
     </aside>
