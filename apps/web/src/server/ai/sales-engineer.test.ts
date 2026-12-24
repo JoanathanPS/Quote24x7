@@ -503,8 +503,10 @@ test("Integrity: a prompt-injection attempt cannot change the decision or invent
 // ---------------------------------------------------------------------------
 
 test("Fallback: a missing API key routes to the rules engine and records why", async () => {
-  const saved = process.env.GEMINI_API_KEY;
-  delete process.env.GEMINI_API_KEY;
+  // Clear every provider key so a key in the developer's shell cannot change the outcome.
+  const keys = ["GEMINI_API_KEY", "GROQ_API_KEY", "CEREBRAS_API_KEY"] as const;
+  const saved = Object.fromEntries(keys.map((k) => [k, process.env[k]]));
+  for (const k of keys) delete process.env[k];
   try {
     // No provider injected, so the real availability gate decides.
     const result = await decideNextAction(engineerInput());
@@ -521,7 +523,7 @@ test("Fallback: a missing API key routes to the rules engine and records why", a
     assert.equal(result.extraction.demand.host_monitor, 25);
     assert.equal(result.action, "prepare_quote");
   } finally {
-    if (saved !== undefined) process.env.GEMINI_API_KEY = saved;
+    for (const k of keys) if (saved[k] !== undefined) process.env[k] = saved[k];
   }
 });
 
