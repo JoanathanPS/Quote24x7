@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { getAppConfig } from "../config.ts";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const migrationPath = path.resolve(here, "../../../supabase/migrations/20261016000000_init_schema_v2.sql");
+const migrationPath = path.resolve(here, "../../../supabase/migrations_old/20261016000000_init_schema_v2.sql");
 const schemaPath = path.resolve(here, "../../../supabase/schema.sql");
 
 describe("Supabase Schema Security and RLS Protection", () => {

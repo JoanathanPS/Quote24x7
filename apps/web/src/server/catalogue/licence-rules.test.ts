@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const migrationPath = path.resolve(
   here,
-  "../../../supabase/migrations/20261016000002_seed_licence_rules_and_knowledge.sql"
+  "../../../supabase/migrations_old/20261016000002_seed_licence_rules_and_knowledge.sql"
 );
 
 describe("Phase 4: Licence Rules and Knowledge Base Seed", () => {
